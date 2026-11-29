@@ -72,14 +72,15 @@ class Example implements EditorPlugin {
     cesdk.ui.registerComponent(
       'template-form-panel-btn-component',
       ({ builder }) => {
-        const isPanelOpen = cesdk.ui.isPanelOpen('template-form');
+        const isPanelOpen =
+          cesdk.panels.getState('template-form').status !== 'closed';
         builder.Button('template-form-panel-btn', {
           label: 'Custom Form',
           isActive: isPanelOpen,
           onClick: () =>
             isPanelOpen
-              ? cesdk.ui.closePanel('template-form')
-              : cesdk.ui.openPanel('template-form')
+              ? cesdk.panels.close('template-form')
+              : cesdk.panels.open('template-form')
         });
       }
     );
@@ -108,6 +109,7 @@ class Example implements EditorPlugin {
           children: () => {
             placeholders.forEach((blockId, index) => {
               const fill = engine.block.getFill(blockId);
+              if (fill == null) return;
               const uri = engine.block.getString(
                 fill,
                 'fill/image/imageFileURI'
@@ -178,17 +180,19 @@ class Example implements EditorPlugin {
         'panel.template-form': 'Welcome Form'
       }
     });
-    cesdk.ui.openPanel('template-form');
+    cesdk.panels.open('template-form');
   }
 
   private async createTemplate(engine: any, page: number): Promise<void> {
     const pageFill = engine.block.getFill(page);
-    engine.block.setColor(pageFill, 'fill/color/value', {
-      r: 1.0,
-      g: 1.0,
-      b: 1.0,
-      a: 1.0
-    });
+    if (pageFill != null) {
+      engine.block.setColor(pageFill, 'fill/color/value', {
+        r: 1.0,
+        g: 1.0,
+        b: 1.0,
+        a: 1.0
+      });
+    }
 
     const title = engine.block.create('text');
     engine.block.setWidth(title, 500);

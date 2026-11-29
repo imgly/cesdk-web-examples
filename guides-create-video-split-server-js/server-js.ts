@@ -67,18 +67,59 @@ async function splitVideoExample() {
     const originalFill = engine.block.getFill(videoBlock);
     const newBlockFill = engine.block.getFill(newBlock);
 
-    const originalTrimOffset = engine.block.getTrimOffset(originalFill);
-    const originalTrimLength = engine.block.getTrimLength(originalFill);
-    const newTrimOffset = engine.block.getTrimOffset(newBlockFill);
-    const newTrimLength = engine.block.getTrimLength(newBlockFill);
+    if (originalFill != null && newBlockFill != null) {
+      const originalTrimOffset = engine.block.getTrimOffset(originalFill);
+      const originalTrimLength = engine.block.getTrimLength(originalFill);
+      const newTrimOffset = engine.block.getTrimOffset(newBlockFill);
+      const newTrimLength = engine.block.getTrimLength(newBlockFill);
 
-    console.log('Split results:');
-    console.log(
-      `  Original: offset=${originalTrimOffset}s, length=${originalTrimLength}s`
+      console.log('Split results:');
+      console.log(
+        `  Original: offset=${originalTrimOffset}s, length=${originalTrimLength}s`
+      );
+      console.log(
+        `  New block: offset=${newTrimOffset}s, length=${newTrimLength}s`
+      );
+    }
+
+    // Create two clips on the page: the first plays from 0 s to 2 s, the second from 2 s to 6 s
+    const groupClips = [];
+    for (const { timeOffset, duration } of [
+      { timeOffset: 0, duration: 2 },
+      { timeOffset: 2, duration: 4 }
+    ]) {
+      const clip = engine.block.create('graphic');
+      const clipFill = engine.block.createFill('video');
+      engine.block.setString(clipFill, 'fill/video/fileURI', videoUri);
+      engine.block.setFill(clip, clipFill);
+      engine.block.setWidth(clip, 1920);
+      engine.block.setHeight(clip, 1080);
+      engine.block.appendChild(page, clip);
+      await engine.block.forceLoadAVResource(clipFill);
+      engine.block.setTimeOffset(clip, timeOffset);
+      engine.block.setDuration(clip, duration);
+      groupClips.push(clip);
+    }
+
+    // Group the clips and split the group at 3 s, inside the second clip
+    const group = engine.block.group(groupClips);
+    const secondHalf = engine.block.split(group, 3.0);
+
+    // The second half plays its children from 3 s of their time
+    const contentStart = engine.block.getDouble(
+      secondHalf,
+      'playback/contentStart'
     );
-    console.log(
-      `  New block: offset=${newTrimOffset}s, length=${newTrimLength}s`
-    );
+    console.log(`Split group - Content start of second half: ${contentStart}s`);
+
+    // Read where each child of the second half plays on the page
+    engine.block.getChildren(secondHalf).forEach((child, index) => {
+      const playedStart = engine.block.getPlayedTimeOffset(child);
+      const playedDuration = engine.block.getPlayedDuration(child);
+      console.log(
+        `  Child ${index + 1}: starts at ${playedStart}s, plays for ${playedDuration}s`
+      );
+    });
 
     // Demonstrate split-and-delete workflow for removing middle section
     const deleteBlock = engine.block.create('graphic');

@@ -39,6 +39,7 @@ try {
   const [circle, star, line] = engine.block.getChildren(badge);
   for (const child of [circle, star, line]) {
     const shape = engine.block.getShape(child);
+    if (shape == null) continue;
     console.log(engine.block.getType(shape)); // '//ly.img.ubq/shape/vector_path'
   }
 
@@ -67,12 +68,14 @@ try {
 
   // Imported shapes are graphic blocks with ordinary fills and strokes.
   const starFill = engine.block.getFill(star);
-  engine.block.setColor(starFill, 'fill/color/value', {
-    r: 0.02,
-    g: 0.84,
-    b: 0.63,
-    a: 1
-  });
+  if (starFill != null) {
+    engine.block.setColor(starFill, 'fill/color/value', {
+      r: 0.02,
+      g: 0.84,
+      b: 0.63,
+      a: 1
+    });
+  }
   engine.block.setStrokeWidth(line, 12);
 
   // @cesdk/node puts the catalog code on the thrown Error.

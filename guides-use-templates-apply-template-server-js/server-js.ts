@@ -42,6 +42,11 @@ async function run() {
 
     console.log('✓ Scene created with dimensions 1080x1920');
 
+    // The template's text uses fonts from IMG.LY's typeface library
+    await engine.asset.addLocalAssetSourceFromJSONURI(
+      `https://cdn.img.ly/packages/imgly/cesdk-engine/${CreativeEngine.version}/assets/ly.img.typeface/content.json`
+    );
+
     // Apply a template from URL - content adjusts to fit current page dimensions
     const templateUrl =
       'https://cdn.img.ly/assets/demo/v3/ly.img.template/templates/cesdk_postcard_1.scene';

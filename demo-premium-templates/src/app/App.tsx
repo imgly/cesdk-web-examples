@@ -10,7 +10,7 @@
  * gallery lists the templates from it, and every template opens in it.
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import type CreativeEditorSDK from '@cesdk/cesdk-js';
 import type { AssetResult, Configuration } from '@cesdk/cesdk-js';
 import CreativeEditor from '@cesdk/cesdk-js/react';
@@ -50,7 +50,6 @@ type Status =
 
 export default function App({ config }: AppProps) {
   const cesdkRef = useRef<CreativeEditorSDK | null>(null);
-  const editorRef = useRef<HTMLDivElement>(null);
   // An open that finishes after the visitor went back must not show the editor
   const openSequenceRef = useRef(0);
   const [templates, setTemplates] = useState<AssetResult[][] | null>(null);
@@ -62,11 +61,6 @@ export default function App({ config }: AppProps) {
     (templates == null &&
       status.kind !== 'startFailed' &&
       status.kind !== 'catalogueFailed');
-
-  // Hidden, not unmounted: the editor keeps its engine and its layout
-  useEffect(() => {
-    editorRef.current?.toggleAttribute('inert', !isEditing);
-  }, [isEditing]);
 
   const handleClose = useCallback(() => {
     openSequenceRef.current += 1;
@@ -112,7 +106,7 @@ export default function App({ config }: AppProps) {
 
       // A template can only be applied to an existing scene, so start with an
       // empty design that the first picked template replaces
-      await cesdk.actions.run('scene.create', { mode: 'Design' });
+      await cesdk.actions.run('scene.create');
 
       // Added apart from the editor setup, so a catalogue that cannot be read
       // is reported as that and not as an editor that failed to start
@@ -146,11 +140,11 @@ export default function App({ config }: AppProps) {
 
       {/* Editor, created once and hidden while the gallery shows */}
       <div
-        ref={editorRef}
         className={classNames(styles.editorOverlay, {
           [styles.hidden]: !isEditing
         })}
         aria-hidden={!isEditing}
+        inert={!isEditing}
       >
         <div className={styles.editorModal}>
           <CreativeEditor

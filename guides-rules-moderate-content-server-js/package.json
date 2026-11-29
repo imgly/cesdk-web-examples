@@ -7,7 +7,8 @@
   "private": true,
   "scripts": {
     "start": "node index.js",
-    "dev": "node --watch index.js"
+    "dev": "node --watch index.js",
+    "check:syntax": "node --check index.js"
   },
   "keywords": [
     "cesdk",
@@ -16,7 +17,7 @@
     "nodejs"
   ],
   "dependencies": {
-    "@cesdk/node": "^1.87.0"
+    "@cesdk/node": "^1.88.0-rc.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0"

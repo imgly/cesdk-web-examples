@@ -211,6 +211,18 @@ try {
     engine.block.setPositionY(block, pos.y);
   });
 
+  // Give the page a known background color for the demo
+  engine.block.setFillSolidColor(page, 1, 1, 1, 1);
+  const white = { r: 1, g: 1, b: 1, a: 1 };
+  const warmGray = { r: 0.96, g: 0.94, b: 0.9, a: 1 };
+
+  // Find every block in the page subtree that uses white
+  const whiteBlocks = engine.block.findBlocksByColor(page, white);
+  console.log('Blocks using white:', whiteBlocks.length); // 1, the page
+
+  // Replace white with warm gray in fills, strokes, shadows and text
+  engine.block.replaceColor(page, white, warmGray);
+
   // Export the result to PNG
   const outputDir = './output';
   if (!existsSync(outputDir)) {

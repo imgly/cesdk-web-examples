@@ -195,6 +195,7 @@ class Example implements EditorPlugin {
   private getImageUrl(engine: CreativeEngine, blockId: number): string | null {
     try {
       const imageFill = engine.block.getFill(blockId);
+      if (imageFill == null) return null;
 
       const fillImageURI = engine.block.getString(
         imageFill,

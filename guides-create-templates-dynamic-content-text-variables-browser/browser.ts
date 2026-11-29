@@ -251,15 +251,16 @@ Company: {{company}}`;
 
     // Add a dock button to open the panel
     cesdk.ui.registerComponent('variablesManager.dock', ({ builder: b }) => {
-      const isPanelOpen = cesdk.ui.isPanelOpen('ly.img.variablesManager');
+      const isPanelOpen =
+        cesdk.panels.getState('ly.img.variablesManager').status !== 'closed';
       b.Button('variables-dock-btn', {
         label: 'Variables',
         icon: '@imgly/Text',
         onClick: () => {
           if (isPanelOpen) {
-            cesdk.ui.closePanel('ly.img.variablesManager');
+            cesdk.panels.close('ly.img.variablesManager');
           } else {
-            cesdk.ui.openPanel('ly.img.variablesManager');
+            cesdk.panels.open('ly.img.variablesManager');
           }
         },
         isActive: isPanelOpen

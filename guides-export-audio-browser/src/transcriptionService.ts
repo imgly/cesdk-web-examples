@@ -69,7 +69,23 @@ Genera subtítulos automáticamente.
 Personalízalos como quieras.`
 };
 
-export async function transcribeAudio(audioBlob: Blob, options: any = {}) {
+export type TranscriptionResult = {
+  format: string;
+  content: string;
+  language?: string;
+  confidence?: number;
+};
+
+type TranscriptionOptions = {
+  useMockService?: boolean;
+  assemblyAIKey?: string;
+  sourceName?: string;
+};
+
+export async function transcribeAudio(
+  audioBlob: Blob,
+  options: TranscriptionOptions = {}
+): Promise<TranscriptionResult> {
   // In a real implementation, you would send the audio to a service like:
   // - AssemblyAI: https://www.assemblyai.com/
   // - OpenAI Whisper: https://platform.openai.com/docs/guides/speech-to-text
@@ -90,7 +106,10 @@ export async function transcribeAudio(audioBlob: Blob, options: any = {}) {
 
 // Mock transcription service that returns sample SRT content
 // Returns different transcriptions based on the audio source name
-function mockTranscriptionService(audioBlob: Blob, sourceName?: string) {
+function mockTranscriptionService(
+  audioBlob: Blob,
+  sourceName?: string
+): Promise<TranscriptionResult> {
   console.log(
     `Mock transcribing audio blob of size: ${audioBlob.size} bytes from source: "${sourceName}"`
   );
@@ -145,7 +164,10 @@ function mockTranscriptionService(audioBlob: Blob, sourceName?: string) {
 }
 
 // Real AssemblyAI integration example
-async function transcribeWithAssemblyAI(audioBlob: Blob, apiKey: string) {
+async function transcribeWithAssemblyAI(
+  audioBlob: Blob,
+  apiKey: string
+): Promise<TranscriptionResult> {
   // Step 1: Upload audio to AssemblyAI
   const uploadResponse = await fetch('https://api.assemblyai.com/v2/upload', {
     method: 'POST',
@@ -190,10 +212,15 @@ async function transcribeWithAssemblyAI(audioBlob: Blob, apiKey: string) {
   return pollTranscriptionStatus(transcript.id, apiKey);
 }
 
-async function pollTranscriptionStatus(transcriptId: string, apiKey: string) {
+async function pollTranscriptionStatus(
+  transcriptId: string,
+  apiKey: string
+): Promise<TranscriptionResult> {
   const statusUrl = `https://api.assemblyai.com/v2/transcript/${transcriptId}`;
 
-  while (true) {
+  // Check every 3 seconds, for up to 10 minutes
+  const maxAttempts = 200;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
     const response = await fetch(statusUrl, {
       headers: {
         authorization: apiKey
@@ -227,6 +254,8 @@ async function pollTranscriptionStatus(transcriptId: string, apiKey: string) {
       setTimeout(resolve, 3000);
     });
   }
+
+  throw new Error('Transcription timed out');
 }
 
 export function validateSRTFormat(srtContent: string) {

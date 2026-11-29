@@ -10,9 +10,11 @@
  *
  * - `'ly.img.video.timeline.background'` - Page background color control
  * - `'ly.img.video.timeline.split'` - Split the selected clip at the playhead
+ * - `'ly.img.video.timeline.splitTool'` - Split tool: click a clip to split it
  * - `'ly.img.video.timeline.playbackInfo'` - Playback time / total duration
  * - `'ly.img.video.timeline.playPause'` - Play/pause button
  * - `'ly.img.video.timeline.loop'` - Loop playback toggle
+ * - `'ly.img.video.timeline.cameraView'` - Show the canvas through the page camera
  * - `'ly.img.video.timeline.zoom'` - Timeline zoom controls
  * - `'ly.img.video.timeline.toggle'` - Expand/collapse the timeline
  * - `'ly.img.spacer'` - Flexible space separating groups
@@ -36,11 +38,13 @@ export function setupVideoTimeline(cesdk: CreativeEditorSDK): void {
   // cesdk.ui.setComponentOrder({ in: 'ly.img.video.timeline.controls.bar' }, [
   //   'ly.img.video.timeline.background',
   //   'ly.img.video.timeline.split',
+  //   'ly.img.video.timeline.splitTool',
   //   'ly.img.spacer',
   //   'ly.img.video.timeline.playbackInfo',
   //   'ly.img.video.timeline.playPause',
   //   'ly.img.video.timeline.loop',
   //   'ly.img.spacer',
+  //   'ly.img.video.timeline.cameraView',
   //   'ly.img.video.timeline.zoom',
   //   'ly.img.video.timeline.toggle'
   // ]);

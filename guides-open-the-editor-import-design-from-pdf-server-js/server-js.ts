@@ -10,7 +10,7 @@ import { basename, extname } from 'node:path';
 
 // A sample document from the PDF Template Import starter kit.
 const SAMPLE_URL =
-  'https://staticimgly.com/imgly/cesdk-web-examples-data/1.87.0/starterkit-pdf-template-import/cases/pdf-template-import/postcard.pdf';
+  'https://staticimgly.com/imgly/cesdk-web-examples-data/1.88.0-rc.0/starterkit-pdf-template-import/cases/pdf-template-import/postcard.pdf';
 
 config();
 const engine = await CreativeEngine.init({

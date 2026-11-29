@@ -1,0 +1,57 @@
+{
+  "encoder": "cwebp1.6.0",
+  "arguments": ["-q", "90"],
+  "dimensionsUnchanged": true,
+  "sourceOriginalsRetained": true,
+  "assets": [
+    {
+      "file": "newspaper.webp",
+      "bytes": 616702,
+      "sha256": "ebf63395a31b1a8945320993d7491f2dec5581ea1c2685708d3dd4395217ba9a",
+      "sourcePNGBytes": 3557649,
+      "sourcePNGSHA256": "c1fbf72bd30bf23cbe1dd54688c225e3dd15d9fc4229700a51df069defef92ba"
+    },
+    {
+      "file": "rain-city.webp",
+      "bytes": 566126,
+      "sha256": "cb6d6b3b72e851aa3c5b335f12a238742d163992eba489f5c8ce4ff522be771e",
+      "sourcePNGBytes": 3212848,
+      "sourcePNGSHA256": "8b2d47fd568153c9fe2d68d3436d7dcc9acd7e6461ae6e5971e329d2772267e8"
+    },
+    {
+      "file": "ripple-water.webp",
+      "bytes": 673052,
+      "sha256": "46bfc6a2eaf33b7d62ce98288b32ea81c43574a61ecef5f80098ac53e6a54afb",
+      "sourcePNGBytes": 3674609,
+      "sourcePNGSHA256": "ea8c1704b057ad1d23d0cfc696318431b1b53934840e55529fb791033c991c57"
+    },
+    {
+      "file": "heat-road.webp",
+      "bytes": 522758,
+      "sha256": "98313981ee5f71de1e04f3fef1a4cdb2aa9a296f2d231ae1d779de0207e7191f",
+      "sourcePNGBytes": 3403769,
+      "sourcePNGSHA256": "ef8824e2066b482dff44ca09554294ca67877cc04be3307774446f34a113a8cb"
+    },
+    {
+      "file": "robot-workshop.webp",
+      "bytes": 578028,
+      "sha256": "285be4a5f08544d3b95f7fa4a57ead821aa5e865147d676244426c99b1a88fbc",
+      "sourcePNGBytes": 3247991,
+      "sourcePNGSHA256": "ea39bdf2a4cd7f7377d8c2d21d6824638f9fae0d0adbb345ea6dda7625d0152a"
+    },
+    {
+      "file": "halftone-still-life.webp",
+      "bytes": 384322,
+      "sha256": "c289ffa4a01f26954aef5c0c292b4d5d924ad8513337a522b6653d8ebf752f8b",
+      "sourcePNGBytes": 2841748,
+      "sourcePNGSHA256": "c4b55df1e7d031203f83397bacd2020cf9627b7da00b2e635f99e16cb4adedf1"
+    },
+    {
+      "file": "crt-test-card.webp",
+      "bytes": 79490,
+      "sha256": "2c2756d2c1ad625cbb912bd20cdc54c50b10d73d090f4beeeb5397e036d63411",
+      "sourcePNGBytes": 1274370,
+      "sourcePNGSHA256": "f8f27f56a6acd16ed81452bbba8f2f4edffced1ebe4e329e9fafd4017bb1a799"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ async function main(): Promise<void> {
   try {
     engine.scene.create('VerticalStack');
     engine.scene.setDesignUnit('Millimeter');
-    const [stack] = engine.block.findByType('stack');
+    const stack = engine.scene.get()!;
 
     const page = engine.block.create('page');
     engine.block.appendChild(stack, page);

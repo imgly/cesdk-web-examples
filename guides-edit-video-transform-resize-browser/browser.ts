@@ -92,12 +92,15 @@ class Example implements EditorPlugin {
 
     // Enable fill and set page fill color to #6686FF
     engine.block.setFillEnabled(page, true);
-    engine.block.setColor(engine.block.getFill(page), 'fill/color/value', {
-      r: 102 / 255,
-      g: 134 / 255,
-      b: 255 / 255,
-      a: 1
-    });
+    const pageFill = engine.block.getFill(page);
+    if (pageFill != null) {
+      engine.block.setColor(pageFill, 'fill/color/value', {
+        r: 102 / 255,
+        g: 134 / 255,
+        b: 255 / 255,
+        a: 1
+      });
+    }
 
     // Layout constants for centered positioning
     // Page: 800x500, 3 columns of 200px each with 50px spacing
@@ -140,12 +143,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(text1, col1X);
     engine.block.setPositionY(text1, labelY);
     engine.block.setFillEnabled(text1, true);
-    engine.block.setColor(engine.block.getFill(text1), 'fill/color/value', {
-      r: 1,
-      g: 1,
-      b: 1,
-      a: 1
-    });
+    const text1Fill = engine.block.getFill(text1);
+    if (text1Fill != null) {
+      engine.block.setColor(text1Fill, 'fill/color/value', {
+        r: 1,
+        g: 1,
+        b: 1,
+        a: 1
+      });
+    }
     engine.block.appendChild(page, text1);
 
     // Add explanatory text below
@@ -161,16 +167,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(explanation1, col1X);
     engine.block.setPositionY(explanation1, explanationY);
     engine.block.setFillEnabled(explanation1, true);
-    engine.block.setColor(
-      engine.block.getFill(explanation1),
-      'fill/color/value',
-      {
+    const explanation1Fill = engine.block.getFill(explanation1);
+    if (explanation1Fill != null) {
+      engine.block.setColor(explanation1Fill, 'fill/color/value', {
         r: 1,
         g: 1,
         b: 1,
         a: 1
-      }
-    );
+      });
+    }
     engine.block.appendChild(page, explanation1);
 
     // Demo 2: Percentage Sizing - Responsive layout
@@ -199,12 +204,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(text2, col2X);
     engine.block.setPositionY(text2, labelY);
     engine.block.setFillEnabled(text2, true);
-    engine.block.setColor(engine.block.getFill(text2), 'fill/color/value', {
-      r: 1,
-      g: 1,
-      b: 1,
-      a: 1
-    });
+    const text2Fill = engine.block.getFill(text2);
+    if (text2Fill != null) {
+      engine.block.setColor(text2Fill, 'fill/color/value', {
+        r: 1,
+        g: 1,
+        b: 1,
+        a: 1
+      });
+    }
     engine.block.appendChild(page, text2);
 
     // Add explanatory text below
@@ -216,16 +224,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(explanation2, col2X);
     engine.block.setPositionY(explanation2, explanationY);
     engine.block.setFillEnabled(explanation2, true);
-    engine.block.setColor(
-      engine.block.getFill(explanation2),
-      'fill/color/value',
-      {
+    const explanation2Fill = engine.block.getFill(explanation2);
+    if (explanation2Fill != null) {
+      engine.block.setColor(explanation2Fill, 'fill/color/value', {
         r: 1,
         g: 1,
         b: 1,
         a: 1
-      }
-    );
+      });
+    }
     engine.block.appendChild(page, explanation2);
 
     // Demo 3: Resize-Locked Video - Cannot be resized
@@ -249,12 +256,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(text3, col3X);
     engine.block.setPositionY(text3, labelY);
     engine.block.setFillEnabled(text3, true);
-    engine.block.setColor(engine.block.getFill(text3), 'fill/color/value', {
-      r: 1,
-      g: 1,
-      b: 1,
-      a: 1
-    });
+    const text3Fill = engine.block.getFill(text3);
+    if (text3Fill != null) {
+      engine.block.setColor(text3Fill, 'fill/color/value', {
+        r: 1,
+        g: 1,
+        b: 1,
+        a: 1
+      });
+    }
     engine.block.appendChild(page, text3);
 
     // Add explanatory text below
@@ -266,16 +276,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(explanation3, col3X);
     engine.block.setPositionY(explanation3, explanationY);
     engine.block.setFillEnabled(explanation3, true);
-    engine.block.setColor(
-      engine.block.getFill(explanation3),
-      'fill/color/value',
-      {
+    const explanation3Fill = engine.block.getFill(explanation3);
+    if (explanation3Fill != null) {
+      engine.block.setColor(explanation3Fill, 'fill/color/value', {
         r: 1,
         g: 1,
         b: 1,
         a: 1
-      }
-    );
+      });
+    }
     engine.block.appendChild(page, explanation3);
 
     // Get current dimensions

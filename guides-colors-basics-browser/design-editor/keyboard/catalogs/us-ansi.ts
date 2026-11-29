@@ -74,12 +74,27 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     when: ({ cesdk }) => cesdk.engine.editor.getEditMode() === 'Transform'
   },
   {
-    keys: 'Enter',
-    description: 'Select inside the selected group or frame',
+    keys: 'Mod+a',
+    description: 'Select all points of the edited vector path',
     category: 'Selection',
-    run: 'group.enterOrExit',
+    run: 'vectorPath.selectAllNodes',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => cesdk.engine.editor.getEditMode() === 'Vector'
+  },
+  // One entry: a second one with the same keys and scope would replace it.
+  {
+    keys: 'Enter',
+    description:
+      'Leave vector editing, or select inside the selected group or frame',
+    category: 'Selection',
+    // Leaving vector editing also finishes the path that is drawn.
+    run: ({ cesdk }) =>
+      cesdk.engine.editor.getEditMode() === 'Vector'
+        ? cesdk.engine.editor.setEditMode('Transform')
+        : cesdk.actions.run('group.enterOrExit'),
     scope: ['ly.img.scope.canvas'],
     when: ({ cesdk }) => {
+      if (cesdk.engine.editor.getEditMode() === 'Vector') return true;
       const block = cesdk.engine.block;
       const [selected] = block.findAllSelected();
       if (selected == null) return false;
@@ -87,6 +102,12 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
       if (type === '//ly.img.ubq/group') {
         return (
           cesdk.features.evaluate('ly.img.group').options.enter.status ===
+          'available'
+        );
+      }
+      if (block.isCombination(selected)) {
+        return (
+          cesdk.features.evaluate('ly.img.combine').options.editable.status ===
           'available'
         );
       }
@@ -112,12 +133,27 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
   },
   {
     keys: 'Escape',
-    description: 'Select parent group or frame, or deselect',
+    description: 'Leave the split tool',
+    category: 'Editing',
+    run: 'timeline.splitTool.exit',
+    scope: ['ly.img.scope.videoTimeline.splitTool'],
+    when: ({ cesdk }) =>
+      cesdk.engine.editor.getEditMode() === 'Transform' ||
+      cesdk.engine.editor.getEditMode() === 'Playback'
+  },
+  {
+    keys: 'Escape',
+    description:
+      'Finish the drawn path or leave vector editing, select the parent group or frame, or deselect',
     category: 'Selection',
     run: ({ cesdk }) => {
+      if (cesdk.engine.editor.getEditMode() === 'Vector') {
+        return cesdk.actions.run('vectorPath.finishPathOrExit');
+      }
       const [block] = cesdk.engine.block.findAllSelected();
       const parent = cesdk.engine.block.getParent(block);
       return parent != null &&
+        cesdk.engine.block.getActiveSubshape(block) == null &&
         cesdk.engine.block.getType(parent) === '//ly.img.ubq/group' &&
         cesdk.features.evaluate('ly.img.group').options.select.status !==
           'available'
@@ -126,8 +162,9 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     },
     scope: ['ly.img.scope.canvas'],
     when: ({ cesdk }) =>
-      cesdk.engine.editor.getEditMode() === 'Transform' &&
-      cesdk.engine.block.findAllSelected().length > 0
+      cesdk.engine.editor.getEditMode() === 'Vector' ||
+      (cesdk.engine.editor.getEditMode() === 'Transform' &&
+        cesdk.engine.block.findAllSelected().length > 0)
   },
   // #endregion
 
@@ -136,22 +173,27 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
   // ========================================================================
 
   // #region Editing
-  // Delete / Backspace: a vector node/point in Vector mode, else the selection.
+  // Delete / Backspace: the last drawn anchor point, or the selected anchor point, handle or segment in Vector mode,
+  // else the selection.
   {
     keys: 'Delete',
-    description: 'Delete selected vector node, point, or elements',
+    description: 'Remove the last drawn anchor point, or delete the selected anchor point, handle, segment, or elements',
     category: 'Editing',
     scope: ['ly.img.scope.canvas', 'ly.img.scope.videoTimeline'],
     run: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Vector' &&
-      (cesdk.engine.editor.hasSelectedVectorNode() ||
-        cesdk.engine.editor.hasSelectedVectorControlPoint())
+      (cesdk.engine.editor.hasVectorDrawPathInProgress() ||
+        cesdk.engine.editor.hasSelectedVectorNode() ||
+        cesdk.engine.editor.hasSelectedVectorControlPoint() ||
+        cesdk.engine.editor.hasSelectedVectorSegment())
         ? cesdk.actions.run('vectorPath.deleteNodeOrPoint')
         : cesdk.actions.run('selection.delete'),
     when: ({ cesdk }) =>
       (cesdk.engine.editor.getEditMode() === 'Vector' &&
-        (cesdk.engine.editor.hasSelectedVectorNode() ||
-          cesdk.engine.editor.hasSelectedVectorControlPoint())) ||
+        (cesdk.engine.editor.hasVectorDrawPathInProgress() ||
+          cesdk.engine.editor.hasSelectedVectorNode() ||
+          cesdk.engine.editor.hasSelectedVectorControlPoint() ||
+          cesdk.engine.editor.hasSelectedVectorSegment())) ||
       (cesdk.engine.editor.getEditMode() === 'Transform' &&
         cesdk.engine.block.findAllSelected().length > 0 &&
         cesdk.engine.block
@@ -164,19 +206,23 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
   },
   {
     keys: 'Backspace',
-    description: 'Delete selected vector node, point, or elements',
+    description: 'Remove the last drawn anchor point, or delete the selected anchor point, handle, segment, or elements',
     category: 'Editing',
     scope: ['ly.img.scope.canvas', 'ly.img.scope.videoTimeline'],
     run: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Vector' &&
-      (cesdk.engine.editor.hasSelectedVectorNode() ||
-        cesdk.engine.editor.hasSelectedVectorControlPoint())
+      (cesdk.engine.editor.hasVectorDrawPathInProgress() ||
+        cesdk.engine.editor.hasSelectedVectorNode() ||
+        cesdk.engine.editor.hasSelectedVectorControlPoint() ||
+        cesdk.engine.editor.hasSelectedVectorSegment())
         ? cesdk.actions.run('vectorPath.deleteNodeOrPoint')
         : cesdk.actions.run('selection.delete'),
     when: ({ cesdk }) =>
       (cesdk.engine.editor.getEditMode() === 'Vector' &&
-        (cesdk.engine.editor.hasSelectedVectorNode() ||
-          cesdk.engine.editor.hasSelectedVectorControlPoint())) ||
+        (cesdk.engine.editor.hasVectorDrawPathInProgress() ||
+          cesdk.engine.editor.hasSelectedVectorNode() ||
+          cesdk.engine.editor.hasSelectedVectorControlPoint() ||
+          cesdk.engine.editor.hasSelectedVectorSegment())) ||
       (cesdk.engine.editor.getEditMode() === 'Transform' &&
         cesdk.engine.block.findAllSelected().length > 0 &&
         cesdk.engine.block
@@ -237,6 +283,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     run: 'selection.resizeToFit',
     scope: ['ly.img.scope.canvas'],
     when: ({ cesdk }) =>
+      canTransform(cesdk, 'size') &&
       cesdk.engine.editor.getEditMode() === 'Transform' &&
       cesdk.engine.block.findAllSelected().length > 0
   },
@@ -383,6 +430,30 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
       cesdk.features.evaluate('ly.img.video.timeline').options.clip.options
         .split.status === 'available'
   },
+  {
+    keys: 'c',
+    description: 'Switch to the split tool',
+    category: 'Editing',
+    run: 'timeline.splitTool.enter',
+    scope: ['ly.img.scope.canvas', 'ly.img.scope.videoTimeline'],
+    when: ({ cesdk }) =>
+      (cesdk.engine.editor.getEditMode() === 'Transform' ||
+        cesdk.engine.editor.getEditMode() === 'Playback') &&
+      cesdk.features.evaluate('ly.img.video.timeline').options.clip.options
+        .split.options.tool.status === 'available'
+  },
+  {
+    keys: 'v',
+    description: 'Leave the split tool',
+    category: 'Editing',
+    run: 'timeline.splitTool.exit',
+    scope: ['ly.img.scope.canvas', 'ly.img.scope.videoTimeline'],
+    when: ({ cesdk }) =>
+      (cesdk.engine.editor.getEditMode() === 'Transform' ||
+        cesdk.engine.editor.getEditMode() === 'Playback') &&
+      cesdk.features.evaluate('ly.img.video.timeline').options.clip.options
+        .split.options.tool.status === 'available'
+  },
   // #endregion
 
   // ========================================================================
@@ -408,8 +479,8 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     scope: [
       'ly.img.scope.canvas',
       'ly.img.scope.videoTimeline',
-      '//ly.img.panel/layers',
-      '//ly.img.panel/inspector'
+      'ly.img.panel.layerList',
+      'ly.img.panel.inspector'
     ],
     when: ({ cesdk }) => {
       if (cesdk.engine.editor.getEditMode() !== 'Transform') return false;
@@ -435,8 +506,8 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     scope: [
       'ly.img.scope.canvas',
       'ly.img.scope.videoTimeline',
-      '//ly.img.panel/layers',
-      '//ly.img.panel/inspector'
+      'ly.img.panel.layerList',
+      'ly.img.panel.inspector'
     ],
     when: ({ cesdk }) => {
       if (cesdk.engine.editor.getEditMode() !== 'Transform') return false;
@@ -688,7 +759,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop up',
     category: 'Movement',
     run: 'crop.nudgeDown',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -698,7 +769,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop down',
     category: 'Movement',
     run: 'crop.nudgeUp',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -708,7 +779,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop left',
     category: 'Movement',
     run: 'crop.nudgeRight',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -718,7 +789,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop right',
     category: 'Movement',
     run: 'crop.nudgeLeft',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -728,7 +799,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop up (extended step)',
     category: 'Movement',
     run: 'crop.nudgeDownExtended',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -738,7 +809,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop down (extended step)',
     category: 'Movement',
     run: 'crop.nudgeUpExtended',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -748,7 +819,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop left (extended step)',
     category: 'Movement',
     run: 'crop.nudgeRightExtended',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -758,7 +829,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop right (extended step)',
     category: 'Movement',
     run: 'crop.nudgeLeftExtended',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1

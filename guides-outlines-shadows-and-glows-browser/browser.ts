@@ -89,12 +89,14 @@ class Example implements EditorPlugin {
 
     // Set text color to white for contrast
     const textFill = engine.block.getFill(textBlock);
-    engine.block.setColor(textFill, 'fill/color/value', {
-      r: 1.0,
-      g: 1.0,
-      b: 1.0,
-      a: 1.0
-    });
+    if (textFill != null) {
+      engine.block.setColor(textFill, 'fill/color/value', {
+        r: 1.0,
+        g: 1.0,
+        b: 1.0,
+        a: 1.0
+      });
+    }
 
     // Check if block supports drop shadows
     const canHaveDropShadow = engine.block.supportsDropShadow(textBlock);

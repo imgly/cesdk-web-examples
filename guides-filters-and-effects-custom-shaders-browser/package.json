@@ -1,0 +1,21 @@
+{
+  "name": "guides-filters-and-effects-custom-shaders-browser",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:syntax": "tsc --project tsconfig.json --noEmit",
+    "postinstall": "node -e \"const fs=require('node:fs');const p='../shared/scripts/generate-local-tsconfig.mjs';if(fs.existsSync(p)){const r=require('node:child_process').spawnSync(process.execPath,[p],{stdio:'inherit'});process.exit(r.status??1)}else{fs.writeFileSync('tsconfig.local.json','{}\\n')}\""
+  },
+  "dependencies": {
+    "@cesdk/cesdk-js": "^1.88.0-rc.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.0",
+    "vite": "^8.3.4"
+  }
+}

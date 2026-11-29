@@ -97,25 +97,26 @@ export default class CustomizeBehaviorExample implements EditorPlugin {
   }
 
   private demonstratePanelManagement(cesdk: any): void {
-    // Check if inspector panel is open
-    const isInspectorOpen = cesdk.ui.isPanelOpen('//ly.img.panel/inspector');
+    // Check if the asset library panel is open
+    const isLibraryOpen =
+      cesdk.panels.getState('ly.img.panel.assetLibrary').status !== 'closed';
     // eslint-disable-next-line no-console
-    console.log('Inspector panel open:', isInspectorOpen);
+    console.log('Asset library panel open:', isLibraryOpen);
 
     // Open panel conditionally
-    if (!isInspectorOpen) {
-      cesdk.ui.openPanel('//ly.img.panel/inspector');
+    if (!isLibraryOpen) {
+      cesdk.panels.open('ly.img.panel.assetLibrary');
     }
 
     // Close panel after delay (for demonstration)
     setTimeout(() => {
-      cesdk.ui.closePanel('//ly.img.panel/inspector');
+      cesdk.panels.close('ly.img.panel.assetLibrary');
       // eslint-disable-next-line no-console
-      console.log('Inspector panel closed');
+      console.log('Asset library panel closed');
     }, 2000);
 
     // Find all available panels
-    const allPanels = cesdk.ui.findAllPanels();
+    const allPanels = cesdk.panels.list();
     // eslint-disable-next-line no-console
     console.log('Available panels:', allPanels);
   }
@@ -299,7 +300,7 @@ export default class CustomizeBehaviorExample implements EditorPlugin {
 
         // Show panel when blocks are selected
         if (selectedBlocks.length > 0) {
-          cesdk.ui.openPanel('//ly.img.panel/inspector');
+          cesdk.panels.open('ly.img.panel.inspector');
         }
       }
     }, 1000);
@@ -320,7 +321,7 @@ export default class CustomizeBehaviorExample implements EditorPlugin {
           });
 
           // Open inspector panel
-          cesdk.ui.openPanel('//ly.img.panel/inspector');
+          cesdk.panels.open('ly.img.panel.inspector');
         }
 
         if (event.type === 'Destroyed') {

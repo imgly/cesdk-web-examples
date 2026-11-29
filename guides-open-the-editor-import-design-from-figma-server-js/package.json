@@ -9,14 +9,14 @@
     "check:syntax": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@cesdk/node": "^1.87.0",
+    "@cesdk/node": "^1.88.0-rc.0",
     "dotenv": "^16.0.0",
-    "@imgly/figma-importer": "^0.1.1"
+    "@imgly/figma-importer": "^0.2.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "tsx": "^4.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^6.0.0"
   },
   "engines": {
     "node": "^22.15.0 || >=23.8.0"

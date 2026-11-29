@@ -247,7 +247,7 @@ class Example implements EditorPlugin {
         Button('my-server-dock-button', {
           label: 'My Server',
           onClick: () => {
-            cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+            cesdk.panels.open('ly.img.panel.assetLibrary', {
               payload: { entries: ['my-server-assets'] }
             });
           }
@@ -256,7 +256,7 @@ class Example implements EditorPlugin {
     );
 
     // Open the asset library to show our custom server assets
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: { entries: ['my-server-assets'] }
     });
 

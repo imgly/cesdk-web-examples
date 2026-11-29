@@ -27,6 +27,7 @@ export function setupFeatures(cesdk: CreativeEditorSDK): void {
     'ly.img.canvas.bar': { enabled: true },
     'ly.img.canvas.menu': { enabled: true },
     'ly.img.combine': { enabled: true },
+    'ly.img.convertToShape': { enabled: true },
     'ly.img.crop': { enabled: true },
     'ly.img.cutout': { enabled: true },
     'ly.img.delete': { enabled: true },
@@ -75,6 +76,7 @@ export function setupFeatures(cesdk: CreativeEditorSDK): void {
         fontSizeUnit: { enabled: false }
       }
     },
+    'ly.img.panels': { enabled: true },
     // 'ly.img.placeholder': { enabled: true },
     'ly.img.playbackSpeed': { enabled: true },
     'ly.img.position': { enabled: true },
@@ -109,13 +111,45 @@ export function setupFeatures(cesdk: CreativeEditorSDK): void {
       // controlVisibility: 'always'
     },
     'ly.img.trim': { enabled: true },
+    // 'ly.img.variables': { enabled: true },
     // 'ly.img.vectorEdit': { enabled: true },
     'ly.img.video.caption': { enabled: true },
     'ly.img.video.timeline': {
       enabled: true,
       // Only show the active track in the timeline (hides inactive tracks)
       trackVisibility: 'active',
-      options: { ruler: { enabled: false } }
+      options: {
+        ruler: { enabled: false },
+        clips: {
+          options: {
+            // Graphic blocks enter the background track, but no stickers.
+            accepts: {
+              when: {
+                narrow: ({ engine, blockId, asset, mimeType }) => {
+                  const stickers = ['sticker', 'animatedSticker'];
+                  if (blockId != null)
+                    return (
+                      engine.block.getType(blockId) ===
+                        '//ly.img.ubq/graphic' &&
+                      !stickers.includes(engine.block.getKind(blockId))
+                    );
+                  const created =
+                    asset != null
+                      ? cesdk.utils.getCreatedBlockType(asset)
+                      : mimeType != null
+                      ? cesdk.utils.getCreatedBlockType({ mimeType })
+                      : undefined;
+                  return (
+                    created == null ||
+                    (created.type === '//ly.img.ubq/graphic' &&
+                      !stickers.includes(created.kind))
+                  );
+                }
+              }
+            }
+          }
+        }
+      }
     },
     'ly.img.volume': { enabled: true }
   });

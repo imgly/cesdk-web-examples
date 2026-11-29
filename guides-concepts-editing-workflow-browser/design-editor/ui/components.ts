@@ -62,10 +62,10 @@ export function setupComponents(cesdk: CreativeEditorSDK): void {
   //       variant: 'regular',
   //       label: 'Export',
   //       onClick: () => {
-  //         if (cesdk.ui.isPanelOpen('my-app.export-panel')) {
-  //           cesdk.ui.closePanel('my-app.export-panel');
+  //         if (cesdk.panels.getState('my-app.export-panel').status !== 'closed') {
+  //           cesdk.panels.close('my-app.export-panel');
   //         } else {
-  //           cesdk.ui.openPanel('my-app.export-panel');
+  //           cesdk.panels.open('my-app.export-panel');
   //         }
   //       }
   //     });
@@ -132,7 +132,7 @@ export function setupComponents(cesdk: CreativeEditorSDK): void {
   //   }
   // );
   //
-  // cesdk.ui.setPanelPosition('my-app.export-panel', 'right');
+  // cesdk.panels.configure('my-app.export-panel', { slot: ({ layout }) => layout === 'compact' ? 'ly.img.panels.bottom' : 'ly.img.panels.end' });
   // #endregion
 
   // Suppress unused variable warning

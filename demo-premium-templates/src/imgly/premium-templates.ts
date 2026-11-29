@@ -65,7 +65,7 @@ export async function openPremiumTemplate(
 
   // Before the scene is replaced, otherwise an open panel still points at a
   // block of the previous template. Loading resets the edit mode and history.
-  cesdk.ui.closePanel('*');
+  cesdk.panels.close('*');
   await engine.asset.apply(PREMIUM_TEMPLATES_SOURCE_ID, template);
 
   engine.block.findAllSelected().forEach((block) => {

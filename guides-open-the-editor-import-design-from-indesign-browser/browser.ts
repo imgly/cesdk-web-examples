@@ -377,7 +377,7 @@ class Example implements EditorPlugin {
     ]);
 
     // Open the IDML Templates library by default
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: {
         entries: ['idml-library-entry'],
         title: 'InDesign Templates'

@@ -32,12 +32,14 @@ try {
 
   // Set page background to light gray
   const pageFill = engine.block.getFill(page);
-  engine.block.setColor(pageFill, 'fill/color/value', {
-    r: 0.96,
-    g: 0.96,
-    b: 0.96,
-    a: 1.0
-  });
+  if (pageFill != null) {
+    engine.block.setColor(pageFill, 'fill/color/value', {
+      r: 0.96,
+      g: 0.96,
+      b: 0.96,
+      a: 1.0
+    });
+  }
 
   // ========================================
   // Section 1: Understanding Default URI Resolution

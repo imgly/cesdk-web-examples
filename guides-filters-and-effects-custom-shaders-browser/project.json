@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "build": {
+      "dependsOn": [
+        {
+          "projects": ["@cesdk/cesdk-js"],
+          "target": "build:subpaths"
+        }
+      ]
+    }
+  }
+}

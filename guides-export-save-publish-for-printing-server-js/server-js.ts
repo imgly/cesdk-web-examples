@@ -17,6 +17,11 @@ async function main(): Promise<void> {
   });
 
   try {
+    // The template's text uses fonts from IMG.LY's typeface library
+    await engine.asset.addLocalAssetSourceFromJSONURI(
+      `https://cdn.img.ly/packages/imgly/cesdk-engine/${CreativeEngine.version}/assets/ly.img.typeface/content.json`
+    );
+
     // Load a template scene - this will be our print design
     await engine.scene.load(
       'https://cdn.img.ly/assets/demo/v3/ly.img.template/templates/cesdk_postcard_1.scene'
@@ -83,6 +88,21 @@ async function main(): Promise<void> {
     writeFileSync('print-with-underlayer.pdf', underlayerBuffer);
     console.log(
       `PDF with underlayer exported (${(underlayerBuffer.length / 1024).toFixed(1)} KB)`
+    );
+
+    // Set the document information of the PDF. Empty or unset values keep the defaults
+    const documentInfoPdf = await engine.block.export(page, {
+      mimeType: 'application/pdf',
+      pdfTitle: 'Spring Flyer',
+      pdfCreator: 'My Print App',
+      pdfAuthor: 'Jane Doe',
+      pdfSubject: 'Flyer for the spring sale',
+      pdfKeywords: 'flyer, spring, sale'
+    });
+
+    writeFileSync(
+      'print-with-document-info.pdf',
+      Buffer.from(await documentInfoPdf.arrayBuffer())
     );
 
     // Export with specific dimensions for print output

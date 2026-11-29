@@ -45,8 +45,10 @@ async function main() {
 
     // Get and verify the current fill
     const fillId = engine.block.getFill(basicBlock);
-    const fillType = engine.block.getType(fillId);
-    console.log('Fill type:', fillType); // '//ly.img.ubq/fill/video'
+    if (fillId != null) {
+      const fillType = engine.block.getType(fillId);
+      console.log('Fill type:', fillType); // '//ly.img.ubq/fill/video'
+    }
 
     // ===== Section 2: Content Fill Modes =====
     // Cover mode: Fill entire block, may crop video

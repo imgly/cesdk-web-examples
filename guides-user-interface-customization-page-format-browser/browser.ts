@@ -172,7 +172,7 @@ class Example implements EditorPlugin {
     }
 
     // Open the page resize panel on startup
-    cesdk.ui.openPanel('//ly.img.panel/inspector/pageResize');
+    cesdk.panels.open('ly.img.panel.pageResize');
   }
 }
 

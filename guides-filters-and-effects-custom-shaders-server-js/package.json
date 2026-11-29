@@ -1,0 +1,21 @@
+{
+  "name": "guides-filters-and-effects-custom-shaders-server-js",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server-js.ts",
+    "build": "tsc --noEmit",
+    "check:syntax": "tsc --project tsconfig.json --noEmit",
+    "postinstall": "node -e \"const fs=require('node:fs');const p='../shared/scripts/generate-local-tsconfig.mjs';if(fs.existsSync(p)){const r=require('node:child_process').spawnSync(process.execPath,[p],{stdio:'inherit'});process.exit(r.status??1)}else{fs.writeFileSync('tsconfig.local.json','{}\\n')}\""
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "@cesdk/node-native": "^1.88.0-rc.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^6.0.0"
+  }
+}

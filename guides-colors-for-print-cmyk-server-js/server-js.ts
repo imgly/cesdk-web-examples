@@ -46,13 +46,15 @@ try {
 
   // Set page background to light gray (using CMYK)
   const pageFill = engine.block.getFill(page);
-  engine.block.setColor(pageFill, 'fill/color/value', {
-    c: 0.0,
-    m: 0.0,
-    y: 0.0,
-    k: 0.04,
-    tint: 1.0
-  });
+  if (pageFill != null) {
+    engine.block.setColor(pageFill, 'fill/color/value', {
+      c: 0.0,
+      m: 0.0,
+      y: 0.0,
+      k: 0.04,
+      tint: 1.0
+    });
+  }
 
   // Helper function to create a graphic block with a color fill
   const createColorBlock = (

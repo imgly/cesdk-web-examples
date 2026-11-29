@@ -33,6 +33,7 @@ import packageJson from './package.json';
  * - Changing a variable to update every bound property
  * - Reading and removing bindings
  * - Renaming variables and the name rules
+ * - The Variables panel in the editor
  */
 class Example implements EditorPlugin {
   name = packageJson.name;
@@ -71,6 +72,32 @@ class Example implements EditorPlugin {
     await cesdk.addPlugin(new TextComponentAssetSource());
     await cesdk.addPlugin(new TypefaceAssetSource());
     await cesdk.addPlugin(new VectorShapeAssetSource());
+
+    // Enable the variables feature, and add a dock button at the end of the
+    // dock that opens and closes the Variables panel
+    cesdk.features.configure({ 'ly.img.variables': { enabled: true } });
+    const isVariablesShown = () =>
+      cesdk.panels.getState('ly.img.panel.variables').status === 'visible';
+    cesdk.ui.insertOrderComponent(
+      { in: 'ly.img.dock', position: 'end' },
+      {
+        id: 'ly.img.assetLibrary.dock',
+        key: 'ly.img.variables',
+        icon: '@imgly/VariableDots',
+        label: 'panel.variables',
+        entries: [],
+        isDisabled: () =>
+          cesdk.features.evaluate('ly.img.variables').status !== 'available',
+        isSelected: isVariablesShown,
+        onClick: () => {
+          if (isVariablesShown()) {
+            cesdk.panels.close('ly.img.panel.variables');
+          } else {
+            cesdk.panels.open('ly.img.panel.variables');
+          }
+        }
+      }
+    );
 
     await cesdk.actions.run('scene.create', {
       page: { width: 800, height: 600, unit: 'Pixel' }
@@ -115,8 +142,8 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(card, 40);
     engine.block.setPositionY(card, 40);
     engine.block.appendChild(page, card);
-    const cardFill = engine.block.getFill(card);
-    const cardShape = engine.block.getShape(card);
+    const cardFill = engine.block.getFill(card)!;
+    const cardShape = engine.block.getShape(card)!;
 
     // An image with an image fill
     const image = engine.block.create('graphic');
@@ -224,6 +251,11 @@ class Example implements EditorPlugin {
         console.log(error.code); // 'BLOCK.VARIABLE_BINDING_UNSUPPORTED'
       }
     }
+
+    // Open the Variables panel on the row of the accent color
+    cesdk.panels.open('ly.img.panel.variables', {
+      payload: { variable: 'brand/accent' }
+    });
   }
 }
 

@@ -9,9 +9,9 @@ loadEnv();
  * Create a Collage (Server/Node.js)
  *
  * This example demonstrates how to create collages programmatically:
- * 1. Creating a scene with images
- * 2. Loading a layout scene file
- * 3. Transferring content from the original scene to the layout
+ * 1. Loading a layout scene file
+ * 2. Adding the images on a page of their own
+ * 3. Transferring content from that page to the layout
  * 4. Exporting the final collage
  */
 
@@ -64,16 +64,25 @@ async function run() {
     engine = await CreativeEngine.init(config);
     console.log('✓ Engine initialized');
 
-    // Create a scene with images to arrange in a collage
-    const scene = engine.scene.create();
+    // The layout's text uses a font from IMG.LY's typeface library
+    await engine.asset.addLocalAssetSourceFromJSONURI(
+      `https://cdn.img.ly/packages/imgly/cesdk-engine/${CreativeEngine.version}/assets/ly.img.typeface/content.json`
+    );
+
+    // Load a layout template that defines the collage structure
+    // The layout contains positioned placeholder blocks
+    const layoutUrl =
+      'https://cdn.img.ly/assets/demo/v3/ly.img.template/templates/cesdk_collage_1.scene';
+
+    await engine.scene.loadFromURL(layoutUrl);
+    const layoutPage = engine.scene.getPages()[0];
+
+    console.log('✓ Layout template loaded');
+
+    // Add the images to arrange on a page of their own in the layout's scene
     const page = engine.block.create('page');
-    engine.block.appendChild(scene, page);
+    engine.block.appendChild(engine.scene.get()!, page);
 
-    // Set page dimensions for the collage
-    engine.block.setWidth(page, 1080);
-    engine.block.setHeight(page, 1080);
-
-    // Add sample images to the page
     const imageUrls = [
       'https://img.ly/static/ubq_samples/imgly_logo.jpg',
       'https://img.ly/static/ubq_samples/sample_1.jpg',
@@ -83,6 +92,7 @@ async function run() {
 
     for (let i = 0; i < imageUrls.length; i++) {
       const graphic = engine.block.create('graphic');
+      engine.block.setShape(graphic, engine.block.createShape('rect'));
       const imageFill = engine.block.createFill('image');
       engine.block.setString(
         imageFill,
@@ -90,28 +100,18 @@ async function run() {
         imageUrls[i]
       );
       engine.block.setFill(graphic, imageFill);
+      engine.block.setKind(graphic, 'image');
 
       // Position images in a simple grid (will be rearranged by layout)
-      engine.block.setPositionX(graphic, (i % 2) * 540);
-      engine.block.setPositionY(graphic, Math.floor(i / 2) * 540);
-      engine.block.setWidth(graphic, 540);
-      engine.block.setHeight(graphic, 540);
+      engine.block.setPositionX(graphic, (i % 2) * 100);
+      engine.block.setPositionY(graphic, Math.floor(i / 2) * 100);
+      engine.block.setWidth(graphic, 100);
+      engine.block.setHeight(graphic, 100);
 
       engine.block.appendChild(page, graphic);
     }
 
-    console.log(`✓ Scene created with ${imageUrls.length} images`);
-
-    // Load a layout template that defines the collage structure
-    // The layout contains positioned placeholder blocks
-    const layoutUrl =
-      'https://cdn.img.ly/assets/demo/v3/ly.img.template/templates/cesdk_collage_1.scene';
-
-    const layoutSceneString = await fetch(layoutUrl).then((res) => res.text());
-    const layoutBlocks = await engine.block.loadFromString(layoutSceneString);
-    const layoutPage = layoutBlocks[0];
-
-    console.log('✓ Layout template loaded');
+    console.log(`✓ Added ${imageUrls.length} images`);
 
     // Collect image blocks from both pages
     const sourceBlocks = getChildrenTree(engine, page);
@@ -143,6 +143,7 @@ async function run() {
       // Get the source image fill
       const sourceFill = engine.block.getFill(sourceBlock);
       const targetFill = engine.block.getFill(targetBlock);
+      if (sourceFill == null || targetFill == null) continue;
 
       // Transfer the image URI
       const imageUri = engine.block.getString(
@@ -182,7 +183,7 @@ async function run() {
 
     console.log(`✓ Transferred ${transferCount} images to layout`);
 
-    // Transfer text content (if both scenes have text blocks)
+    // Transfer text content (if both pages have text blocks)
     const sourceTexts = sourceBlocks.filter(
       (id) => engine!.block.getType(id) === '//ly.img.ubq/text'
     );
@@ -220,24 +221,16 @@ async function run() {
       console.log(`✓ Transferred ${textTransferCount} text blocks`);
     }
 
-    // Export the final collage
-    // Use the layout page dimensions for the export
-    const layoutWidth = engine.block.getWidth(layoutPage);
-    const layoutHeight = engine.block.getHeight(layoutPage);
-
+    // Export the final collage at the layout page's size
     const blob = await engine.block.export(layoutPage, {
-      mimeType: 'image/png',
-      targetWidth: layoutWidth,
-      targetHeight: layoutHeight
+      mimeType: 'image/png'
     });
 
     const buffer = Buffer.from(await blob.arrayBuffer());
     writeFileSync('collage-output.png', buffer);
-    console.log(
-      `✓ Exported collage to collage-output.png (${layoutWidth}x${layoutHeight})`
-    );
+    console.log('✓ Exported collage to collage-output.png');
 
-    // Clean up temporary blocks
+    // Remove the page that held the source images
     engine.block.destroy(page);
     console.log('✓ Cleanup completed');
 

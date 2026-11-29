@@ -4,13 +4,12 @@ This example demonstrates how to use CE.SDK's Panel API to customize the user in
 
 ## Features Demonstrated
 
-- **Opening and Closing Panels**: Programmatically show and hide panels
-- **Panel Positioning**: Position panels on the left or right side of the canvas
-- **Floating Panels**: Make panels float over the canvas or dock beside it
-- **Panel State Checking**: Check if panels are open before performing actions
-- **Finding Panels**: Discover all available panels and filter by criteria
+- **Opening and Closing Panels**: Show panels, open one from another, and close them
+- **Panel Sides**: Set the side a panel docks on, and move or resize it from code
+- **Panel Rules**: Pin a panel, keep it open, or let it overlay the canvas
+- **Panel State Checking**: Check which panels are open and which one is on top
 - **Panel Payloads**: Pass data to panels (like asset library entries)
-- **Responsive Panel Layouts**: Adjust panel behavior based on viewport size
+- **Saving the Arrangement**: Save where users moved panels and restore it later
 
 ## Getting Started
 
@@ -61,21 +60,21 @@ npm run check:lint
 
 CE.SDK provides several built-in panels:
 
-- `//ly.img.panel/inspector` - Block inspector panel
-- `//ly.img.panel/assetLibrary` - Main asset library
-- `//ly.img.panel/assetLibrary.replace` - Replacement asset library
-- `//ly.img.panel/settings` - Settings panel
+- `ly.img.panel.inspector` - Block inspector panel
+- `ly.img.panel.assetLibrary` - Asset library
+- `ly.img.panel.replace` - Replace panel; it swaps the content of the block in its payload `{ block }`
+- `ly.img.panel.color` - Color panel for one color of a block
+- `ly.img.panel.settings` - Settings panel
 
 ### Panel API Methods
 
-- `cesdk.ui.openPanel(panelId, options?)` - Open a panel
-- `cesdk.ui.closePanel(panelId)` - Close panels (supports wildcards)
-- `cesdk.ui.isPanelOpen(panelId, criteria?)` - Check if panel is open
-- `cesdk.ui.findAllPanels(criteria?)` - Find panels by criteria
-- `cesdk.ui.setPanelPosition(panelId, position)` - Set default position
-- `cesdk.ui.setPanelFloating(panelId, floating)` - Set floating behavior
-- `cesdk.ui.getPanelPosition(panelId)` - Get panel position
-- `cesdk.ui.getPanelFloating(panelId)` - Get floating state
+- `cesdk.panels.open(id, options?)` - Show a panel, optionally as a detail of a parent panel (`parent`) or next to the panels in its slot (`replace: false`)
+- `cesdk.panels.close(idOrPattern, options?)` - Close a panel, or every closable panel with `'*'`, optionally only those in a slot or under a parent
+- `cesdk.panels.configure(idOrPattern, settings)` - Set how a panel behaves, including the slot it opens in, its size and whether it floats
+- `cesdk.panels.getState(id)` - Read a panel's `status` (`'closed'`, `'hidden'` or `'visible'`), `payload`, `slot` and `parent`
+- `cesdk.panels.list(filter?)` - List the ids of panels, filtered by status, slot or parent
+- `cesdk.panels.onChange(listener)` - Get notified when a panel opens, closes or changes
+- `cesdk.panels.getArrangement()` and `cesdk.panels.setArrangement(saved)` - Save and restore what users arranged
 
 ## Learn More
 

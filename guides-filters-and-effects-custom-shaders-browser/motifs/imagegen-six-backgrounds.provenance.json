@@ -1,0 +1,133 @@
+{
+  "generator": "Built-in image_gen.imagegen tool",
+  "mode": "generate",
+  "model": "Not exposed by the built-in tool",
+  "generated_date": "2026-11-09",
+  "requested_format": "Landscape 8:5 full-bleed backgrounds, opaque PNG",
+  "delivered_format": "WebP, cwebp 1.6.0 -q 90; image dimensions unchanged. Original generated PNGs preserved.",
+  "source_preservation": "Originals remain in $CODEX_HOME/generated_images. Destination files are copies.",
+  "use": "Shader showcase source imagery; distortion/printing/screen treatments are supplied by the shader.",
+  "assets": [
+    {
+      "file": "ripple-water.webp",
+      "bytes": 673052,
+      "width": 1586,
+      "height": 992,
+      "sha256": "46bfc6a2eaf33b7d62ce98288b32ea81c43574a61ecef5f80098ac53e6a54afb",
+      "source_original": {
+        "directory": "$CODEX_HOME/generated_images/01a1b879-f4de-7373-afa4-a9fa3d02f633",
+        "basename": "exec-b027550c-0749-4d6d-8b0c-7cee84d68531.png",
+        "sha256": "ea8c1704b057ad1d23d0cfc696318431b1b53934840e55529fb791033c991c57"
+      },
+      "tool_request": {
+        "prompt": "Use case: photorealistic-natural. Asset type: full-bleed background photograph for an interactive water-ripple shader demo. Primary request: a crisp turquoise shoreline and clear shallow seawater, seen from a slightly elevated coastal viewpoint; visible pale sand beneath transparent water, intricate natural surface highlights and a sharply detailed rocky shoreline entering the composition. Composition: landscape 8:5, 1536 by 960 pixels, water texture across most of the frame with recognizable shoreline details; edge-to-edge scene. Lighting: clear daylight, luminous turquoise with natural contrast. Constraints: sharp focus across the scene, natural undistorted image, no artificial ripple filter, no baked blur, no vignette, no depth-of-field blur, no UI, words, watermarks, brands, frames or borders. The shader will add the distortion later.",
+        "transparent_background": false
+      },
+      "inspection": "Clear turquoise shallows, fine highlights and sharp rocks; no artificial distortion.",
+      "source_png_metadata": {
+        "file": "ripple-water.png",
+        "bytes": 3674609,
+        "sha256": "ea8c1704b057ad1d23d0cfc696318431b1b53934840e55529fb791033c991c57",
+        "width": 1586,
+        "height": 992
+      }
+    },
+    {
+      "file": "heat-road.webp",
+      "bytes": 522758,
+      "width": 1586,
+      "height": 992,
+      "sha256": "98313981ee5f71de1e04f3fef1a4cdb2aa9a296f2d231ae1d779de0207e7191f",
+      "source_original": {
+        "directory": "$CODEX_HOME/generated_images/01a1b879-f4de-7373-afa4-a9fa3d02f633",
+        "basename": "exec-5ee59c3b-add6-417e-97e5-029bcd04efe5.png",
+        "sha256": "ef8824e2066b482dff44ca09554294ca67877cc04be3307774446f34a113a8cb"
+      },
+      "tool_request": {
+        "prompt": "Use case: photorealistic-natural. Asset type: full-bleed source photograph for an interactive heat-haze shader demo. Primary request: a sharp desert road through an arid landscape, an unbranded two-lane asphalt road with clean perspective lines extending toward layered sandstone mesas, detailed rocky shoulders, sparse dry shrubs and a deep clear sky. Composition: cinematic landscape 8:5, 1536 by 960 pixels, road leading into the middle distance, recognizable crisp foreground and distant rock formations. Lighting: hot late-afternoon sunlight with strong clear edges and warm desert colors. Constraints: zero visible atmospheric heat shimmer or mirage, no preapplied haze, no blur, no distortion, no grain filter, no depth-of-field blur, no words, UI, signs, watermarks, brands, frames or borders. Everything remains sharp so a later shader can supply the heat distortion.",
+        "transparent_background": false
+      },
+      "inspection": "Sharp road, shrubs and mesa edges; no heat shimmer preapplied.",
+      "source_png_metadata": {
+        "file": "heat-road.png",
+        "bytes": 3403769,
+        "sha256": "ef8824e2066b482dff44ca09554294ca67877cc04be3307774446f34a113a8cb",
+        "width": 1586,
+        "height": 992
+      }
+    },
+    {
+      "file": "robot-workshop.webp",
+      "bytes": 578028,
+      "width": 1586,
+      "height": 992,
+      "sha256": "285be4a5f08544d3b95f7fa4a57ead821aa5e865147d676244426c99b1a88fbc",
+      "source_original": {
+        "directory": "$CODEX_HOME/generated_images/01a1b879-f4de-7373-afa4-a9fa3d02f633",
+        "basename": "exec-acf0dcf6-2806-4912-a262-ff1dcf362893.png",
+        "sha256": "ea39bdf2a4cd7f7377d8c2d21d6824638f9fae0d0adbb345ea6dda7625d0152a"
+      },
+      "tool_request": {
+        "prompt": "Use case: stylized-concept. Asset type: highly detailed full-bleed background image shared by interactive ASCII and hologram shader demonstrations. Primary request: a friendly retro robot in a richly detailed small workshop, with rounded brushed-metal body, expressive round eyes, simple approachable face, mechanical hands at a wooden workbench, neatly arranged tools, copper wiring, spare gears and small unbranded analog instruments. Style: warm, tactile cinematic 3D illustration with physically convincing materials, clear forms and lots of small high-contrast detail. Composition: landscape 8:5, 1536 by 960 pixels, waist-up robot centered within its workshop, varied detail throughout the frame, no empty layout area. Lighting: crisp warm task lighting with restrained cool edge accents and visible shadow detail. Constraints: a normal solid physical robot, no holographic transparency, no ASCII art, no scanlines, no glitch, no baked shader effects, no blur or distorted geometry, no words, lettering, UI, watermarks, brands, frames or borders.",
+        "transparent_background": false
+      },
+      "inspection": "Friendly physical robot with detailed tools, brushed metal and clear light/dark contrast; no hologram or ASCII treatment.",
+      "source_png_metadata": {
+        "file": "robot-workshop.png",
+        "bytes": 3247991,
+        "sha256": "ea39bdf2a4cd7f7377d8c2d21d6824638f9fae0d0adbb345ea6dda7625d0152a",
+        "width": 1586,
+        "height": 992
+      }
+    },
+    {
+      "file": "halftone-still-life.webp",
+      "bytes": 384322,
+      "width": 1586,
+      "height": 992,
+      "sha256": "c289ffa4a01f26954aef5c0c292b4d5d924ad8513337a522b6653d8ebf752f8b",
+      "source_original": {
+        "directory": "$CODEX_HOME/generated_images/01a1b879-f4de-7373-afa4-a9fa3d02f633",
+        "basename": "exec-d89d458b-63f1-46dc-9373-5d29451380b6.png",
+        "sha256": "c4b55df1e7d031203f83397bacd2020cf9627b7da00b2e635f99e16cb4adedf1"
+      },
+      "tool_request": {
+        "prompt": "Use case: product-mockup. Asset type: colorful editorial still-life source image for an interactive CMYK-halftone shader demonstration. Primary request: a carefully art-directed tactile still life of colorful geometric paper forms, a glass sphere, a glossy ceramic cylinder, folded paper and fabric with fine visible texture. Style: high-end editorial studio photography with convincing physical materials and nuanced surfaces. Composition: landscape 8:5, 1536 by 960 pixels, dense balanced composition filled with crisp overlapping circles, arches, blocks and draped material, clear shadows and recognizable silhouettes across the frame. Color palette: saturated cyan, magenta, sunny yellow, cobalt and warm coral on a cream studio surface. Lighting: directional clean studio light, rich continuous-tone gradients on real objects, everything in sharp focus. Constraints: no printed halftone dots, no preapplied CMYK separation, no grain or posterization, no blur, no distortion, no typography, words, UI, brands, watermarks, frames or borders. The later shader will create the printing effect.",
+        "transparent_background": false
+      },
+      "inspection": "Continuous-tone paper, fabric, glass and ceramic surfaces with saturated print-like colors; no halftone filter.",
+      "source_png_metadata": {
+        "file": "halftone-still-life.png",
+        "bytes": 2841748,
+        "sha256": "c4b55df1e7d031203f83397bacd2020cf9627b7da00b2e635f99e16cb4adedf1",
+        "width": 1586,
+        "height": 992
+      }
+    },
+    {
+      "file": "crt-test-card.webp",
+      "bytes": 79490,
+      "width": 1586,
+      "height": 992,
+      "sha256": "2c2756d2c1ad625cbb912bd20cdc54c50b10d73d090f4beeeb5397e036d63411",
+      "source_original": {
+        "directory": "$CODEX_HOME/generated_images/01a1b879-f4de-7373-afa4-a9fa3d02f633",
+        "basename": "exec-d95a6a5b-a0d2-489a-9102-bcc97c3e9122.png",
+        "sha256": "f8f27f56a6acd16ed81452bbba8f2f4edffced1ebe4e329e9fafd4017bb1a799"
+      },
+      "tool_request": {
+        "prompt": "Use case: stylized-concept. Asset type: flat full-bleed test-card image for an interactive retro CRT shader demonstration. Primary request: a tasteful 1980s analog television test-pattern design, rendered perfectly clean and geometrically straight as a normal digital source. Include a centered calibration circle, crisp fine black-and-white line wedges, neutral grayscale steps, saturated color bars, a restrained cyan/magenta/yellow/red/green/blue palette, and a precise rectangular grid with evenly spaced high-contrast geometry. Composition: landscape 8:5, 1536 by 960 pixels, balanced broadcast-era graphic composition edge-to-edge. Style: clean flat vector-like graphic, sharp hard edges and solid uniform fills, visually sophisticated vintage test card without imitating a branded broadcaster. Constraints: NO television set or monitor frame, NO CRT curvature, scanlines, noise, glow, pixel mask, chromatic aberration, distortion, blur, aging, static or preapplied screen effect. No letters, numerals, words, UI, logos, brands, watermarks, frames or borders. A later shader will add the CRT treatment.",
+        "transparent_background": false
+      },
+      "inspection": "Clean color bars, grid, grayscale and line wedges; no scanline, curvature or screen distortion.",
+      "source_png_metadata": {
+        "file": "crt-test-card.png",
+        "bytes": 1274370,
+        "sha256": "f8f27f56a6acd16ed81452bbba8f2f4edffced1ebe4e329e9fafd4017bb1a799",
+        "width": 1586,
+        "height": 992
+      }
+    }
+  ],
+  "packaging_manifest": "webp-packaging.json"
+}

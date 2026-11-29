@@ -137,7 +137,9 @@ class Example implements EditorPlugin {
 
     // Force load the first video's resource for thumbnails
     const videoBlockFill = engine.block.getFill(videoBlock);
-    await engine.block.forceLoadAVResource(videoBlockFill);
+    if (videoBlockFill != null) {
+      await engine.block.forceLoadAVResource(videoBlockFill);
+    }
 
     await engine.block.forceLoadAVResource(fill);
     engine.block.setTrimOffset(fill, 2.0);

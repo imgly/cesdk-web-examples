@@ -29,11 +29,7 @@ const PAGE_HEIGHT = 1080;
 const PAGE_DURATION = 12;
 
 type PanelSlot =
-  | 'storyboard'
-  | 'previewFrame'
-  | 'pagePreview'
-  | 'filmstrip'
-  | 'waveform';
+  'storyboard' | 'previewFrame' | 'pagePreview' | 'filmstrip' | 'waveform';
 
 /** Where each generated preview is placed on the page, in design units. */
 const PANEL_SLOTS: Record<PanelSlot, { x: number; y: number; width: number }> =

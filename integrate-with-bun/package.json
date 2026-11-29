@@ -7,14 +7,14 @@
   "devDependencies": {
     "bun-types": "latest",
     "patch-package": "^8.0.0",
-    "typescript": "^5.0.0",
+    "typescript": "^6.0.0",
     "@types/node": "^22.0.0"
   },
   "peerDependencies": {
-    "typescript": "^5.0.0"
+    "typescript": "^6.0.0"
   },
   "dependencies": {
-    "@cesdk/node": "^1.87.0"
+    "@cesdk/node": "^1.88.0-rc.0"
   },
   "scripts": {
     "check:syntax": "tsc --project tsconfig.json --noEmit",
