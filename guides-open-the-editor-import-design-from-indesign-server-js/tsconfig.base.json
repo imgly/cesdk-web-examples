@@ -11,8 +11,7 @@
     "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "allowJs": true,
-    "baseUrl": "."
+    "allowJs": true
   },
   "include": ["*.ts", "*.js"],
   "exclude": ["node_modules", "dist", "output"]

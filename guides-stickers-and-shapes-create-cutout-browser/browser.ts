@@ -85,7 +85,7 @@ class Example implements EditorPlugin {
     ]);
 
     // Open cutout library panel on startup
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: {
         entries: ['ly.img.cutout.entry']
       }

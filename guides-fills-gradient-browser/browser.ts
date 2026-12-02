@@ -89,12 +89,14 @@ class Example implements EditorPlugin {
 
     // Set page background to light gray
     const pageFill = engine.block.getFill(page);
-    engine.block.setColor(pageFill, 'fill/color/value', {
-      r: 0.95,
-      g: 0.95,
-      b: 0.95,
-      a: 1.0
-    });
+    if (pageFill != null) {
+      engine.block.setColor(pageFill, 'fill/color/value', {
+        r: 0.95,
+        g: 0.95,
+        b: 0.95,
+        a: 1.0
+      });
+    }
 
     // Calculate responsive grid layout based on page dimensions
     const pageWidth = engine.block.getWidth(page);
@@ -597,9 +599,11 @@ class Example implements EditorPlugin {
 
     // Get current fill from block
     const fillId = engine.block.getFill(block1);
-    const fillType = engine.block.getType(fillId);
-    // eslint-disable-next-line no-console
-    console.log('Fill type:', fillType); // '//ly.img.ubq/fill/gradient/linear'
+    if (fillId != null) {
+      const fillType = engine.block.getType(fillId);
+      // eslint-disable-next-line no-console
+      console.log('Fill type:', fillType); // '//ly.img.ubq/fill/gradient/linear'
+    }
 
     // Get gradient color stops
     const colorStops = engine.block.getGradientColorStops(

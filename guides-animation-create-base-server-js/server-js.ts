@@ -182,7 +182,7 @@ async function main() {
     );
 
     // Replace in animation (destroy old one first to avoid memory leaks)
-    if (engine.block.isValid(currentIn)) {
+    if (currentIn != null && engine.block.isValid(currentIn)) {
       engine.block.destroy(currentIn);
     }
     const newInAnimation = engine.block.createAnimation('wipe');

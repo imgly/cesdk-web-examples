@@ -179,7 +179,7 @@ class Example implements EditorPlugin {
     // Place the first PDF page through the same source, as a click would.
     await engine.asset.apply(PDF_SOURCE_ID, pdfPages[0]);
 
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: { entries: ['pdf-pages-entry'], title: 'PDF Pages' }
     });
   }

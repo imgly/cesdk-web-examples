@@ -128,9 +128,8 @@ class Example implements EditorPlugin {
       ]
     });
 
-    const customSourceId = await engine.asset.addLocalAssetSourceFromJSONString(
-      customAssetJSON
-    );
+    const customSourceId =
+      await engine.asset.addLocalAssetSourceFromJSONString(customAssetJSON);
     console.log('Created custom asset source:', customSourceId);
 
     // When loading from string, you can specify a custom base path

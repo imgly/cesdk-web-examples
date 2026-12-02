@@ -90,12 +90,14 @@ async function main() {
     // Replace image content by updating the fill's image URI
     const [productImage] = engine.block.findByName('product-image');
     const fill = engine.block.getFill(productImage);
-    engine.block.setString(
-      fill,
-      'fill/image/imageFileURI',
-      'https://img.ly/static/ubq_samples/sample_2.jpg'
-    );
-    console.log('Image replaced');
+    if (fill != null) {
+      engine.block.setString(
+        fill,
+        'fill/image/imageFileURI',
+        'https://img.ly/static/ubq_samples/sample_2.jpg'
+      );
+      console.log('Image replaced');
+    }
 
     // Create another text block for direct replacement
     const subtitleText = engine.block.create('text');

@@ -22,6 +22,10 @@ class Example implements EditorPlugin {
     engine.scene.create('VerticalStack', {
       page: { size: { width: 800, height: 600 } }
     });
+    const [stack] = engine.block.findByType('stack');
+    // Without a spacing, the page label sits on the page edge.
+    engine.block.setFloat(stack, 'stack/spacing', 48);
+    engine.block.setBool(stack, 'stack/spacingInScreenspace', true);
 
     // Find the page that was automatically created
     const pages = engine.block.findByType('page');

@@ -196,8 +196,8 @@ export default class CreateCustomPanelExample implements EditorPlugin {
       builder.Button('toggle', {
         label: 'Settings',
         icon: '@imgly/Settings',
-        isActive: cesdk.ui.isPanelOpen('my-settings'),
-        onClick: () => cesdk.ui.openPanel('my-settings')
+        isActive: cesdk.panels.getState('my-settings').status !== 'closed',
+        onClick: () => cesdk.panels.open('my-settings')
       });
     });
 
@@ -206,6 +206,6 @@ export default class CreateCustomPanelExample implements EditorPlugin {
       'settings-btn'
     ]);
 
-    cesdk.ui.openPanel('my-settings');
+    cesdk.panels.open('my-settings');
   }
 }

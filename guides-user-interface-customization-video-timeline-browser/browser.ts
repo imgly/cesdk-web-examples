@@ -131,6 +131,87 @@ class Example implements EditorPlugin {
       'ly.img.video.timeline': { trackVisibility: 'all' }
     });
 
+    // Draw every clip 40px tall.
+    cesdk.features.configure({
+      'ly.img.video.timeline': { clipHeight: 40 }
+    });
+
+    // Go back to the timeline's own height for each kind of clip.
+    cesdk.features.configure({
+      'ly.img.video.timeline': { clipHeight: 'auto' }
+    });
+
+    // Decide per clip: audio clips as tall as overlay clips, every other clip
+    // and an empty track keep the height set before.
+    cesdk.features.configure({
+      'ly.img.video.timeline': {
+        clipHeight: ({ blockId, engine: reader, previous }) => {
+          if (blockId == null) return previous;
+          return reader.block.getType(blockId) === '//ly.img.ubq/audio'
+            ? 32
+            : previous;
+        }
+      }
+    });
+
+    // Grey clips, without colors by content.
+    cesdk.features.configure({
+      'ly.img.video.timeline': { clipColor: 'none' }
+    });
+
+    // Color every clip with the theme's purple.
+    cesdk.features.configure({
+      'ly.img.video.timeline': { clipColor: 'purple' }
+    });
+
+    // Decide per clip: clips named "Draft" in red, every other clip keeps
+    // the color set before.
+    cesdk.features.configure({
+      'ly.img.video.timeline': {
+        clipColor: ({ blockId, engine: reader, previous }) => {
+          if (blockId == null) return previous;
+          return reader.block.getName(blockId) === 'Draft' ? 'red' : previous;
+        }
+      }
+    });
+
+    // Let only graphic blocks that are not stickers into the background track:
+    // videos, images and color shapes; no text, stickers or audio.
+    // The rule judges a block, or a library card or file before it is added.
+    cesdk.features.configure({
+      'ly.img.video.timeline': {
+        options: {
+          clips: {
+            options: {
+              accepts: {
+                when: {
+                  narrow: ({ engine: reader, blockId, asset, mimeType }) => {
+                    let created;
+                    if (blockId != null) {
+                      created = {
+                        type: reader.block.getType(blockId),
+                        kind: reader.block.getKind(blockId)
+                      };
+                    } else if (asset != null) {
+                      created = cesdk.utils.getCreatedBlockType(asset);
+                    } else if (mimeType != null) {
+                      created = cesdk.utils.getCreatedBlockType({ mimeType });
+                    }
+                    // Unknown until the file loads: the block is judged once added.
+                    if (created == null) return true;
+                    return (
+                      created.type === '//ly.img.ubq/graphic' &&
+                      !['sticker', 'animatedSticker'].includes(created.kind)
+                    );
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    });
+
     // Keep the transition control between adjacent clips permanently visible
     // instead of revealing it only on hover.
     cesdk.features.configure({
@@ -178,7 +259,7 @@ class Example implements EditorPlugin {
     });
 
     cesdk.actions.register('addClip', () => {
-      cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+      cesdk.panels.open('ly.img.panel.assetLibrary', {
         payload: {
           entries: ['ly.img.image', 'ly.img.video'],
           applyAssetContext: { clipType: 'clip' }

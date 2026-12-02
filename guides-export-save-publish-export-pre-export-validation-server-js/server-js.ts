@@ -8,10 +8,7 @@ type ValidationSeverity = 'error' | 'warning';
 
 interface ValidationIssue {
   type:
-    | 'outside_page'
-    | 'protruding'
-    | 'text_obscured'
-    | 'unfilled_placeholder';
+    'outside_page' | 'protruding' | 'text_obscured' | 'unfilled_placeholder';
   severity: ValidationSeverity;
   blockId: number;
   blockName: string;
@@ -371,7 +368,7 @@ function isPlaceholderFilled(
   blockId: number
 ): boolean {
   const fillId = engine.block.getFill(blockId);
-  if (!fillId || !engine.block.isValid(fillId)) return false;
+  if (fillId == null || !engine.block.isValid(fillId)) return false;
 
   const fillType = engine.block.getType(fillId);
 

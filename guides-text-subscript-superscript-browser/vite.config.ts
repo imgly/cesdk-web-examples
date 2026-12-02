@@ -1,4 +1,5 @@
-import { defineConfig, type UserConfig } from "vite";
+import { defineConfig, type UserConfig } from 'vite';
+
 export default defineConfig(async (): Promise<UserConfig> => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const plugins: any[] = [];
@@ -6,7 +7,7 @@ export default defineConfig(async (): Promise<UserConfig> => {
   return {
     plugins,
     server: {
-      port: 5173,
-    },
+      port: 5173
+    }
   };
 });

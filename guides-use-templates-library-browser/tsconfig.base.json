@@ -19,6 +19,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["index.ts", "browser.ts"],
+  "include": ["index.ts", "browser.ts", "vite-env.d.ts"],
   "exclude": ["node_modules", "dist", "scripts", "vite.config.ts"]
 }

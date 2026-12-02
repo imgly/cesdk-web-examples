@@ -108,7 +108,7 @@ class Example implements EditorPlugin {
       const fill = engine.block.createFill('color');
       engine.block.setFill(page, fill);
     }
-    engine.block.setColor(engine.block.getFill(page), 'fill/color/value', {
+    engine.block.setColor(engine.block.getFill(page)!, 'fill/color/value', {
       r: 1.0,
       g: 1.0,
       b: 1.0,

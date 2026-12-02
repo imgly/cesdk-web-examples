@@ -184,7 +184,7 @@ class Example implements EditorPlugin {
     }, 2000);
 
     // Open the asset library to show the custom source
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: {
         entries: ['ly.img.image']
       }

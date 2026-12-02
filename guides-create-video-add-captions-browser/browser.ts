@@ -115,9 +115,8 @@ class Example implements EditorPlugin {
     // Import captions from SRT file
     // createCaptionsFromURI parses SRT/VTT and creates caption blocks with timing
     const captionSrtUrl = 'https://img.ly/static/examples/captions.srt';
-    const captionBlocks = await engine.block.createCaptionsFromURI(
-      captionSrtUrl
-    );
+    const captionBlocks =
+      await engine.block.createCaptionsFromURI(captionSrtUrl);
 
     // eslint-disable-next-line no-console
     console.log(`Imported ${captionBlocks.length} captions from SRT file`);
@@ -222,7 +221,7 @@ class Example implements EditorPlugin {
     engine.block.setPlaybackTime(page, 1);
 
     // Open the caption inspector panel
-    cesdk.ui.openPanel('//ly.img.panel/inspector/caption');
+    cesdk.panels.open('ly.img.panel.caption');
 
     // eslint-disable-next-line no-console
     console.log(

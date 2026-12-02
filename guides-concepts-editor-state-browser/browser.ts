@@ -153,7 +153,6 @@ class Example implements EditorPlugin {
     // Get the cursor type to display the appropriate mouse cursor
     const cursorType = engine.editor.getCursorType();
     console.log('Cursor type:', cursorType);
-    // Returns: 'Arrow', 'Move', 'MoveNotPermitted', 'Resize', 'Rotate', or 'Text'
 
     // Get cursor rotation for directional cursors like resize handles
     const cursorRotation = engine.editor.getCursorRotation();

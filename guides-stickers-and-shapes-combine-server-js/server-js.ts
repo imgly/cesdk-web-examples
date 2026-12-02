@@ -14,6 +14,8 @@ config();
  * - Difference: Creating punch-out effects
  * - Intersection: Extracting overlapping areas
  * - XOR: Creating exclusion patterns
+ * - Merge: Joining outlines without a boolean operation
+ * - Editable combinations: adding, releasing and flattening parts
  * - Understanding fill inheritance
  */
 
@@ -99,9 +101,23 @@ try {
     unionCircle3
   ]);
 
-  // Merge three circles using Union operation
+  // Unite three circles with the Union operation
+  let unionResult: number | undefined;
   if (canCombineUnion) {
-    engine.block.combine([unionCircle1, unionCircle2, unionCircle3], 'Union');
+    unionResult = engine.block.combine(
+      [unionCircle1, unionCircle2, unionCircle3],
+      'Union'
+    );
+  }
+
+  // Outline the Union result, then turn the outline into a shape of its own
+  if (unionResult != null) {
+    engine.block.setStrokeEnabled(unionResult, true);
+    engine.block.setStrokeWidth(unionResult, 6);
+    engine.block.setStrokeColor(unionResult, { r: 0.1, g: 0.1, b: 0.1, a: 1 });
+    if (engine.block.isConvertibleToShape(unionResult)) {
+      engine.block.convertToShape(unionResult);
+    }
   }
 
   // Export Union result
@@ -136,13 +152,23 @@ try {
   engine.block.setPositionY(imageBlock, 30);
   engine.block.appendChild(page, imageBlock);
 
-  // Create text block for punch-out
+  // Create text block for punch-out. Its frame fits the letters.
   const textBlock = engine.block.create('text');
   engine.block.replaceText(textBlock, 'CUTOUT');
-  engine.block.setFloat(textBlock, 'text/fontSize', 120);
-  engine.block.setPositionX(textBlock, 60);
-  engine.block.setPositionY(textBlock, 90);
+  engine.block.setTextFontSize(textBlock, 80, { unit: 'Pixel' });
+  engine.block.setWidthMode(textBlock, 'Auto');
+  engine.block.setHeightMode(textBlock, 'Auto');
   engine.block.appendChild(page, textBlock);
+
+  // Center the text on the image
+  engine.block.setPositionX(
+    textBlock,
+    20 + (360 - engine.block.getFrameWidth(textBlock)) / 2
+  );
+  engine.block.setPositionY(
+    textBlock,
+    30 + (240 - engine.block.getFrameHeight(textBlock)) / 2
+  );
 
   // Ensure image is at bottom for Difference operation
   engine.block.sendToBack(imageBlock);
@@ -151,6 +177,8 @@ try {
 
   // Create punch-out text effect using Difference operation
   if (canCombineDiff) {
+    // combine throws for a text block whose fonts still load, so load them first.
+    await engine.block.forceLoadResources([textBlock]);
     engine.block.combine([imageBlock, textBlock], 'Difference');
   }
 
@@ -282,6 +310,153 @@ try {
   writeFileSync(`${outputDir}/combine-xor-result.png`, buffer);
   // eslint-disable-next-line no-console
   console.log('✓ Exported XOR result to output/combine-xor-result.png');
+
+  // ===== Demonstration 5: Merge Operation =====
+  engine.scene.create('VerticalStack', {
+    page: { size: { width: 400, height: 300 } }
+  });
+  page = engine.block.findByType('page')[0];
+
+  // A large and a small circle with the same center
+  const outerCircle = engine.block.create('graphic');
+  engine.block.setShape(
+    outerCircle,
+    engine.block.createShape('//ly.img.ubq/shape/ellipse')
+  );
+  engine.block.setFill(outerCircle, engine.block.createFill('color'));
+  engine.block.setWidth(outerCircle, 200);
+  engine.block.setHeight(outerCircle, 200);
+  engine.block.setPositionX(outerCircle, 100);
+  engine.block.setPositionY(outerCircle, 50);
+  engine.block.appendChild(page, outerCircle);
+
+  // Merge takes the fill of the top-most block
+  const innerCircle = engine.block.create('graphic');
+  engine.block.setShape(
+    innerCircle,
+    engine.block.createShape('//ly.img.ubq/shape/ellipse')
+  );
+  const mergeFill = engine.block.createFill('color');
+  engine.block.setColor(mergeFill, 'fill/color/value', {
+    r: 0.2,
+    g: 0.7,
+    b: 0.5,
+    a: 1.0
+  });
+  engine.block.setFill(innerCircle, mergeFill);
+  engine.block.setWidth(innerCircle, 100);
+  engine.block.setHeight(innerCircle, 100);
+  engine.block.setPositionX(innerCircle, 150);
+  engine.block.setPositionY(innerCircle, 100);
+  engine.block.appendChild(page, innerCircle);
+
+  // Keep both outlines as contours, then cut out the area where they overlap
+  const merged = engine.block.combine([outerCircle, innerCircle], 'Merge');
+  engine.block.setEnum(
+    engine.block.getShape(merged)!,
+    'shape/vector_path/fillRule',
+    'EvenOdd'
+  );
+
+  blob = await engine.block.export(page, { mimeType: 'image/png' });
+  buffer = Buffer.from(await blob.arrayBuffer());
+  writeFileSync(`${outputDir}/combine-merge-result.png`, buffer);
+  // eslint-disable-next-line no-console
+  console.log('✓ Exported Merge result to output/combine-merge-result.png');
+
+  // ===== Demonstration 6: Editable Combination =====
+  engine.scene.create('VerticalStack', {
+    page: { size: { width: 400, height: 300 } }
+  });
+  page = engine.block.findByType('page')[0];
+
+  const square = engine.block.create('graphic');
+  engine.block.setShape(
+    square,
+    engine.block.createShape('//ly.img.ubq/shape/rect')
+  );
+  const squareFill = engine.block.createFill('color');
+  engine.block.setColor(squareFill, 'fill/color/value', {
+    r: 0.2,
+    g: 0.4,
+    b: 0.9,
+    a: 1.0
+  });
+  engine.block.setFill(square, squareFill);
+  engine.block.setWidth(square, 120);
+  engine.block.setHeight(square, 120);
+  engine.block.setPositionX(square, 60);
+  engine.block.setPositionY(square, 100);
+  engine.block.appendChild(page, square);
+
+  const circle = engine.block.create('graphic');
+  engine.block.setShape(
+    circle,
+    engine.block.createShape('//ly.img.ubq/shape/ellipse')
+  );
+  const circleFill = engine.block.createFill('color');
+  engine.block.setColor(circleFill, 'fill/color/value', {
+    r: 1.0,
+    g: 0.6,
+    b: 0.2,
+    a: 1.0
+  });
+  engine.block.setFill(circle, circleFill);
+  engine.block.setWidth(circle, 120);
+  engine.block.setHeight(circle, 120);
+  engine.block.setPositionX(circle, 130);
+  engine.block.setPositionY(circle, 50);
+  engine.block.appendChild(page, circle);
+
+  const star = engine.block.create('graphic');
+  engine.block.setShape(
+    star,
+    engine.block.createShape('//ly.img.ubq/shape/star')
+  );
+  engine.block.setWidth(star, 100);
+  engine.block.setHeight(star, 100);
+  engine.block.setPositionX(star, 240);
+  engine.block.setPositionY(star, 150);
+  engine.block.appendChild(page, star);
+
+  // Keep each block as a part of the combination's compound shape
+  const combination = engine.block.combine([square, circle], 'Union', {
+    editable: true
+  });
+  // eslint-disable-next-line no-console
+  console.log(engine.block.isCombination(combination)); // true
+  const compound = engine.block.getShape(combination)!;
+  // eslint-disable-next-line no-console
+  console.log(engine.block.getEnum(compound, 'shape/compound/mode')); // 'Add'
+
+  // The star becomes the topmost part, and the star block is destroyed
+  const [starPart] = engine.block.addToCombination(combination, [star]);
+
+  // The frame fits the outline on both axes after each change
+  // eslint-disable-next-line no-console
+  console.log(engine.block.getWidthMode(combination)); // 'Auto'
+  // eslint-disable-next-line no-console
+  console.log(engine.block.getHeightMode(combination)); // 'Auto'
+
+  // The star part becomes a graphic block with the look of the combination
+  const [releasedStar] = engine.block.releaseCombination(combination, [
+    starPart
+  ]);
+  // eslint-disable-next-line no-console
+  console.log(engine.block.getType(releasedStar)); // '//ly.img.ubq/graphic'
+
+  // Replace the parts with one vector path. The block keeps its look and frame.
+  engine.block.flattenCombination(combination);
+  // eslint-disable-next-line no-console
+  console.log(engine.block.isCombination(combination)); // false
+
+  blob = await engine.block.export(page, { mimeType: 'image/png' });
+  buffer = Buffer.from(await blob.arrayBuffer());
+  writeFileSync(`${outputDir}/combine-editable-result.png`, buffer);
+  // eslint-disable-next-line no-console
+  console.log(
+    '✓ Exported editable combination to output/combine-editable-result.png'
+  );
 
   // eslint-disable-next-line no-console
   console.log('\n✓ All boolean operations completed successfully!');

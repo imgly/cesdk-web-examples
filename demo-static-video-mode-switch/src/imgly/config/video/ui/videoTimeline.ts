@@ -9,6 +9,7 @@
  *
  * - `'ly.img.video.timeline.background'` - Page background color control
  * - `'ly.img.video.timeline.split'` - Split the selected clip at the playhead
+ * - `'ly.img.video.timeline.splitTool'` - Split tool: click a clip to split it
  * - `'ly.img.video.timeline.playbackInfo'` - Playback time / total duration
  * - `'ly.img.video.timeline.playPause'` - Play/pause button
  * - `'ly.img.video.timeline.loop'` - Loop playback toggle
@@ -34,6 +35,7 @@ export function setupVideoTimeline(cesdk: CreativeEditorSDK): void {
     // ============================
     'ly.img.video.timeline.background',
     'ly.img.video.timeline.split',
+    'ly.img.video.timeline.splitTool',
     'ly.img.spacer',
 
     // ============================

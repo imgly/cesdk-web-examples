@@ -42,7 +42,7 @@ async function main() {
     engine.editor.setSpotColorCMYK('Corporate-Blue', 1.0, 0.5, 0.0, 0.2);
 
     // Apply RGB color to fill
-    const fill = engine.block.getFill(block);
+    const fill = engine.block.getFill(block)!;
     engine.block.setColor(fill, 'fill/color/value', rgbaBlue);
 
     // Read the current fill color

@@ -91,7 +91,10 @@ async function main() {
     // Export the scene as an image to verify the result
     await mkdir('output', { recursive: true });
     const blob = await engine.block.export(page, { mimeType: 'image/png' });
-    await writeFile('output/actions.png', Buffer.from(await blob.arrayBuffer()));
+    await writeFile(
+      'output/actions.png',
+      Buffer.from(await blob.arrayBuffer())
+    );
     console.log('Exported preview: output/actions.png');
 
   } finally {

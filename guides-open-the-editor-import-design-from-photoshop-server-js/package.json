@@ -9,9 +9,9 @@
     "check:syntax": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@cesdk/engine": "^1.87.0",
-    "@cesdk/node": "^1.87.0",
-    "@imgly/psd-importer": "^0.5.1",
+    "@cesdk/engine": "^1.88.0-rc.1",
+    "@cesdk/node": "^1.88.0-rc.1",
+    "@imgly/psd-importer": "^0.6.0",
     "dotenv": "^16.0.0",
     "pngjs": "^7.0.0"
   },
@@ -19,6 +19,6 @@
     "@types/node": "^22.0.0",
     "@types/pngjs": "^6.0.5",
     "tsx": "^4.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^6.0.0"
   }
 }

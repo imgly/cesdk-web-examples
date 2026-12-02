@@ -111,11 +111,13 @@ async function main() {
 
     // Verify the source set was applied to the block's fill
     const assetFill = engine.block.getFill(assetBlock);
-    const assetSourceSet = engine.block.getSourceSet(
-      assetFill,
-      'fill/image/sourceSet'
-    );
-    console.log('Asset source set applied:', assetSourceSet);
+    if (assetFill != null) {
+      const assetSourceSet = engine.block.getSourceSet(
+        assetFill,
+        'fill/image/sourceSet'
+      );
+      console.log('Asset source set applied:', assetSourceSet);
+    }
 
     // Position the asset block
     engine.block.setWidth(assetBlock, 300);

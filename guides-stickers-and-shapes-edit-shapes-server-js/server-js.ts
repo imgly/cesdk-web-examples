@@ -56,13 +56,18 @@ try {
 
   // Retrieve the current shape and its type
   const shape = engine.block.getShape(graphic);
-  const shapeType = engine.block.getType(shape);
-  console.log(`Current shape type: ${shapeType}`);
+  if (shape != null) {
+    const shapeType = engine.block.getType(shape);
+    console.log(`Current shape type: ${shapeType}`);
+  }
 
   // Replace the shape with a star shape
   const starShape = engine.block.createShape('star');
   // Destroy the old shape before replacing to prevent memory leaks
-  engine.block.destroy(engine.block.getShape(graphic));
+  const oldShape = engine.block.getShape(graphic);
+  if (oldShape != null) {
+    engine.block.destroy(oldShape);
+  }
   engine.block.setShape(graphic, starShape);
   /* The following line would also destroy the currently attached starShape */
   // engine.block.destroy(graphic);

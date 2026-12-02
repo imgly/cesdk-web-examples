@@ -34,10 +34,10 @@ class Example implements EditorPlugin {
 
     engine.scene.create('VerticalStack');
     engine.scene.setDesignUnit('Millimeter');
-    const [stack] = engine.block.findByType('stack');
+    const stack = engine.scene.get()!;
     // Without a spacing, the pages touch and their labels sit on the trim edge.
-    engine.block.setFloat(stack, 'stack/spacing', 20);
-    engine.block.setBool(stack, 'stack/spacingInScreenspace', true);
+    engine.block.setFloat(stack, 'scene/pageSpacing', 20);
+    engine.block.setBool(stack, 'scene/pageSpacingInScreenspace', true);
 
     // An A5 card folds to A6: two panels of 105 × 148 mm on each side.
     const outside = createSheet(engine, stack, [

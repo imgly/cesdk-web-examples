@@ -281,7 +281,7 @@ class Example implements EditorPlugin {
     // Open the asset library to the audio and image panels to demonstrate thumbnails
     // Audio assets are previewable - hover over them to see a play button
     // Click the play button to hear the previewUri audio clip
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: {
         entries: ['ly.img.audio', 'ly.img.image']
       }

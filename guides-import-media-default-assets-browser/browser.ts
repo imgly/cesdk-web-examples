@@ -208,7 +208,7 @@ class Example implements EditorPlugin {
     }
 
     // Open the Elements panel to showcase all loaded asset sources
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: {
         entries: ['ly.img.image', 'ly.img.vector.shape', 'ly.img.sticker']
       }

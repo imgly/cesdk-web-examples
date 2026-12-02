@@ -201,7 +201,7 @@ class Example implements EditorPlugin {
     ]);
 
     // Open the Premium Templates panel to showcase the feature on load
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: { entries: ['ly.img.template.premium'] }
     });
   }

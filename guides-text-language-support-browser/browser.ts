@@ -4,22 +4,6 @@ import type {
   CreativeEngine
 } from '@cesdk/cesdk-js';
 
-import {
-  BlurAssetSource,
-  ImageColorsAssetSource,
-  ColorPaletteAssetSource,
-  CropPresetsAssetSource,
-  DemoAssetSources,
-  EffectsAssetSource,
-  FiltersAssetSource,
-  PagePresetsAssetSource,
-  StickerAssetSource,
-  TextComponentAssetSource,
-  TypefaceAssetSource,
-  UploadAssetSources,
-  VectorShapeAssetSource
-} from '@cesdk/cesdk-js/plugins';
-import { DesignEditorConfig } from './design-editor/plugin';
 import packageJson from './package.json';
 
 // Typeface definitions

@@ -8,4 +8,4 @@ By default, the recipe creates two pages containing native colored rectangles. S
 
 The recipe writes `output/design.fig`, a source PNG for each page, and `output/export-report.json`. The PNGs show CE.SDK rendering. Import the `.fig` through Figma's file browser, open it in the editor, and compare its frames with those references. Review the report for raster fallbacks, skipped content, and other approximations.
 
-One CE.SDK scene becomes one Figma canvas with a frame per page. No Figma API token is needed for file export. Conversion is best effort and does not guarantee identical rendering in Figma.
+One CE.SDK scene becomes one Figma canvas. Loose layers from an imported Figma canvas can return directly to the canvas when their page has content, is unclipped, and retains its original page styling. Other pages become frames. No Figma API token is needed for file export. Conversion is best effort and does not guarantee identical rendering in Figma.

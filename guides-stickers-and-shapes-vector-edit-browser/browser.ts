@@ -58,7 +58,8 @@ class Example implements EditorPlugin {
 
     // Enable vector path editing feature
     cesdk.features.configure({
-      'ly.img.shape': { enabled: true, options: { edit: { enabled: true } } }
+      'ly.img.shape': { enabled: true, options: { edit: { enabled: true } } },
+      'ly.img.vectorEdit': { enabled: true }
     });
 
     await cesdk.actions.run('scene.create', {
@@ -83,11 +84,22 @@ class Example implements EditorPlugin {
 
     await engine.scene.zoomToBlock(page, { padding: 40 });
 
+    // A double-click on a vector path enters vector edit mode.
+    engine.editor.setSettingBool('doubleClickToEditVectorEnabled', true);
+
     // Select the graphic block and enter vector edit mode.
     // This converts the shape to a vector path so you can
     // manipulate individual anchor points and curves.
     engine.block.select(graphic);
     engine.editor.setEditMode('Vector');
+
+    // The next engine update starts vector editing of the block.
+    await new Promise<void>((resolve) => {
+      const unsubscribe = engine.editor.onStateChanged(() => {
+        unsubscribe();
+        resolve();
+      });
+    });
 
     // Move mode (default): select and drag anchor points.
     // All mode flags start as false — move mode is active
@@ -126,6 +138,9 @@ class Example implements EditorPlugin {
     // Query whether any vector anchor node is currently selected.
     engine.editor.hasSelectedVectorNode();
 
+    // Select every anchor point of every path, for example to move them together.
+    engine.editor.selectAllVectorNodes();
+
     // Insert a new anchor point at the midpoint of the
     // selected segment (only works in add mode).
     engine.editor.setVectorEditAddMode(true);
@@ -134,6 +149,21 @@ class Example implements EditorPlugin {
     // Remove the currently selected anchor point from the path.
     // engine.editor.deleteVectorNode();
     engine.editor.setVectorEditAddMode(false);
+
+    // Draw mode is the pen tool. A click places an anchor point, a
+    // click-drag places a smooth one, and a click on the anchor point at
+    // the other end closes the path. Here the star is edited, so a new
+    // path becomes another path of its shape.
+    engine.editor.setVectorEditDrawMode(true);
+    engine.editor.getVectorEditDrawMode(); // true
+
+    // While the user draws, a path is in progress.
+    if (engine.editor.hasVectorDrawPathInProgress()) {
+      // Remove the anchor point that the drawing placed last.
+      engine.editor.removeLastVectorDrawNode();
+      // Finish the path. The next click starts a new one.
+      engine.editor.finishVectorDrawPath();
+    }
 
     // Exit vector edit mode and return to the normal transform mode.
     engine.editor.setEditMode('Transform');

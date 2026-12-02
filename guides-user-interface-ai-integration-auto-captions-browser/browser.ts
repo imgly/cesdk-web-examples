@@ -150,7 +150,7 @@ class Example implements EditorPlugin {
     // AutocaptionPlugin({ provider: customProvider })
 
     // Open the caption panel so the Auto Caption button is visible
-    cesdk.ui.openPanel('//ly.img.panel/inspector/caption');
+    cesdk.panels.open('ly.img.panel.caption');
   }
 }
 

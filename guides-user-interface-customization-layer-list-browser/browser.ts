@@ -67,7 +67,7 @@ class Example implements EditorPlugin {
     await this.addBlocksToFirstPage(cesdk);
 
     // The list is a panel like any other, so the Panel API opens it.
-    cesdk.ui.openPanel('//ly.img.panel/layers');
+    cesdk.panels.open('ly.img.panel.layerList');
 
     // Cap the Pages section at 200 pixels. Dragging the line under it still
     // resizes it until the page reloads.
@@ -77,8 +77,12 @@ class Example implements EditorPlugin {
     });
 
     // Place it beside the canvas rather than floating over it.
-    cesdk.ui.setPanelPosition('//ly.img.panel/layers', 'left');
-    cesdk.ui.setPanelFloating('//ly.img.panel/layers', false);
+    cesdk.panels.configure('ly.img.panel.layerList', {
+      // A function picks the slot per layout; 'compact' is a phone-sized editor
+      slot: ({ layout }) =>
+        layout === 'compact' ? 'ly.img.panels.bottom' : 'ly.img.panels.start',
+      floating: false
+    });
 
     // The pages sit above the current page's layers. `combined` would replace
     // both with one tree of every page and its layers.

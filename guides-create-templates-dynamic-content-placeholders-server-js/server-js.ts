@@ -143,7 +143,8 @@ try {
 
   // Step 4: Check if block/fill supports placeholder features
   const fill1 = engine.block.getFill(block1);
-  const supportsBehavior = engine.block.supportsPlaceholderBehavior(fill1);
+  const supportsBehavior =
+    fill1 != null && engine.block.supportsPlaceholderBehavior(fill1);
 
   // Enable placeholder behavior on the fill (for graphic blocks)
   if (supportsBehavior) {
@@ -165,7 +166,7 @@ try {
     engine.block.setPlaceholderEnabled(block, true);
 
     const fill = engine.block.getFill(block);
-    if (engine.block.supportsPlaceholderBehavior(fill)) {
+    if (fill != null && engine.block.supportsPlaceholderBehavior(fill)) {
       engine.block.setPlaceholderBehaviorEnabled(fill, true);
     }
   });
@@ -186,7 +187,7 @@ try {
 
   // Step 4: Enable fill-based placeholder behavior
   const fill2 = engine.block.getFill(block2);
-  if (engine.block.supportsPlaceholderBehavior(fill2)) {
+  if (fill2 != null && engine.block.supportsPlaceholderBehavior(fill2)) {
     engine.block.setPlaceholderBehaviorEnabled(fill2, true);
   }
 

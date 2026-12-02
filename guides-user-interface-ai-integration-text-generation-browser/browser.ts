@@ -177,7 +177,7 @@ class Example implements EditorPlugin {
     */
 
     // Open the AI Apps panel to make the text generation features visible
-    cesdk.ui.openPanel('ly.img.ai.apps.panel');
+    cesdk.panels.open('ly.img.ai.apps');
   }
 }
 

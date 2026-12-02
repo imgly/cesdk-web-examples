@@ -87,12 +87,14 @@ class Example implements EditorPlugin {
 
     // Set page background to light gray
     const pageFill = engine.block.getFill(page);
-    engine.block.setColor(pageFill, 'fill/color/value', {
-      r: 0.95,
-      g: 0.95,
-      b: 0.95,
-      a: 1.0
-    });
+    if (pageFill != null) {
+      engine.block.setColor(pageFill, 'fill/color/value', {
+        r: 0.95,
+        g: 0.95,
+        b: 0.95,
+        a: 1.0
+      });
+    }
 
     // Layout configuration for 3 blocks horizontally
     const blockWidth = 300;
@@ -211,7 +213,8 @@ class Example implements EditorPlugin {
 
     // Step 4: Check if block/fill supports placeholder features
     const fill1 = engine.block.getFill(block1);
-    const supportsBehavior = engine.block.supportsPlaceholderBehavior(fill1);
+    const supportsBehavior =
+      fill1 != null && engine.block.supportsPlaceholderBehavior(fill1);
     const supportsControls = engine.block.supportsPlaceholderControls(block1);
 
     // Enable placeholder behavior on the fill (for graphic blocks)
@@ -231,7 +234,10 @@ class Example implements EditorPlugin {
 
     // Complete "Act as Placeholder" setup
     const fillForConfig = engine.block.getFill(block1);
-    if (engine.block.supportsPlaceholderBehavior(fillForConfig)) {
+    if (
+      fillForConfig != null &&
+      engine.block.supportsPlaceholderBehavior(fillForConfig)
+    ) {
       engine.block.setPlaceholderBehaviorEnabled(fillForConfig, true);
     }
     if (supportsControls) {
@@ -257,7 +263,7 @@ class Example implements EditorPlugin {
       engine.block.setPlaceholderEnabled(block, true);
 
       const fill = engine.block.getFill(block);
-      if (engine.block.supportsPlaceholderBehavior(fill)) {
+      if (fill != null && engine.block.supportsPlaceholderBehavior(fill)) {
         engine.block.setPlaceholderBehaviorEnabled(fill, true);
       }
     });
@@ -278,7 +284,7 @@ class Example implements EditorPlugin {
 
     // Step 4: Enable fill-based placeholder behavior and visual controls
     const fill2 = engine.block.getFill(block2);
-    if (engine.block.supportsPlaceholderBehavior(fill2)) {
+    if (fill2 != null && engine.block.supportsPlaceholderBehavior(fill2)) {
       engine.block.setPlaceholderBehaviorEnabled(fill2, true);
     }
 

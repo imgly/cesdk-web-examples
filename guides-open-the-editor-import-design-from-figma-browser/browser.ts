@@ -138,7 +138,7 @@ class Example implements EditorPlugin {
         index,
         messages
       };
-      cesdk.ui.openPanel(PANEL_ID, { payload });
+      cesdk.panels.open(PANEL_ID, { payload });
     };
 
     cesdk.i18n.setTranslations({
