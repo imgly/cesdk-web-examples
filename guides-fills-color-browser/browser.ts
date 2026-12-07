@@ -84,12 +84,14 @@ class Example implements EditorPlugin {
 
     // Set page background to light gray
     const pageFill = engine.block.getFill(page);
-    engine.block.setColor(pageFill, 'fill/color/value', {
-      r: 0.96,
-      g: 0.96,
-      b: 0.96,
-      a: 1.0
-    });
+    if (pageFill != null) {
+      engine.block.setColor(pageFill, 'fill/color/value', {
+        r: 0.96,
+        g: 0.96,
+        b: 0.96,
+        a: 1.0
+      });
+    }
 
     // Calculate responsive grid layout based on page dimensions
     const pageWidth = engine.block.getWidth(page);
@@ -157,9 +159,11 @@ class Example implements EditorPlugin {
 
     // Get the current fill from a block
     const currentFill = engine.block.getFill(blueBlock);
-    const fillType = engine.block.getType(currentFill);
-    // eslint-disable-next-line no-console
-    console.log('Fill type:', fillType); // '//ly.img.ubq/fill/color'
+    if (currentFill != null) {
+      const fillType = engine.block.getType(currentFill);
+      // eslint-disable-next-line no-console
+      console.log('Fill type:', fillType); // '//ly.img.ubq/fill/color'
+    }
 
     // Get the current color value
     const currentColor = engine.block.getColor(blueFill, 'fill/color/value');

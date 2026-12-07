@@ -38,7 +38,7 @@ async function main() {
     engine.block.setPositionX(card, 40);
     engine.block.setPositionY(card, 40);
     engine.block.appendChild(page, card);
-    const cardFill = engine.block.getFill(card);
+    const cardFill = engine.block.getFill(card)!;
     engine.block.setVariableBinding(cardFill, 'fill/color/value', 'accent');
 
     const text = engine.block.create('text');

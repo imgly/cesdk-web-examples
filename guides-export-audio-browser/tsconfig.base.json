@@ -13,8 +13,7 @@
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "allowJs": true,
-    "baseUrl": "."
+    "allowJs": true
   },
   "include": ["src/**/*", "design-editor/**/*", "*.ts", "*.js"],
   "exclude": ["node_modules", "dist", "build"]

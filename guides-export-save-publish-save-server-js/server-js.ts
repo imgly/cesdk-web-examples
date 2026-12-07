@@ -126,6 +126,10 @@ try {
   if (saveArchive) {
     console.log('⏳ Saving to archive...');
     const archiveBlob = await engine.scene.saveToArchive();
+    const fonts = await engine.scene.getEmbeddedFonts();
+    for (const { uri, info } of fonts) {
+      console.log(uri, info.family, info.license, info.licenseUrl);
+    }
 
     // Compress the scene inside the archive. Bundled media is left as-is,
     // because images, video and fonts already are compressed formats.

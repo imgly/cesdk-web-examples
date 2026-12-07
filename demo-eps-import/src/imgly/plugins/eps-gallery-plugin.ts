@@ -109,7 +109,7 @@ export class EPSGalleryPlugin implements EditorPlugin {
   }
 
   open() {
-    this.cesdk?.ui.openPanel('//ly.img.panel/assetLibrary', {
+    this.cesdk?.panels.open('ly.img.panel.assetLibrary', {
       payload: { entries: [ENTRY], title: 'EPS Artwork' }
     });
   }

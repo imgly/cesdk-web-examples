@@ -22,13 +22,13 @@ import { DesignEditorConfig } from './design-editor/plugin';
 /**
  * Panel Customization Example
  *
- * This example demonstrates how to use CE.SDK's Panel API to:
- * - Show and hide panels programmatically
- * - Position panels (left/right)
- * - Make panels float or dock
- * - Check panel state
- * - Find panels by criteria
- * - Configure panel payloads
+ * This example demonstrates how to use CE.SDK's Panels API to:
+ * - Show and hide panels
+ * - Open a panel from another panel
+ * - Set default sides and panel rules
+ * - Let users move, detach and resize panels, and save what they arranged
+ * - Read panel state
+ * - Pass payloads to panels
  */
 class Example implements EditorPlugin {
   name = packageJson.name;
@@ -41,7 +41,6 @@ class Example implements EditorPlugin {
 
     await cesdk.addPlugin(new DesignEditorConfig());
 
-    // Switch the panel features on with cesdk.features
     cesdk.features.configure({
       'ly.img.inspector': { enabled: true },
       'ly.img.library': { enabled: true }
@@ -85,26 +84,53 @@ class Example implements EditorPlugin {
     const engine = cesdk.engine;
     const page = engine.block.findByType('page')[0];
 
-    // Configure default panel positioning
-    cesdk.ui.setPanelPosition(
-      '//ly.img.panel/inspector',
-      'left' as 'left' | 'right' | 'bottom'
-    );
-    cesdk.ui.setPanelFloating('//ly.img.panel/inspector', false);
-    cesdk.ui.setPanelPosition(
-      '//ly.img.panel/assetLibrary',
-      'left' as 'left' | 'right' | 'bottom'
-    );
+    cesdk.panels.configure('ly.img.panel.inspector', {
+      // A function picks the slot per layout; 'compact' is a phone-sized editor
+      slot: ({ layout }) =>
+        layout === 'compact' ? 'ly.img.panels.bottom' : 'ly.img.panels.start'
+    });
+    cesdk.panels.configure('ly.img.panel.assetLibrary', {
+      // A function picks the slot per layout; 'compact' is a phone-sized editor
+      slot: ({ layout }) =>
+        layout === 'compact' ? 'ly.img.panels.bottom' : 'ly.img.panels.start'
+    });
 
-    // Check if a panel is open before opening
-    if (!cesdk.ui.isPanelOpen('//ly.img.panel/inspector')) {
+    cesdk.panels.configure('ly.img.panel.inspector', {
+      size: { width: 320 },
+      // How far users can resize it, and where they can move it
+      minSize: { width: 280 },
+      maxSize: { width: 480 },
+      allowedSlots: ['ly.img.panels.start', 'ly.img.panels.end']
+    });
+    // A pattern also covers panels registered later
+    cesdk.panels.configure('ly.img.panel.assetLibrary*', {
+      size: { width: 400 },
+      pinned: true
+    });
+
+    // Start the settings panel as a window, 80 pixels from the top and 24 from the end edge
+    cesdk.panels.configure('ly.img.panel.settings', {
+      detached: { top: 80, end: 24, width: 320 }
+    });
+
+    cesdk.features.configure({
+      'ly.img.panels': {
+        enabled: true,
+        options: {
+          move: { enabled: true },
+          resize: { when: { extend: () => true } },
+          detach: { enabled: true }
+        }
+      }
+    });
+
+    if (cesdk.panels.getState('ly.img.panel.inspector').status === 'closed') {
       console.log('Inspector is not open yet');
     }
 
-    // Open inspector panel with default settings
-    cesdk.ui.openPanel('//ly.img.panel/inspector');
+    cesdk.panels.open('ly.img.panel.inspector');
 
-    // Add an image to demonstrate replace library functionality
+    // Add an image and select it
     const image = await engine.asset.defaultApplyAsset({
       id: 'ly.img.cesdk.images.samples/sample.1',
       meta: {
@@ -127,80 +153,94 @@ class Example implements EditorPlugin {
       // Select the image
       engine.block.setSelected(image, true);
 
-      // Open replace library with custom options
-      // This panel will float and be positioned on the right
-      cesdk.ui.openPanel('//ly.img.panel/assetLibrary.replace', {
-        position: 'right' as 'left' | 'right' | 'bottom',
-        floating: true,
-        closableByUser: true
+      cesdk.i18n.setTranslations({
+        en: { 'panel.guide.imageNotes': 'Image Notes' }
+      });
+      cesdk.ui.registerPanel('guide.imageNotes', ({ builder, payload }) => {
+        builder.Section('guide.imageNotes.section', {
+          title: 'Notes',
+          children: () => {
+            builder.Text('guide.imageNotes.text', {
+              content: String(payload?.note ?? 'No notes yet')
+            });
+          }
+        });
       });
 
-      // Find all currently open panels
-      const openPanels = cesdk.ui.findAllPanels({ open: true });
-      console.log('Currently open panels:', openPanels);
-
-      // Find all panels on the left
-      const leftPanels = cesdk.ui.findAllPanels({
-        position: 'left' as 'left' | 'right' | 'bottom'
+      cesdk.panels.open('guide.imageNotes', {
+        parent: 'ly.img.panel.inspector',
+        payload: { note: 'Sample image' }
       });
-      console.log('Panels on the left:', leftPanels);
 
-      // Get panel position and floating state
-      const inspectorPosition = cesdk.ui.getPanelPosition(
-        '//ly.img.panel/inspector'
-      );
-      const inspectorFloating = cesdk.ui.getPanelFloating(
-        '//ly.img.panel/inspector'
-      );
+      const { slot, parent, status, payload, closable, pinned } =
+        cesdk.panels.getState('guide.imageNotes');
       console.log(
-        `Inspector is on the ${inspectorPosition} side, floating: ${inspectorFloating}`
+        `Notes panel: ${status} in ${slot}, opened from ${parent}, closable: ${closable}, pinned: ${pinned}`,
+        payload
       );
 
-      // Demonstrate responsive panel behavior
-      const updatePanelLayout = () => {
-        const isNarrowViewport = window.innerWidth < 768;
+      // The panels users see now
+      console.log('Visible panels:', cesdk.panels.list({ status: 'visible' }));
+      // The panels in one slot
+      console.log(
+        'In the start slot:',
+        cesdk.panels.list({ slot: 'ly.img.panels.start' })
+      );
+      // The panels opened from the inspector
+      console.log(
+        'Details of the inspector:',
+        cesdk.panels.list({ parent: 'ly.img.panel.inspector' })
+      );
 
-        // Float panels on narrow viewports
-        cesdk.ui.setPanelFloating('//ly.img.panel/inspector', isNarrowViewport);
+      // A setting function runs again when the editor's layout or width changes
+      cesdk.panels.configure('ly.img.panel.assetLibrary', {
+        slot: ({ width }) =>
+          width > 1200 ? 'ly.img.panels.end' : 'ly.img.panels.start'
+      });
 
-        // Adjust positioning based on available space
-        if (!isNarrowViewport && window.innerWidth > 1200) {
-          cesdk.ui.setPanelPosition(
-            '//ly.img.panel/inspector',
-            'right' as 'left' | 'right' | 'bottom'
-          );
-        } else if (!isNarrowViewport) {
-          cesdk.ui.setPanelPosition(
-            '//ly.img.panel/inspector',
-            'left' as 'left' | 'right' | 'bottom'
-          );
-        }
-      };
+      // The slot is drawn at this width while the panel is on top
+      cesdk.panels.configure('ly.img.panel.inspector', {
+        size: { width: 360 }
+      });
 
-      // Apply responsive layout
-      updatePanelLayout();
+      cesdk.panels.close('guide.imageNotes');
 
-      // Update on window resize
-      window.addEventListener('resize', updatePanelLayout);
-
-      if (cesdk.ui.isPanelOpen('//ly.img.panel/assetLibrary.replace')) {
-        cesdk.ui.closePanel('//ly.img.panel/assetLibrary.replace');
-      }
-
-      cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+      cesdk.panels.open('ly.img.panel.assetLibrary', {
         payload: {
           title: 'Custom Media Library',
           entries: ['ly.img.image', 'ly.img.video', 'ly.img.upload']
         }
       });
 
-      // Example: Close all ly.img panels using wildcard
+      // Example: close panels in bulk
       // Uncomment to test:
       // setTimeout(() => {
-      //   console.log('Closing all ly.img panels...');
-      //   cesdk.ui.closePanel('//ly.img.*');
+      //   cesdk.panels.close('ly.img.panel.*');
+      //   cesdk.panels.close('*', { slot: 'ly.img.panels.start' });
       // }, 10000);
     }
+
+    // Put panels back where users arranged them in an earlier session. Do this
+    // last, so the sizes and sides set above don't replace what users arranged.
+    const savedArrangement = localStorage.getItem('panel-arrangement');
+    if (savedArrangement != null) {
+      try {
+        cesdk.panels.setArrangement(JSON.parse(savedArrangement));
+      } catch (error) {
+        console.warn(
+          'Ignoring a saved arrangement that is not valid JSON',
+          error
+        );
+      }
+    }
+    // Save the arrangement when users leave the page. Resizes and window
+    // moves send no change to onChange, so a listener there would miss them.
+    window.addEventListener('pagehide', () => {
+      localStorage.setItem(
+        'panel-arrangement',
+        JSON.stringify(cesdk.panels.getArrangement())
+      );
+    });
   }
 }
 

@@ -97,7 +97,7 @@ function replaceImageByName(
   const imageBlock = blocks[0];
   let fill = engine.block.getFill(imageBlock);
 
-  if (!fill) {
+  if (fill == null) {
     fill = engine.block.createFill('image');
     engine.block.setFill(imageBlock, fill);
   }
@@ -132,7 +132,10 @@ function applyBrandColors(primaryHex: string, secondaryHex: string): void {
     // Shapes: swap black/white fills
     if (engine.block.supportsFill(id)) {
       const fill = engine.block.getFill(id);
-      if (fill && engine.block.getType(fill) === '//ly.img.ubq/fill/color') {
+      if (
+        fill != null &&
+        engine.block.getType(fill) === '//ly.img.ubq/fill/color'
+      ) {
         const fillColor = engine.block.getColor(fill, 'fill/color/value');
         if (isBlackColor(fillColor)) {
           engine.block.setColor(fill, 'fill/color/value', primary);
@@ -156,7 +159,7 @@ function applyRating(rating: number, maxRating: number = 5): void {
     const ratingBlock = blocks[0];
     if (engine.block.supportsFill(ratingBlock)) {
       const fill = engine.block.getFill(ratingBlock);
-      if (fill) {
+      if (fill != null) {
         const color = i <= rating ? onColor : offColor;
         engine.block.setColor(fill, 'fill/color/value', color);
       }

@@ -23,6 +23,11 @@ async function main() {
 
   try {
 
+    // The template's text uses fonts from IMG.LY's typeface library
+    await engine.asset.addLocalAssetSourceFromJSONURI(
+      `https://cdn.img.ly/packages/imgly/cesdk-engine/${CreativeEngine.version}/assets/ly.img.typeface/content.json`
+    );
+
     // Load a template from URL - this template has visible {{variable}} placeholders
     await engine.scene.load(
       'https://cdn.img.ly/assets/demo/v3/ly.img.template/templates/cesdk_postcard_2.scene'
@@ -55,12 +60,14 @@ async function main() {
     if (imageBlocks.length > 0) {
       const imageBlock = imageBlocks[0];
       const fill = engine.block.getFill(imageBlock);
-      engine.block.setString(
-        fill,
-        'fill/image/imageFileURI',
-        'https://img.ly/static/ubq_samples/sample_4.jpg'
-      );
-      console.log('Image placeholder updated');
+      if (fill != null) {
+        engine.block.setString(
+          fill,
+          'fill/image/imageFileURI',
+          'https://img.ly/static/ubq_samples/sample_4.jpg'
+        );
+        console.log('Image placeholder updated');
+      }
     }
 
     // Export the populated template to PNG

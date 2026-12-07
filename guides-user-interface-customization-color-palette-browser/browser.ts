@@ -380,7 +380,7 @@ class Example implements EditorPlugin {
     engine.block.select(block);
 
     // Opens fill inspector
-    cesdk.ui.openPanel('//ly.img.panel/inspector/fill');
+    cesdk.panels.open('ly.img.panel.fill');
   }
 }
 

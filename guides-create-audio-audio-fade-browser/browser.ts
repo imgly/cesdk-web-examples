@@ -133,6 +133,22 @@ class Example implements EditorPlugin {
     engine.block.setAudioFadeIn(easedAudio, 2, 'EaseInOut');
     engine.block.setAudioFadeOut(easedAudio, 2, 'EaseInOut');
 
+    // Mute the 8-second clip from 3 s to 5 s with three Hold keyframes.
+    // Keyframe times are normalized over the block duration: 3 / 8 and 5 / 8.
+    engine.block.setKeyframes(audioBlock, 'playback/volume', [
+      { time: 0, value: { type: 'Float', value: 1 }, easing: { type: 'Hold' } },
+      {
+        time: 0.375,
+        value: { type: 'Float', value: 0 },
+        easing: { type: 'Hold' }
+      },
+      {
+        time: 0.625,
+        value: { type: 'Float', value: 1 },
+        easing: { type: 'Hold' }
+      }
+    ]);
+
     // Add a video clip on its own track so the page shows moving footage.
     const track = engine.block.create('track');
     engine.block.appendChild(page, track);
@@ -144,10 +160,12 @@ class Example implements EditorPlugin {
 
     // Video audio lives on the video fill, so the fade is set on the fill.
     const videoFill = engine.block.getFill(videoClip);
-    await engine.block.forceLoadAVResource(videoFill);
+    if (videoFill != null) {
+      await engine.block.forceLoadAVResource(videoFill);
 
-    engine.block.setAudioFadeIn(videoFill, 1.5);
-    engine.block.setAudioFadeOut(videoFill, 1.5);
+      engine.block.setAudioFadeIn(videoFill, 1.5);
+      engine.block.setAudioFadeOut(videoFill, 1.5);
+    }
 
     // Fades are block properties, so they read back through getDouble and getEnum.
     const fadeInDuration = engine.block.getDouble(

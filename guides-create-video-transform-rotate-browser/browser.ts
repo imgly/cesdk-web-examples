@@ -92,12 +92,15 @@ class Example implements EditorPlugin {
 
     // Enable fill and set page fill color to #6686FF
     engine.block.setFillEnabled(page, true);
-    engine.block.setColor(engine.block.getFill(page), 'fill/color/value', {
-      r: 102 / 255,
-      g: 134 / 255,
-      b: 255 / 255,
-      a: 1
-    });
+    const pageFill = engine.block.getFill(page);
+    if (pageFill != null) {
+      engine.block.setColor(pageFill, 'fill/color/value', {
+        r: 102 / 255,
+        g: 134 / 255,
+        b: 255 / 255,
+        a: 1
+      });
+    }
 
     // Demo 1: Rotated Video - Rotated 45 degrees
     const rotatedVideo = await engine.block.addVideo(
@@ -122,12 +125,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(text1, 50);
     engine.block.setPositionY(text1, 320);
     engine.block.setFillEnabled(text1, true);
-    engine.block.setColor(engine.block.getFill(text1), 'fill/color/value', {
-      r: 1,
-      g: 1,
-      b: 1,
-      a: 1
-    });
+    const text1Fill = engine.block.getFill(text1);
+    if (text1Fill != null) {
+      engine.block.setColor(text1Fill, 'fill/color/value', {
+        r: 1,
+        g: 1,
+        b: 1,
+        a: 1
+      });
+    }
     engine.block.appendChild(page, text1);
 
     // Get current rotation value
@@ -157,12 +163,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(text2, 300);
     engine.block.setPositionY(text2, 320);
     engine.block.setFillEnabled(text2, true);
-    engine.block.setColor(engine.block.getFill(text2), 'fill/color/value', {
-      r: 1,
-      g: 1,
-      b: 1,
-      a: 1
-    });
+    const text2Fill = engine.block.getFill(text2);
+    if (text2Fill != null) {
+      engine.block.setColor(text2Fill, 'fill/color/value', {
+        r: 1,
+        g: 1,
+        b: 1,
+        a: 1
+      });
+    }
     engine.block.appendChild(page, text2);
 
     // Demo 3: Locked Rotation - Rotation is disabled for this block
@@ -187,12 +196,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(text3, 550);
     engine.block.setPositionY(text3, 320);
     engine.block.setFillEnabled(text3, true);
-    engine.block.setColor(engine.block.getFill(text3), 'fill/color/value', {
-      r: 1,
-      g: 1,
-      b: 1,
-      a: 1
-    });
+    const text3Fill = engine.block.getFill(text3);
+    if (text3Fill != null) {
+      engine.block.setColor(text3Fill, 'fill/color/value', {
+        r: 1,
+        g: 1,
+        b: 1,
+        a: 1
+      });
+    }
     engine.block.appendChild(page, text3);
 
     // Check if rotation is enabled for a block

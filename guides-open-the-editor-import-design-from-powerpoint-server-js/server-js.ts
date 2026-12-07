@@ -6,7 +6,7 @@ import { basename, extname } from 'node:path';
 
 // A sample presentation from the PowerPoint Template Import starter kit.
 const SAMPLE_URL =
-  'https://staticimgly.com/imgly/cesdk-web-examples-data/1.87.0/starterkit-pptx-template-import/cases/pptx-template-import/example-3-social.pptx';
+  'https://staticimgly.com/imgly/cesdk-web-examples-data/1.88.0-rc.2/starterkit-pptx-template-import/cases/pptx-template-import/example-3-social.pptx';
 
 config();
 const engine = await CreativeEngine.init({

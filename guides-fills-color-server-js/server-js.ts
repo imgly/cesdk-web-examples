@@ -47,8 +47,10 @@ async function main() {
 
     // Get the current fill from a block
     const currentFill = engine.block.getFill(block);
-    const fillType = engine.block.getType(currentFill);
-    console.log('Fill type:', fillType); // '//ly.img.ubq/fill/color'
+    if (currentFill != null) {
+      const fillType = engine.block.getType(currentFill);
+      console.log('Fill type:', fillType); // '//ly.img.ubq/fill/color'
+    }
 
     // Get the current color value
     const currentColor = engine.block.getColor(colorFill, 'fill/color/value');

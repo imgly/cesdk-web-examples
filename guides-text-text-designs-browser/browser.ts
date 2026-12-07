@@ -215,9 +215,8 @@ class Example implements EditorPlugin {
         if (!assetArchiveUrl) return undefined;
 
         // Load the block from the archive using loadFromArchiveURL()
-        const loadedBlocks = await engine.block.loadFromArchiveURL(
-          assetArchiveUrl
-        );
+        const loadedBlocks =
+          await engine.block.loadFromArchiveURL(assetArchiveUrl);
         const newBlock = loadedBlocks[0];
         if (!newBlock) return undefined;
 
@@ -281,7 +280,7 @@ class Example implements EditorPlugin {
     ]);
 
     // Open the text components panel to showcase the result
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: { entries: ['text-components-entry'] }
     });
 

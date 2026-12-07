@@ -102,7 +102,9 @@ class Example implements EditorPlugin {
 
     // Get the fill to force load the video resource
     const videoFill = engine.block.getFill(videoBlock);
-    await engine.block.forceLoadAVResource(videoFill);
+    if (videoFill != null) {
+      await engine.block.forceLoadAVResource(videoFill);
+    }
 
     // Verify the block supports cropping before applying crop operations
     const supportsCrop = engine.block.supportsCrop(videoBlock);

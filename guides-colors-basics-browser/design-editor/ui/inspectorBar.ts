@@ -223,6 +223,7 @@ export function setupInspectorBar(cesdk: CreativeEditorSDK): void {
     { in: 'ly.img.inspector.bar', when: { editMode: 'Vector' } },
     [
       'ly.img.vectorEdit.moveMode.inspectorBar',
+      'ly.img.vectorEdit.drawMode.inspectorBar',
       'ly.img.vectorEdit.addMode.inspectorBar',
       'ly.img.vectorEdit.deleteMode.inspectorBar',
       'ly.img.separator',

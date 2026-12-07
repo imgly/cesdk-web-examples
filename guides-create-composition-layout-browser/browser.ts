@@ -61,7 +61,7 @@ class Example implements EditorPlugin {
     engine.scene.create('VerticalStack');
 
     // Get the stack container created with the scene
-    const [stack] = engine.block.findByType('stack');
+    const stack = engine.scene.get()!;
 
     // Create two pages that will stack vertically
     const page1 = engine.block.create('page');
@@ -75,8 +75,8 @@ class Example implements EditorPlugin {
     engine.block.appendChild(stack, page2);
 
     // Configure spacing between stacked pages
-    engine.block.setFloat(stack, 'stack/spacing', 20);
-    engine.block.setBool(stack, 'stack/spacingInScreenspace', true);
+    engine.block.setFloat(stack, 'scene/pageSpacing', 20);
+    engine.block.setBool(stack, 'scene/pageSpacingInScreenspace', true);
 
     // Add image content to page 1
     const imageUri = 'https://img.ly/static/ubq_samples/sample_1.jpg';
@@ -107,10 +107,10 @@ class Example implements EditorPlugin {
 
     // Switch to horizontal stack layout
     // Pages now arrange left-to-right
-    engine.scene.setLayout('HorizontalStack');
+    engine.scene.setAutoLayout('Horizontal');
 
     // Verify the layout type
-    const currentLayout = engine.scene.getLayout();
+    const currentLayout = engine.scene.getAutoLayout();
     console.log('Current layout:', currentLayout);
 
     // Add a new page to the existing stack
@@ -143,20 +143,20 @@ class Example implements EditorPlugin {
     engine.block.insertChild(stack, page3, 0);
 
     // Verify the new order
-    const pageOrder = engine.block.getChildren(stack);
+    const pageOrder = engine.scene.getPages();
     console.log('Page order after reordering:', pageOrder);
 
     // Update spacing between stacked pages
-    engine.block.setFloat(stack, 'stack/spacing', 40);
+    engine.block.setFloat(stack, 'scene/pageSpacing', 40);
 
     // Verify the spacing value
-    const updatedSpacing = engine.block.getFloat(stack, 'stack/spacing');
+    const updatedSpacing = engine.block.getFloat(stack, 'scene/pageSpacing');
     console.log('Updated spacing:', updatedSpacing);
 
     // Choose what the value means. When true, the spacing is a screen-pixel
     // distance that stays constant as the user zooms. When false, it is a
     // distance in design units. Exports always read design units.
-    engine.block.setBool(stack, 'stack/spacingInScreenspace', false);
+    engine.block.setBool(stack, 'scene/pageSpacingInScreenspace', false);
 
     // Zoom to show all pages in the stack
     await engine.scene.zoomToBlock(stack, { padding: 50 });

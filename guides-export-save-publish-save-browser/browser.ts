@@ -116,6 +116,10 @@ class Example implements EditorPlugin {
     // Button: Save to Archive & Download
     const handleSaveToArchive = async () => {
       const archiveBlob = await engine.scene.saveToArchive();
+      const fonts = await engine.scene.getEmbeddedFonts();
+      for (const { uri, info } of fonts) {
+        console.log(uri, info.family, info.license, info.licenseUrl);
+      }
       await cesdk.utils.downloadFile(archiveBlob, 'application/zip');
       cesdk.ui.showNotification({
         message: `Archive downloaded (${(archiveBlob.size / 1024).toFixed(

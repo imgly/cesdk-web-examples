@@ -35,10 +35,10 @@ class Example implements EditorPlugin {
 
     const scene = engine.scene.create('VerticalStack');
     engine.scene.setDesignUnit('Millimeter');
-    const [stack] = engine.block.findByType('stack');
+    const stack = engine.scene.get()!;
     // Without a spacing, the pages touch and their labels sit on the trim edge.
-    engine.block.setFloat(stack, 'stack/spacing', 20);
-    engine.block.setBool(stack, 'stack/spacingInScreenspace', true);
+    engine.block.setFloat(stack, 'scene/pageSpacing', 20);
+    engine.block.setBool(stack, 'scene/pageSpacingInScreenspace', true);
 
     // The print shop gives the spine width for a page count and a paper.
     const spineWidth = 12;

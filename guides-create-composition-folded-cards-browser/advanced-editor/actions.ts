@@ -80,14 +80,16 @@ export function setupActions(cesdk: CreativeEditorSDK): void {
   // ============================================================================
 
   // #region Inspector Close Action
-  // Closing the inspector also deselects, so selecting an element opens it again.
+  // The inspector stays open. Closing it closes the panels opened from it and deselects,
+  // so selecting an element shows its properties again.
   cesdk.actions.register('inspector.close', () => {
-    cesdk.ui.closePanel('//ly.img.panel/inspector');
+    cesdk.panels.close('*', { parent: 'ly.img.panel.inspector' });
     const selected = cesdk.engine.block.findAllSelected();
     // A 'pageTitle' block is the page name above the canvas, selected while it is edited.
     // Keep it selected, so closing the inspector does not end the edit.
     if (
       selected.length === 1 &&
+      selected[0] != null &&
       cesdk.engine.block.getKind(selected[0]) === 'pageTitle'
     )
       return;

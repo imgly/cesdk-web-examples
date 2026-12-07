@@ -52,6 +52,19 @@ export function setupDock(cesdk: CreativeEditorSDK): void {
   // Configure which asset libraries appear and in what order
   // ============================================================================
 
+  // The Variables panel counts as shown while its library covers it.
+  const isVariablesShown = () => {
+    const library = cesdk.panels.getState('ly.img.panel.variableLibrary');
+    return (
+      cesdk.panels.getState('ly.img.panel.variables').status === 'visible' ||
+      (library.status === 'visible' &&
+        library.parent === 'ly.img.panel.variables')
+    );
+  };
+
+  const isLayerListShown = () =>
+    cesdk.panels.getState('ly.img.panel.layerList').status === 'visible';
+
   // #region Dock Order
   cesdk.ui.setComponentOrder({ in: 'ly.img.dock' }, [
     // ============================
@@ -120,6 +133,14 @@ export function setupDock(cesdk: CreativeEditorSDK): void {
       label: 'libraries.ly.img.vector.shape.label',
       entries: ['ly.img.vector.shape']
     },
+
+    // ============================
+    // Draw (pen tool)
+    // ============================
+    {
+      id: 'ly.img.vectorDraw.dock',
+      key: 'ly.img.vectorDraw'
+    },
     {
       id: 'ly.img.assetLibrary.dock',
       key: 'ly.img.sticker',
@@ -145,16 +166,35 @@ export function setupDock(cesdk: CreativeEditorSDK): void {
     },
     {
       id: 'ly.img.assetLibrary.dock',
+      key: 'ly.img.variables',
+      icon: '@imgly/VariableDots',
+      label: 'panel.variables',
+      entries: [],
+      // Disabled while the Variables feature is not available, such as for the Adopter role.
+      isDisabled: () =>
+        cesdk.features.evaluate('ly.img.variables').status !== 'available',
+      isSelected: () => isVariablesShown(),
+      onClick: () => {
+        if (isVariablesShown()) {
+          cesdk.panels.close('ly.img.panel.variables');
+        } else {
+          cesdk.panels.open('ly.img.panel.variables');
+        }
+      }
+    },
+    {
+      id: 'ly.img.assetLibrary.dock',
       key: 'ly.img.layerList',
       icon: '@imgly/Layers',
       label: 'component.layerList',
       entries: [],
-      isSelected: () => cesdk.ui.isPanelOpen('//ly.img.panel/layers'),
+      // Selected while users see the panel; a click on a covered panel shows it.
+      isSelected: () => isLayerListShown(),
       onClick: () => {
-        if (cesdk.ui.isPanelOpen('//ly.img.panel/layers')) {
-          cesdk.ui.closePanel('//ly.img.panel/layers');
+        if (isLayerListShown()) {
+          cesdk.panels.close('ly.img.panel.layerList');
         } else {
-          cesdk.ui.openPanel('//ly.img.panel/layers');
+          cesdk.panels.open('ly.img.panel.layerList');
         }
       }
     }

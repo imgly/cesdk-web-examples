@@ -135,11 +135,13 @@ class Example implements EditorPlugin {
 
       // Update the image content
       const fill = engine.block.getFill(foundPhotoBlock);
-      engine.block.setString(
-        fill,
-        'fill/image/imageFileURI',
-        'https://img.ly/static/ubq_samples/sample_2.jpg'
-      );
+      if (fill != null) {
+        engine.block.setString(
+          fill,
+          'fill/image/imageFileURI',
+          'https://img.ly/static/ubq_samples/sample_2.jpg'
+        );
+      }
     }
 
     // Export the personalized design

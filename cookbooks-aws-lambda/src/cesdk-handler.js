@@ -24,6 +24,10 @@ const config = {
 exports.main = async function (event) {
   try {
     const engine = await CreativeEngine.init(config);
+    // The template's text uses fonts from IMG.LY's typeface library
+    await engine.asset.addLocalAssetSourceFromJSONURI(
+      `https://cdn.img.ly/packages/imgly/cesdk-engine/${CreativeEngine.version}/assets/ly.img.typeface/content.json`
+    );
     // load scene from remote template file
     await engine.scene.load(templateURL);
     for (const record of event.Records) {
@@ -74,6 +78,8 @@ exports.main = async function (event) {
       await dynamoDBDocClient.send(updateCommand);
     }
   } catch (error) {
-    console.warn(error);
+    // Rethrow so that Lambda reports the failed render
+    console.error(error);
+    throw error;
   }
 };

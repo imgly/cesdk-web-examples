@@ -159,7 +159,7 @@ class Example implements EditorPlugin {
 
     // Open the AI Apps panel to make the video generation features visible
 
-    cesdk.ui.openPanel('ly.img.ai.apps');
+    cesdk.panels.open('ly.img.ai.apps');
   }
 }
 

@@ -27,11 +27,16 @@ export function setupFeatures(cesdk: CreativeEditorSDK): void {
     'ly.img.canvas.bar': { enabled: true },
     'ly.img.canvas.menu': { enabled: true },
     'ly.img.combine': { enabled: true },
+    'ly.img.convertToShape': { enabled: true },
     'ly.img.crop': { enabled: true, panelControls: 'full' },
     'ly.img.cutout': { enabled: true },
     'ly.img.delete': { enabled: true },
     'ly.img.dock': { enabled: true },
-    // 'ly.img.documentSettings': { enabled: true },
+    'ly.img.documentSettings': {
+      enabled: true,
+      // Phones only: on wide editors the inspector shows the document when nothing is selected
+      when: ({ layout }) => layout === 'compact'
+    },
     'ly.img.duplicate': { enabled: true },
     'ly.img.effect': { enabled: true },
     'ly.img.exclusionArea': { enabled: true },
@@ -47,12 +52,14 @@ export function setupFeatures(cesdk: CreativeEditorSDK): void {
     'ly.img.group': { enabled: true },
     'ly.img.inspector': {
       enabled: true,
-      open: 'auto',
+      // On phones the Document opens from the navigation bar, so the sheet closes on deselect
+      open: ({ layout, selection }) =>
+        layout === 'regular' || selection.length > 0 ? 'auto' : 'manual',
       // A 'pageTitle' block is the page name above the canvas, selected while it is edited.
       // The inspector then shows the document, as with nothing selected.
       fixed: ({ engine, selection, layout }) =>
         layout === 'regular' &&
-        (selection.length === 0 ||
+        (selection[0] == null ||
           engine.block.getKind(selection[0]) === 'pageTitle')
     },
     'ly.img.inspector.bar': {
@@ -75,6 +82,7 @@ export function setupFeatures(cesdk: CreativeEditorSDK): void {
       enabled: true,
       options: { fontSizeUnit: { enabled: false }, spread: { enabled: true } }
     },
+    // 'ly.img.panels': { enabled: true },
     'ly.img.placeholder': {
       enabled: true,
       options: {
@@ -111,6 +119,7 @@ export function setupFeatures(cesdk: CreativeEditorSDK): void {
     'ly.img.transform': { enabled: true },
     // 'ly.img.transitions': { enabled: true },
     'ly.img.trim': { enabled: true, open: 'auto' },
+    'ly.img.variables': { enabled: true },
     'ly.img.vectorEdit': { enabled: true }
     // 'ly.img.video.caption': { enabled: true },
     // 'ly.img.video.timeline': { enabled: true },

@@ -1,13 +1,16 @@
 import type CreativeEditorSDK from '@cesdk/cesdk-js';
+import type { AudioExportOptions } from '@cesdk/cesdk-js';
 
 export async function exportAudioFromBlock(
   cesdk: CreativeEditorSDK,
-  blockId: number
+  blockId: number,
+  options: AudioExportOptions = {}
 ): Promise<Blob> {
   const audioBlob = await cesdk.engine.block.exportAudio(blockId, {
     mimeType: 'audio/wav',
     sampleRate: 48000,
-    numberOfChannels: 2
+    numberOfChannels: 2,
+    ...options
   });
 
   console.log(`Audio exported: ${audioBlob.size} bytes`);
@@ -19,6 +22,9 @@ export async function exportAudioWithUI(
   blockId: number,
   progressBar?: HTMLElement | null
 ): Promise<Blob> {
+  if (progressBar) {
+    progressBar.style.width = '0%';
+  }
   const audioBlob = await cesdk.engine.block.exportAudio(blockId, {
     mimeType: 'audio/wav',
     sampleRate: 48000,

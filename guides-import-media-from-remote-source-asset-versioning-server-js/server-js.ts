@@ -43,6 +43,7 @@ try {
 
   // Get the fill block that contains the image URI
   const fill = engine.block.getFill(imageBlock);
+  if (fill == null) throw new Error('The image block has no fill');
 
   // Inspect the stored URI - this is exactly what gets saved in the scene
   const storedUri = engine.block.getString(fill, 'fill/image/imageFileURI');
@@ -77,6 +78,7 @@ try {
   // Iterate through blocks to inspect or update their fills
   for (const blockId of graphicBlocks) {
     const blockFill = engine.block.getFill(blockId);
+    if (blockFill == null) continue;
     const fillType = engine.block.getType(blockFill);
 
     if (fillType === '//ly.img.ubq/fill/image') {

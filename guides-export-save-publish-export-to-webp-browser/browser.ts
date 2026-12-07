@@ -136,7 +136,9 @@ class Example implements EditorPlugin {
             icon: '@imgly/Download',
             onClick: async () => {
               // Run built-in export with WebP format
-              await cesdk.actions.run('exportDesign', { mimeType: 'image/webp' });
+              await cesdk.actions.run('exportDesign', {
+                mimeType: 'image/webp'
+              });
             }
           }
         ]

@@ -22,7 +22,7 @@ async function main(): Promise<void> {
   try {
     const scene = engine.scene.create('VerticalStack');
     engine.scene.setDesignUnit('Millimeter');
-    const [stack] = engine.block.findByType('stack');
+    const stack = engine.scene.get()!;
 
     type SpreadPage = { name: string; width: number };
     const createSpread = (pages: SpreadPage[]): DesignBlockId => {

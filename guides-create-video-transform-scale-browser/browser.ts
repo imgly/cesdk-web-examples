@@ -92,12 +92,15 @@ class Example implements EditorPlugin {
 
     // Enable fill and set page fill color to #6686FF
     engine.block.setFillEnabled(page, true);
-    engine.block.setColor(engine.block.getFill(page), 'fill/color/value', {
-      r: 102 / 255,
-      g: 134 / 255,
-      b: 255 / 255,
-      a: 1
-    });
+    const pageFill = engine.block.getFill(page);
+    if (pageFill != null) {
+      engine.block.setColor(pageFill, 'fill/color/value', {
+        r: 102 / 255,
+        g: 134 / 255,
+        b: 255 / 255,
+        a: 1
+      });
+    }
 
     // Centered 2x2 grid layout for 800x500 canvas
     // Videos: 120x90, scaled to 180x135
@@ -137,12 +140,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(text1, leftColumnX);
     engine.block.setPositionY(text1, topRowY + titleOffsetY);
     engine.block.setFillEnabled(text1, true);
-    engine.block.setColor(engine.block.getFill(text1), 'fill/color/value', {
-      r: 1,
-      g: 1,
-      b: 1,
-      a: 1
-    });
+    const text1Fill = engine.block.getFill(text1);
+    if (text1Fill != null) {
+      engine.block.setColor(text1Fill, 'fill/color/value', {
+        r: 1,
+        g: 1,
+        b: 1,
+        a: 1
+      });
+    }
     engine.block.appendChild(page, text1);
 
     const explanation1 = engine.block.create('text');
@@ -157,16 +163,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(explanation1, leftColumnX);
     engine.block.setPositionY(explanation1, topRowY + subtitleOffsetY);
     engine.block.setFillEnabled(explanation1, true);
-    engine.block.setColor(
-      engine.block.getFill(explanation1),
-      'fill/color/value',
-      {
+    const explanation1Fill = engine.block.getFill(explanation1);
+    if (explanation1Fill != null) {
+      engine.block.setColor(explanation1Fill, 'fill/color/value', {
         r: 1,
         g: 1,
         b: 1,
         a: 1
-      }
-    );
+      });
+    }
     engine.block.appendChild(page, explanation1);
 
     // Demo 2: Scaling from center anchor
@@ -191,12 +196,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(text2, rightColumnX);
     engine.block.setPositionY(text2, topRowY + titleOffsetY);
     engine.block.setFillEnabled(text2, true);
-    engine.block.setColor(engine.block.getFill(text2), 'fill/color/value', {
-      r: 1,
-      g: 1,
-      b: 1,
-      a: 1
-    });
+    const text2Fill = engine.block.getFill(text2);
+    if (text2Fill != null) {
+      engine.block.setColor(text2Fill, 'fill/color/value', {
+        r: 1,
+        g: 1,
+        b: 1,
+        a: 1
+      });
+    }
     engine.block.appendChild(page, text2);
 
     const explanation2 = engine.block.create('text');
@@ -211,16 +219,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(explanation2, rightColumnX);
     engine.block.setPositionY(explanation2, topRowY + subtitleOffsetY);
     engine.block.setFillEnabled(explanation2, true);
-    engine.block.setColor(
-      engine.block.getFill(explanation2),
-      'fill/color/value',
-      {
+    const explanation2Fill = engine.block.getFill(explanation2);
+    if (explanation2Fill != null) {
+      engine.block.setColor(explanation2Fill, 'fill/color/value', {
         r: 1,
         g: 1,
         b: 1,
         a: 1
-      }
-    );
+      });
+    }
     engine.block.appendChild(page, explanation2);
 
     // Demo 3: Non-uniform scaling (width only)
@@ -246,12 +253,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(text3, leftColumnX);
     engine.block.setPositionY(text3, bottomRowY + titleOffsetY);
     engine.block.setFillEnabled(text3, true);
-    engine.block.setColor(engine.block.getFill(text3), 'fill/color/value', {
-      r: 1,
-      g: 1,
-      b: 1,
-      a: 1
-    });
+    const text3Fill = engine.block.getFill(text3);
+    if (text3Fill != null) {
+      engine.block.setColor(text3Fill, 'fill/color/value', {
+        r: 1,
+        g: 1,
+        b: 1,
+        a: 1
+      });
+    }
     engine.block.appendChild(page, text3);
 
     const explanation3 = engine.block.create('text');
@@ -266,16 +276,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(explanation3, leftColumnX);
     engine.block.setPositionY(explanation3, bottomRowY + subtitleOffsetY);
     engine.block.setFillEnabled(explanation3, true);
-    engine.block.setColor(
-      engine.block.getFill(explanation3),
-      'fill/color/value',
-      {
+    const explanation3Fill = engine.block.getFill(explanation3);
+    if (explanation3Fill != null) {
+      engine.block.setColor(explanation3Fill, 'fill/color/value', {
         r: 1,
         g: 1,
         b: 1,
         a: 1
-      }
-    );
+      });
+    }
     engine.block.appendChild(page, explanation3);
 
     // Demo 4: Locked scaling
@@ -299,12 +308,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(text4, rightColumnX);
     engine.block.setPositionY(text4, bottomRowY + titleOffsetY);
     engine.block.setFillEnabled(text4, true);
-    engine.block.setColor(engine.block.getFill(text4), 'fill/color/value', {
-      r: 1,
-      g: 1,
-      b: 1,
-      a: 1
-    });
+    const text4Fill = engine.block.getFill(text4);
+    if (text4Fill != null) {
+      engine.block.setColor(text4Fill, 'fill/color/value', {
+        r: 1,
+        g: 1,
+        b: 1,
+        a: 1
+      });
+    }
     engine.block.appendChild(page, text4);
 
     const explanation4 = engine.block.create('text');
@@ -319,16 +331,15 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(explanation4, rightColumnX);
     engine.block.setPositionY(explanation4, bottomRowY + subtitleOffsetY);
     engine.block.setFillEnabled(explanation4, true);
-    engine.block.setColor(
-      engine.block.getFill(explanation4),
-      'fill/color/value',
-      {
+    const explanation4Fill = engine.block.getFill(explanation4);
+    if (explanation4Fill != null) {
+      engine.block.setColor(explanation4Fill, 'fill/color/value', {
         r: 1,
         g: 1,
         b: 1,
         a: 1
-      }
-    );
+      });
+    }
     engine.block.appendChild(page, explanation4);
 
     // Set playhead position to 2 seconds

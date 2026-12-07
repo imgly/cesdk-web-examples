@@ -150,16 +150,17 @@ class Example implements EditorPlugin {
     // ===== Section 6: Configuring Replace Entries =====
     // Configure which entries appear for replace operations based on block type
     cesdk.ui.setReplaceAssetLibraryEntries(
-      ({ selectedBlocks, defaultEntryIds }) => {
-        // Only show replace options when exactly one block is selected
-        if (selectedBlocks.length !== 1) {
-          return [];
-        }
-
-        const { fillType } = selectedBlocks[0];
+      ({ selectedBlocks, fillType, defaultEntryIds }) => {
+        // The library of an image variable passes its fill type with no
+        // selected block. Otherwise, only one selected block gets replace options.
+        const replacedFill =
+          fillType ??
+          (selectedBlocks.length === 1
+            ? selectedBlocks[0].fillType
+            : undefined);
 
         // Show custom replace entry for image fills
-        if (fillType === '//ly.img.ubq/fill/image') {
+        if (replacedFill === '//ly.img.ubq/fill/image') {
           return [...defaultEntryIds, 'my-replace-assets'];
         }
 
@@ -226,7 +227,7 @@ class Example implements EditorPlugin {
     }
 
     // Open the asset library panel to show the custom entry
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: { entries: ['my-custom-assets'] }
     });
   }

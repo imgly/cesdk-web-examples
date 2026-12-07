@@ -26,9 +26,9 @@ async function main() {
     engine.scene.create('VerticalStack');
 
     // Get the stack container and add spacing between pages
-    const stack = engine.block.findByType('stack')[0];
-    engine.block.setFloat(stack, 'stack/spacing', 20);
-    engine.block.setBool(stack, 'stack/spacingInScreenspace', true);
+    const stack = engine.scene.get()!;
+    engine.block.setFloat(stack, 'scene/pageSpacing', 20);
+    engine.block.setBool(stack, 'scene/pageSpacingInScreenspace', true);
 
     // Create the first page
     const page1 = engine.block.create('page');
@@ -81,7 +81,7 @@ async function main() {
     console.log('Scene design unit:', currentUnit);
 
     // Get the scene layout
-    const layout = engine.scene.getLayout();
+    const layout = engine.scene.getAutoLayout();
     console.log('Scene layout:', layout);
 
 

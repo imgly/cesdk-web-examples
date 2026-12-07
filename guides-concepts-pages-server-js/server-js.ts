@@ -25,9 +25,9 @@ async function main(): Promise<void> {
     engine.scene.create('VerticalStack');
 
     // Get the stack container to configure spacing
-    const [stack] = engine.block.findByType('stack');
-    engine.block.setFloat(stack, 'stack/spacing', 20);
-    engine.block.setBool(stack, 'stack/spacingInScreenspace', true);
+    const stack = engine.scene.get()!;
+    engine.block.setFloat(stack, 'scene/pageSpacing', 20);
+    engine.block.setBool(stack, 'scene/pageSpacingInScreenspace', true);
 
     // Get the scene to set page dimensions
     const scene = engine.scene.get();

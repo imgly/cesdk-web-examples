@@ -63,6 +63,10 @@ export function setupSettings(engine: CreativeEngine): void {
   // Enable double-click to enter crop mode for images
   engine.editor.setSetting('doubleClickToCropEnabled', true);
 
+  // Keep a double-click on a vector path from editing its points. The engine default is off, but a
+  // switch from an advanced editor leaves it on.
+  engine.editor.setSetting('doubleClickToEditVectorEnabled', false);
+
   // Selection mode for double-click:
   // - 'Direct': Select the exact element clicked
   // - 'Hierarchical': Traverse up/down the hierarchy on each click

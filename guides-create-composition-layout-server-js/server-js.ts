@@ -33,7 +33,7 @@ try {
   console.log('Created VerticalStack scene:', verticalScene);
 
   // Get the stack container to add pages
-  const [stack] = engine.block.findByType('stack');
+  const stack = engine.scene.get()!;
 
   // Create first page
   const page1 = engine.block.create('page');
@@ -48,10 +48,10 @@ try {
   engine.block.appendChild(stack, page2);
 
   // Configure spacing between stacked pages (in screen space pixels)
-  engine.block.setFloat(stack, 'stack/spacing', 20);
-  engine.block.setBool(stack, 'stack/spacingInScreenspace', true);
+  engine.block.setFloat(stack, 'scene/pageSpacing', 20);
+  engine.block.setBool(stack, 'scene/pageSpacingInScreenspace', true);
 
-  const spacing = engine.block.getFloat(stack, 'stack/spacing');
+  const spacing = engine.block.getFloat(stack, 'scene/pageSpacing');
   console.log(`Stack spacing: ${spacing}px`);
 
   // ===== HORIZONTAL STACK LAYOUT =====
@@ -59,11 +59,11 @@ try {
 
   // Switch to horizontal stack layout
   // Pages will now arrange left-to-right
-  engine.scene.setLayout('HorizontalStack');
-  console.log('Changed to HorizontalStack layout');
+  engine.scene.setAutoLayout('Horizontal');
+  console.log('Changed to horizontal auto layout');
 
   // Verify the layout change
-  const currentLayout = engine.scene.getLayout();
+  const currentLayout = engine.scene.getAutoLayout();
   console.log('Current layout:', currentLayout);
 
   // Pages are automatically rearranged horizontally
@@ -136,7 +136,7 @@ try {
   engine.block.appendChild(page3, block3);
 
   // Count pages in stack
-  const pages = engine.block.getChildren(stack);
+  const pages = engine.scene.getPages();
   console.log(`Stack now has ${pages.length} pages`);
 
   // ===== REORDER PAGES IN STACK =====
@@ -148,15 +148,15 @@ try {
   console.log('Moved page 3 to first position');
 
   // Verify the new order by listing children
-  const reorderedPages = engine.block.getChildren(stack);
+  const reorderedPages = engine.scene.getPages();
   console.log('Page order after reordering:', reorderedPages);
 
   // ===== CHANGE STACK SPACING =====
   console.log('\n--- Changing Stack Spacing ---');
 
   // Update spacing between stacked pages
-  engine.block.setFloat(stack, 'stack/spacing', 40);
-  const newSpacing = engine.block.getFloat(stack, 'stack/spacing');
+  engine.block.setFloat(stack, 'scene/pageSpacing', 40);
+  const newSpacing = engine.block.getFloat(stack, 'scene/pageSpacing');
   console.log(`Updated stack spacing to: ${newSpacing}px`);
 
   // Spacing updates immediately - pages reposition automatically
@@ -165,11 +165,11 @@ try {
   console.log('\n--- Switching to Free Layout ---');
 
   // Check current layout type
-  const layoutBefore = engine.scene.getLayout();
+  const layoutBefore = engine.scene.getAutoLayout();
   console.log('Current layout:', layoutBefore);
 
   // Convert to free layout for manual positioning
-  engine.scene.setLayout('Free');
+  engine.scene.setAutoLayout(null);
   console.log('Switched to Free layout');
 
   // In free layout, pages keep their positions but stop auto-arranging
@@ -180,7 +180,7 @@ try {
   console.log('Manually positioned first page');
 
   // Verify layout change
-  const layoutAfter = engine.scene.getLayout();
+  const layoutAfter = engine.scene.getAutoLayout();
   console.log('Layout after switch:', layoutAfter);
 
   // ===== PHOTO COLLAGE EXAMPLE =====
@@ -192,11 +192,11 @@ try {
   });
 
   // Get the new stack
-  const [collageStack] = engine.block.findByType('stack');
+  const collageStack = engine.scene.get()!;
 
   // Set tight spacing for collage effect
-  engine.block.setFloat(collageStack, 'stack/spacing', 10);
-  engine.block.setBool(collageStack, 'stack/spacingInScreenspace', true);
+  engine.block.setFloat(collageStack, 'scene/pageSpacing', 10);
+  engine.block.setBool(collageStack, 'scene/pageSpacingInScreenspace', true);
 
   // Get the first page created with the scene
   const [collagePage1] = engine.block.findByType('page');

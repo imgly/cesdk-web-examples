@@ -147,9 +147,11 @@ class Example implements EditorPlugin {
 
     // Get and verify the current fill
     const fillId = engine.block.getFill(basicBlock);
-    const fillType = engine.block.getType(fillId);
-    // eslint-disable-next-line no-console
-    console.log('Fill type:', fillType); // '//ly.img.ubq/fill/video'
+    if (fillId != null) {
+      const fillType = engine.block.getType(fillId);
+      // eslint-disable-next-line no-console
+      console.log('Fill type:', fillType); // '//ly.img.ubq/fill/video'
+    }
 
     // Pattern #2: Content fill mode - Cover
     // Cover mode fills entire block, may crop video to fit

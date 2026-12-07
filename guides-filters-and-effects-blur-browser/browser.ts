@@ -108,9 +108,11 @@ class BlurPlugin implements EditorPlugin {
     engine.block.setBlurEnabled(imageBlock, true);
 
     const appliedBlur = engine.block.getBlur(imageBlock);
-    const isEnabled = engine.block.isBlurEnabled(imageBlock);
-    const blurType = engine.block.getType(appliedBlur);
-    console.log('Blur type:', blurType, 'Enabled:', isEnabled);
+    if (appliedBlur != null) {
+      const isEnabled = engine.block.isBlurEnabled(imageBlock);
+      const blurType = engine.block.getType(appliedBlur);
+      console.log('Blur type:', blurType, 'Enabled:', isEnabled);
+    }
 
     engine.block.setBlurEnabled(imageBlock, false);
     const nowEnabled = engine.block.isBlurEnabled(imageBlock);
@@ -135,6 +137,22 @@ class BlurPlugin implements EditorPlugin {
     engine.block.setEnum(badgeBlur, 'blur/uniform/mode', 'Block');
     engine.block.setBlur(badge, badgeBlur);
     engine.block.setBlurEnabled(badge, true);
+
+    // A text accepts every blur type, which blurs its glyphs
+    const headline = engine.block.create('text');
+    engine.block.replaceText(headline, 'Out of focus');
+    engine.block.setTextFontSize(headline, 48);
+    engine.block.setPositionX(headline, 40);
+    engine.block.setPositionY(headline, 180);
+    engine.block.appendChild(page, headline);
+
+    if (engine.block.supportsBlurType(headline, 'uniform')) {
+      const headlineBlur = engine.block.createBlur('uniform');
+      engine.block.setFloat(headlineBlur, 'blur/uniform/intensity', 0.1);
+      engine.block.setBlur(headline, headlineBlur);
+      engine.block.setBlurEnabled(headline, true);
+    }
+    console.log(engine.block.supportsBlurType(headline, 'radial')); // true
   }
 }
 

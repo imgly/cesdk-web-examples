@@ -29,11 +29,11 @@ class Example implements EditorPlugin {
     engine.scene.create('HorizontalStack');
 
     // Get the stack container
-    const [stack] = engine.block.findByType('stack');
+    const stack = engine.scene.get()!;
 
     // Add spacing between pages (20 pixels in screen space)
-    engine.block.setFloat(stack, 'stack/spacing', 20);
-    engine.block.setBool(stack, 'stack/spacingInScreenspace', true);
+    engine.block.setFloat(stack, 'scene/pageSpacing', 20);
+    engine.block.setBool(stack, 'scene/pageSpacingInScreenspace', true);
 
     // Create the first page
     const firstPage = engine.block.create('page');

@@ -1,28 +1,38 @@
 import type CreativeEditorSDK from '@cesdk/cesdk-js';
 
-type AudioSource = { id: number; name: string };
+export type AudioSource = {
+  id: number;
+  name: string;
+  type: 'audio' | 'video';
+  tracks?: ReturnType<
+    CreativeEditorSDK['engine']['block']['getAudioInfoFromVideo']
+  >;
+};
 
 export function findAudioSources(cesdk: CreativeEditorSDK): AudioSource[] {
   const audioSources: AudioSource[] = [];
 
   // Find audio blocks
   const audioBlocks = cesdk.engine.block.findByType('audio');
-  audioBlocks.forEach((block: number) => {
+  audioBlocks.forEach((block) => {
     audioSources.push({
       id: block,
-      name: cesdk.engine.block.getName(block) || 'Audio Block'
+      name: cesdk.engine.block.getName(block) || 'Audio Block',
+      type: 'audio'
     });
   });
 
   // Find video fills with audio
   const videoFills = cesdk.engine.block.findByType('//ly.img.ubq/fill/video');
-  videoFills.forEach((block: number) => {
+  videoFills.forEach((block) => {
     try {
       const audioInfo = cesdk.engine.block.getAudioInfoFromVideo(block);
       if (audioInfo && audioInfo.length > 0) {
         audioSources.push({
           id: block,
-          name: cesdk.engine.block.getName(block) || 'Video Block'
+          name: cesdk.engine.block.getName(block) || 'Video Block',
+          type: 'video',
+          tracks: audioInfo
         });
       }
     } catch (error) {
@@ -40,7 +50,7 @@ export async function selectAudioSource(
   // Deselect any currently selected blocks
   cesdk.engine.block
     .findAllSelected()
-    .forEach((id: number) => cesdk.engine.block.setSelected(id, false));
+    .forEach((id) => cesdk.engine.block.setSelected(id, false));
 
   // Handle both source objects {id: ...} and plain block IDs
   const blockId =
@@ -51,9 +61,7 @@ export async function selectAudioSource(
   const blockToSelect = blockType.includes('/fill/')
     ? cesdk.engine.block
         .findByType('graphic')
-        .find(
-          (graphic: number) => cesdk.engine.block.getFill(graphic) === blockId
-        )
+        .find((graphic) => cesdk.engine.block.getFill(graphic) === blockId)
     : blockId;
 
   if (blockToSelect) {

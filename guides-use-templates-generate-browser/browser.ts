@@ -63,12 +63,14 @@ class Example implements EditorPlugin {
     if (imageBlocks.length > 0) {
       const imageBlock = imageBlocks[0];
       const fill = engine.block.getFill(imageBlock);
-      engine.block.setString(
-        fill,
-        'fill/image/imageFileURI',
-        'https://img.ly/static/ubq_samples/sample_4.jpg'
-      );
-      console.log('Image placeholder updated');
+      if (fill != null) {
+        engine.block.setString(
+          fill,
+          'fill/image/imageFileURI',
+          'https://img.ly/static/ubq_samples/sample_4.jpg'
+        );
+        console.log('Image placeholder updated');
+      }
     }
 
     // Export the populated template to PNG

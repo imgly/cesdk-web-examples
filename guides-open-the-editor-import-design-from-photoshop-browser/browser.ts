@@ -374,7 +374,7 @@ class Example implements EditorPlugin {
     ]);
 
     // Open the PSD Templates library by default
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: {
         entries: ['psd-library-entry'],
         title: 'PSD Templates'

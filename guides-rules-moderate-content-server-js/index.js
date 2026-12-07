@@ -10,6 +10,7 @@ const textCache = new Map();
 function getImageUrl(engine, blockId) {
   try {
     const imageFill = engine.block.getFill(blockId);
+    if (imageFill == null) return null;
 
     const fillImageURI = engine.block.getString(
       imageFill,

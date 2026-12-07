@@ -79,12 +79,14 @@ class Example implements EditorPlugin {
 
     // Set page background
     const pageFill = engine.block.getFill(page);
-    engine.block.setColor(pageFill, 'fill/color/value', {
-      r: 0.95,
-      g: 0.95,
-      b: 0.95,
-      a: 1.0
-    });
+    if (pageFill != null) {
+      engine.block.setColor(pageFill, 'fill/color/value', {
+        r: 0.95,
+        g: 0.95,
+        b: 0.95,
+        a: 1.0
+      });
+    }
 
     // Create a greeting card template from scratch
     // This template will have placeholders for customization
@@ -162,7 +164,8 @@ class Example implements EditorPlugin {
       console.log('Template saved, length:', sceneString.length);
 
       // You can export the current view as an image
-      const blob = await engine.block.export(page, 'image/png', {
+      const blob = await engine.block.export(page, {
+        mimeType: 'image/png',
         targetWidth: 800,
         targetHeight: 600
       });

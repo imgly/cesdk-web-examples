@@ -66,6 +66,10 @@ class Example implements EditorPlugin {
     // Set a specific zoom level (value 0.15 = 15%, 1.0 = 100%)
     engine.scene.setZoomLevel(0.15);
 
+    // Fit the width of several blocks, such as all pages of the scene
+    const pages = engine.block.findByType('page');
+    engine.scene.enableZoomAutoFit(pages, 'Horizontal', 20, 20);
+
     // Enable auto-fit to keep content visible within the viewport
     // Parameters: block, fitMode, paddingTop, paddingRight, paddingBottom, paddingLeft
     engine.scene.enableZoomAutoFit(page, 'Both', 20, 20, 20, 20);
@@ -117,6 +121,64 @@ class Example implements EditorPlugin {
       padding: 40,
       animate: { duration: 0.3, easing: 'EaseOut' }
     });
+
+    const scene = engine.scene.get()!;
+
+    // Zoom to show several blocks at once, such as all pages
+    await engine.scene.zoomToBlocks(pages, { padding: 40 });
+
+    // Keep the zoom between 12.5% and 800% of the zoom that fits the page
+    engine.scene.setCameraZoomClamp(scene, {
+      blocks: [page],
+      minZoomLimit: 0.125,
+      maxZoomLimit: 8
+    });
+
+    // Keep the camera on the page, with 10 screen pixels to spare on each side
+    engine.scene.setCameraPositionClamp(scene, {
+      blocks: [page],
+      padding: { left: 10, top: 10, right: 10, bottom: 10 }
+    });
+    // Read the clamps back; null means no clamp
+    console.log('Zoom clamp:', engine.scene.getCameraZoomClamp(scene));
+    console.log('Position clamp:', engine.scene.getCameraPositionClamp(scene));
+
+    // Centre the camera on the middle of the page
+    const pageX = engine.block.getPositionX(page);
+    const pageY = engine.block.getPositionY(page);
+    const pageWidth = engine.block.getWidth(page);
+    const pageHeight = engine.block.getHeight(page);
+    engine.scene.setCameraPosition(
+      scene,
+      pageX + pageWidth / 2,
+      pageY + pageHeight / 2
+    );
+    const { x, y } = engine.scene.getCameraPosition(scene);
+    console.log('Camera position:', x, y);
+
+    // Read the part of the scene that the viewport shows
+    const [visibleX, visibleY, visibleWidth, visibleHeight] =
+      engine.scene.getVisibleRect(scene);
+    console.log(
+      'Visible rect:',
+      visibleX,
+      visibleY,
+      visibleWidth,
+      visibleHeight
+    );
+
+    // Convert between viewport points and scene design units
+    const scenePoint = engine.scene.viewportToScene(scene, 100, 100);
+    const viewportPoint = engine.scene.sceneToViewport(
+      scene,
+      scenePoint.x,
+      scenePoint.y
+    );
+    console.log('Scene point:', scenePoint, 'Viewport point:', viewportPoint);
+
+    // Remove both clamps
+    engine.scene.setCameraZoomClamp(scene, null);
+    engine.scene.setCameraPositionClamp(scene, null);
   }
 }
 

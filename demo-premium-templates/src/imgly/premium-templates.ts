@@ -65,7 +65,7 @@ export async function openPremiumTemplate(
 
   // Before the scene is replaced, otherwise an open panel still points at a
   // block of the previous template. Loading resets the edit mode and history.
-  cesdk.ui.closePanel('*');
+  cesdk.panels.close('*');
   await engine.asset.apply(PREMIUM_TEMPLATES_SOURCE_ID, template);
 
   engine.block.findAllSelected().forEach((block) => {
@@ -87,9 +87,9 @@ export async function openPremiumTemplate(
     { title }
   );
 
-  const pages = engine.scene.getPages();
-  if (pages.length > 0) {
-    await cesdk.actions.run('zoom.toBlock', pages[0], {
+  const [page] = engine.scene.getPages();
+  if (page != null) {
+    await cesdk.actions.run('zoom.toBlock', page, {
       autoFit: false,
       animate: false
     });

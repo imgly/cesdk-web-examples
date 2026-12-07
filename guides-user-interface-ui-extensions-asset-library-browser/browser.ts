@@ -301,7 +301,7 @@ class Example implements EditorPlugin {
     });
 
     // Open the Unsplash asset library panel on startup
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: {
         entries: ['unsplash-panel'],
         title: 'Unsplash'

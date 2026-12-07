@@ -314,7 +314,7 @@ class Example implements EditorPlugin {
     });
 
     // Open fill panel to show brand color restriction
-    cesdk.ui.openPanel('//ly.img.panel/inspector/fill');
+    cesdk.panels.open('ly.img.panel.fill');
   }
 }
 

@@ -174,7 +174,7 @@ export function setupActions(cesdk: CreativeEditorSDK): void {
   // #region Add Clip Action
   // Open asset library to add video or image clips to timeline
   // cesdk.actions.register('addClip', async () => {
-  //   cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+  //   cesdk.panels.open('ly.img.panel.assetLibrary', {
   //     payload: {
   //       entries: ['ly.img.image', 'ly.img.video'],
   //       applyAssetContext: {
@@ -188,7 +188,7 @@ export function setupActions(cesdk: CreativeEditorSDK): void {
   // #region Add Audio Track Action
   // Open asset library to add audio tracks to timeline
   // cesdk.actions.register('addAudioTrack', async () => {
-  //   cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+  //   cesdk.panels.open('ly.img.panel.assetLibrary', {
   //     payload: {
   //       entries: ['ly.img.audio']
   //     }

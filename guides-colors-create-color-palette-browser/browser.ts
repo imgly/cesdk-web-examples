@@ -161,12 +161,14 @@ class Example implements EditorPlugin {
     // Apply a soft cream background to the page fill
     // This complements the Brand Blue rectangle
     const pageFill = engine.block.getFill(page);
-    engine.block.setColor(pageFill, 'fill/color/value', {
-      r: 0.98,
-      g: 0.96,
-      b: 0.92,
-      a: 1.0
-    });
+    if (pageFill != null) {
+      engine.block.setColor(pageFill, 'fill/color/value', {
+        r: 0.98,
+        g: 0.96,
+        b: 0.92,
+        a: 1.0
+      });
+    }
 
     // Create a graphic block with Brand Blue from the custom palette
     const block = engine.block.create('//ly.img.ubq/graphic');
@@ -195,7 +197,7 @@ class Example implements EditorPlugin {
 
     // Select the block and open the fill inspector to show the color picker
     engine.block.select(block);
-    cesdk.ui.openPanel('//ly.img.panel/inspector/fill');
+    cesdk.panels.open('ly.img.panel.fill');
 
     console.log('Create Color Palette example loaded successfully');
   }

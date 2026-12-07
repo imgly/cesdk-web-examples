@@ -1,4 +1,8 @@
-import type { EditorPlugin, EditorPluginContext } from '@cesdk/cesdk-js';
+import type {
+  EditorPlugin,
+  EditorPluginContext,
+  Keyframe
+} from '@cesdk/cesdk-js';
 import { isEngineError } from '@cesdk/cesdk-js';
 
 import {
@@ -32,6 +36,7 @@ import packageJson from './package.json';
  * - Motion paths and scale
  * - Anchor, skew, auto-orient and transform parents
  * - Reading tracks back and removing them
+ * - Keyframes that follow the video, and a crop that pans with a subject
  */
 class Example implements EditorPlugin {
   name = packageJson.name;
@@ -112,8 +117,8 @@ class Example implements EditorPlugin {
     engine.block.setDuration(block, 5);
 
     // The fill and the shape own their properties and their keyframes
-    const fill = engine.block.getFill(block);
-    const shape = engine.block.getShape(block);
+    const fill = engine.block.getFill(block)!;
+    const shape = engine.block.getShape(block)!;
 
     console.log(engine.block.isPropertyAnimatable(block, 'opacity')); // true
     console.log(engine.block.isPropertyAnimatable(fill, 'fill/color/value')); // true
@@ -224,7 +229,7 @@ class Example implements EditorPlugin {
       ]);
     }
 
-    // A bar that leans by 20 degrees and turns half a turn about its centre.
+    // A bar that leans by 20 degrees and turns half a turn about its center.
     // The anchor is in design units from the top-left corner of the frame.
     const bar = engine.block.create('graphic');
     engine.block.setShape(bar, engine.block.createShape('rect'));
@@ -244,7 +249,7 @@ class Example implements EditorPlugin {
     ]);
 
     // The bar has an anchor, so its rotation track turns it about the anchor.
-    // A graphic or text without an anchor turns about its frame centre.
+    // A graphic or text without an anchor turns about its frame center.
     console.log(engine.block.hasTransformAnchor(bar)); // true
 
     // A bar on a wavy path turns to follow the direction of its motion
@@ -337,6 +342,73 @@ class Example implements EditorPlugin {
         console.log(error.code); // 'BLOCK.KEYFRAMES_PROPERTY_NOT_ANIMATABLE'
       }
     }
+
+    // A 9:16 clip that shows a 16:9 video
+    const clip = engine.block.create('graphic');
+    engine.block.setShape(clip, engine.block.createShape('rect'));
+    const videoFill = engine.block.createFill('video');
+    engine.block.setString(
+      videoFill,
+      'fill/video/fileURI',
+      'https://img.ly/static/ubq_video_samples/bbb.mp4'
+    );
+    engine.block.setFill(clip, videoFill);
+    engine.block.setWidth(clip, 270);
+    engine.block.setHeight(clip, 480);
+    engine.block.setPositionX(clip, 1620);
+    engine.block.setPositionY(clip, 300);
+    engine.block.appendChild(page, clip);
+    engine.block.setDuration(clip, 5);
+
+    // The keyframes can follow the video only once it is loaded
+    await engine.block.forceLoadAVResource(videoFill);
+    // Crop keeps the crop that Cover gave the video, so keyframes can move it
+    engine.block.setContentFillMode(clip, 'Crop');
+
+    // The clock switches only on a block with keyframes, so start the crop
+    // track with one keyframe that holds the current crop
+    engine.block.setKeyframes(clip, 'crop/translationX', [
+      {
+        time: 0,
+        value: { type: 'Float', value: engine.block.getCropTranslationX(clip) }
+      }
+    ]);
+    engine.block.setKeyframeTimeBase(clip, 'Media');
+    console.log(engine.block.getKeyframeTimeBase(clip)); // 'Media'
+
+    // The keyframe time that the clip shows halfway through its playback
+    const keyframeTime = engine.block.getKeyframeTimeAt(clip, 0.5);
+    const videoDuration = engine.block.getAVResourceTotalDuration(videoFill);
+    console.log(keyframeTime * videoDuration); // About 2.5, a second of the video
+
+    // The playback time, from 0 to 1, that shows this keyframe time
+    console.log(engine.block.getTimeOfKeyframe(clip, keyframeTime)); // 0.5
+
+    // Cover fits the video to the frame's height, so crop/scaleY is 1 and
+    // crop/scaleX is about 3.16: the video is 3.16 frames wide
+    const scaleX = engine.block.getCropScaleX(clip);
+
+    // The crop translation that puts `focus`, from 0 to 1 across the video,
+    // in the center of the frame. The clamp keeps the frame covered.
+    const centerOn = (focus: number, scale: number): number =>
+      Math.min(0, Math.max(1 - scale, 0.5 - focus * scale));
+
+    // Tracking data: one focus point per video frame at 30 fps. Here, a
+    // subject crosses the video from left to right in its first 5 seconds.
+    const tracking = Array.from({ length: 151 }, (_, frame) => ({
+      second: frame / 30,
+      x: 0.1 + (0.8 * frame) / 150
+    }));
+
+    // Keep every 10th point, which gives 3 keyframes per second
+    const panKeyframes = tracking
+      .filter((_, frame) => frame % 10 === 0)
+      .map(({ second, x }): Keyframe => ({
+        time: second / videoDuration,
+        value: { type: 'Float', value: centerOn(x, scaleX) }
+      }));
+    engine.block.setKeyframes(clip, 'crop/translationX', panKeyframes);
+    console.log(engine.block.getKeyframes(clip, 'crop/translationX').length); // 16
 
     // Show a frame in the middle of the animation
     engine.block.setPlaybackTime(page, 2.5);

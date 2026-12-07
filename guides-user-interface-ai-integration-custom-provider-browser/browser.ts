@@ -416,7 +416,7 @@ class Example implements EditorPlugin {
     ]);
 
     // Open the AI Image Generation panel
-    cesdk.ui.openPanel('ly.img.ai.image-generation');
+    cesdk.panels.open('ly.img.ai.image-generation');
   }
 }
 

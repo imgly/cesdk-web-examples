@@ -151,15 +151,17 @@ function muteAllAudioSourcesExcept(
       if (blockType === '//ly.img.ubq/graphic') {
         try {
           const fill = cesdk.engine.block.getFill(blockId);
-          const fillType = cesdk.engine.block.getType(fill);
-          if (fillType === '//ly.img.ubq/fill/video') {
-            // Check if this video fill is the active source
-            const shouldMute = fill !== activeSourceId;
-            cesdk.engine.block.setMuted(fill, shouldMute);
-            console.log(
-              `${shouldMute ? 'Muted' : 'Unmuted'} video fill from graphic:`,
-              fill
-            );
+          if (fill != null) {
+            const fillType = cesdk.engine.block.getType(fill);
+            if (fillType === '//ly.img.ubq/fill/video') {
+              // Check if this video fill is the active source
+              const shouldMute = fill !== activeSourceId;
+              cesdk.engine.block.setMuted(fill, shouldMute);
+              console.log(
+                `${shouldMute ? 'Muted' : 'Unmuted'} video fill from graphic:`,
+                fill
+              );
+            }
           }
         } catch (e) {
           // Block doesn't have a fill or other error
