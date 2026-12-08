@@ -104,7 +104,7 @@ class Example implements EditorPlugin {
     await cesdk.actions.run('zoom.toPage', { autoFit: true });
 
     // Open the template library panel by default
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: { entries: ['my-templates-entry'] }
     });
 

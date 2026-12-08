@@ -28,7 +28,7 @@ const PPTX_MIME_TYPE =
 
 // Sample presentations from the PowerPoint Template Import starter kit.
 const SAMPLE_BASE_URL =
-  'https://staticimgly.com/imgly/cesdk-web-examples-data/1.87.0/starterkit-pptx-template-import/cases/pptx-template-import';
+  'https://staticimgly.com/imgly/cesdk-web-examples-data/1.88.0/starterkit-pptx-template-import/cases/pptx-template-import';
 
 const SAMPLE_PRESENTATIONS: AssetResult[] = [
   {
@@ -127,6 +127,10 @@ class Example implements EditorPlugin {
       // one. The importer sets the scene to 96 DPI, the resolution of
       // PowerPoint's own pixel sizes.
       engine.scene.create('VerticalStack');
+      const [stack] = engine.block.findByType('stack');
+      // Without a spacing, the pages touch and each page label sits on the page edge.
+      engine.block.setFloat(stack, 'stack/spacing', 48);
+      engine.block.setBool(stack, 'stack/spacingInScreenspace', true);
       const result = await parser.parse();
 
       const pages = engine.scene.getPages();
@@ -247,7 +251,7 @@ class Example implements EditorPlugin {
     // Import the first sample through the asset source, as a click would.
     await engine.asset.apply(PPTX_SOURCE_ID, SAMPLE_PRESENTATIONS[0]);
 
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: { entries: ['pptx-library-entry'], title: 'Presentations' }
     });
   }

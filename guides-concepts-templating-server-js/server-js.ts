@@ -20,6 +20,11 @@ async function main() {
   });
 
   try {
+    // The template's text uses fonts from IMG.LY's typeface library
+    await engine.asset.addLocalAssetSourceFromJSONURI(
+      `https://cdn.img.ly/packages/imgly/cesdk-engine/${CreativeEngine.version}/assets/ly.img.typeface/content.json`
+    );
+
     // Load a postcard template from URL
     // Templates are scenes containing variable tokens and placeholder blocks
     const templateUrl =

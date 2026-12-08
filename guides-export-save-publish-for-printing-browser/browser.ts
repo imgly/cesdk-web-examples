@@ -139,6 +139,18 @@ class Example implements EditorPlugin {
         )} KB)`,
         type: 'success'
       });
+
+      // Set the document information of the PDF. Empty or unset values keep the defaults
+      const documentInfoPdf = await engine.block.export(page, {
+        mimeType: 'application/pdf',
+        pdfTitle: 'Spring Flyer',
+        pdfCreator: 'My Print App',
+        pdfAuthor: 'Jane Doe',
+        pdfSubject: 'Flyer for the spring sale',
+        pdfKeywords: 'flyer, spring, sale'
+      });
+
+      downloadBlob(documentInfoPdf, 'print-with-document-info.pdf');
     };
 
     // Define underlayer spot color and export with underlayer

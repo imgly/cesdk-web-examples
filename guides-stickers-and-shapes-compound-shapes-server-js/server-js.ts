@@ -14,6 +14,7 @@ config();
  * - Combining subshapes with a mode and a fill rule
  * - Inserting, reading and removing subshapes
  * - Animating a subshape
+ * - Checking for a combination
  */
 async function main() {
   // Initialize the headless Creative Engine
@@ -77,10 +78,15 @@ async function main() {
     engine.block.insertSubshape(compound, dot, 1);
     console.log(engine.block.getSubshapes(compound)); // [circle, dot, diamond]
 
+    // Put a star in the place of the dot
+    const star = engine.block.createShape('star');
+    engine.block.replaceSubshape(dot, star);
+    engine.block.destroy(dot);
+
     // Removing a subshape does not destroy it
     engine.block.removeSubshape(compound, 1);
-    console.log(engine.block.isValid(dot)); // true
-    engine.block.destroy(dot);
+    console.log(engine.block.isValid(star)); // true
+    engine.block.destroy(star);
 
     // Two overlapping squares in Merge mode. EvenOdd makes the overlap a hole.
     const squares = engine.block.create('graphic');
@@ -122,6 +128,9 @@ async function main() {
       { time: 0.5, value: { type: 'Vec2', value: { x: 0, y: 0 } } },
       { time: 1, value: { type: 'Vec2', value: { x: 40, y: 40 } } }
     ]);
+
+    // A block whose shape is a compound shape is a combination
+    console.log(engine.block.isCombination(badge)); // true
 
     const line = engine.block.createShape('line');
     try {

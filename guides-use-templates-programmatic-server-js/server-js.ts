@@ -42,12 +42,14 @@ async function run() {
 
     // Set page background
     const pageFill = engine.block.getFill(page);
-    engine.block.setColor(pageFill, 'fill/color/value', {
-      r: 0.95,
-      g: 0.95,
-      b: 0.95,
-      a: 1.0
-    });
+    if (pageFill != null) {
+      engine.block.setColor(pageFill, 'fill/color/value', {
+        r: 0.95,
+        g: 0.95,
+        b: 0.95,
+        a: 1.0
+      });
+    }
 
     // Set up text variables FIRST so they're available when text is created
     engine.variable.setString('recipientName', 'Template');
@@ -71,9 +73,7 @@ async function run() {
       a: 1.0
     });
 
-    // Configure font size and weight
-    engine.block.setFloat(titleBlock, 'text/fontSize', 48);
-    engine.block.setBool(titleBlock, 'text/bold', true);
+    engine.block.setTextFontSize(titleBlock, 48, { unit: 'Pixel' });
 
     // Add message text block with variable
     const messageBlock = engine.block.create('text');
@@ -92,7 +92,7 @@ async function run() {
       a: 1.0
     });
 
-    engine.block.setFloat(messageBlock, 'text/fontSize', 28);
+    engine.block.setTextFontSize(messageBlock, 28, { unit: 'Pixel' });
 
     console.log('✓ Template structure created');
 

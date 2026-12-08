@@ -197,7 +197,7 @@ class Example implements EditorPlugin {
     // Select the first seam's outgoing clip: the transitions panel reads the
     // selection to find the seam it edits.
     engine.block.select(clipA);
-    cesdk.ui.openPanel('//ly.img.panel/inspector/transition');
+    cesdk.panels.open('ly.img.panel.transition');
 
     // eslint-disable-next-line no-console
     console.log(

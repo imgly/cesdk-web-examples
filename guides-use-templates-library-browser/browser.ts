@@ -39,7 +39,7 @@ class Example implements EditorPlugin {
 
     const engine = cesdk.engine;
 
-    // Create a design scene to work with    await cesdk.addPlugin(new DesignEditorConfig());
+    await cesdk.addPlugin(new DesignEditorConfig());
 
     // Add asset source plugins
     await cesdk.addPlugin(new BlurAssetSource());
@@ -141,7 +141,7 @@ class Example implements EditorPlugin {
     ]);
 
     // Open the custom templates panel on startup (same as clicking dock button)
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: {
         entries: ['custom-templates-entry']
       }

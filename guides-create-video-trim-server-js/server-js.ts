@@ -54,7 +54,8 @@ try {
   const videoFill = engine.block.getFill(sampleVideo);
 
   // Check if the fill supports trim operations
-  const supportsTrim = engine.block.supportsTrim(videoFill);
+  const supportsTrim =
+    videoFill != null && engine.block.supportsTrim(videoFill);
   console.log('Video fill supports trim:', supportsTrim); // true for video fills
 
   // Load the video resource before accessing trim properties
@@ -75,14 +76,16 @@ try {
   // Get the fill to apply trim operations
   const basicTrimFill = engine.block.getFill(basicTrimVideo);
 
-  // Load resource before trimming
-  await engine.block.forceLoadAVResource(basicTrimFill);
+  if (basicTrimFill != null) {
+    // Load resource before trimming
+    await engine.block.forceLoadAVResource(basicTrimFill);
 
-  // Trim video to start at 2 seconds and play for 5 seconds
-  engine.block.setTrimOffset(basicTrimFill, 2.0);
-  engine.block.setTrimLength(basicTrimFill, 5.0);
+    // Trim video to start at 2 seconds and play for 5 seconds
+    engine.block.setTrimOffset(basicTrimFill, 2.0);
+    engine.block.setTrimLength(basicTrimFill, 5.0);
 
-  console.log('Basic trim applied: offset 2s, length 5s');
+    console.log('Basic trim applied: offset 2s, length 5s');
+  }
 
   // Get current trim values to verify or modify
   const currentOffset = engine.block.getTrimOffset(basicTrimFill);
@@ -107,17 +110,19 @@ try {
   );
 
   const durationTrimFill = engine.block.getFill(durationTrimVideo);
-  await engine.block.forceLoadAVResource(durationTrimFill);
+  if (durationTrimFill != null) {
+    await engine.block.forceLoadAVResource(durationTrimFill);
 
-  // Set trim: play portion from 3s to 8s (5 seconds of content)
-  engine.block.setTrimOffset(durationTrimFill, 3.0);
-  engine.block.setTrimLength(durationTrimFill, 5.0);
+    // Set trim: play portion from 3s to 8s (5 seconds of content)
+    engine.block.setTrimOffset(durationTrimFill, 3.0);
+    engine.block.setTrimLength(durationTrimFill, 5.0);
 
-  // Set block duration: how long this block appears in the timeline
-  // When duration equals trim length, the entire trimmed portion plays once
-  engine.block.setDuration(durationTrimVideo, 5.0);
+    // Set block duration: how long this block appears in the timeline
+    // When duration equals trim length, the entire trimmed portion plays once
+    engine.block.setDuration(durationTrimVideo, 5.0);
 
-  console.log('Trim+Duration: Block will play trimmed 5s exactly once');
+    console.log('Trim+Duration: Block will play trimmed 5s exactly once');
+  }
 
   // Create a video block with trim + looping
   const loopingTrimVideo = await engine.block.addVideo(
@@ -127,23 +132,27 @@ try {
   );
 
   const loopingTrimFill = engine.block.getFill(loopingTrimVideo);
-  await engine.block.forceLoadAVResource(loopingTrimFill);
+  if (loopingTrimFill != null) {
+    await engine.block.forceLoadAVResource(loopingTrimFill);
 
-  // Trim to a short 3-second segment
-  engine.block.setTrimOffset(loopingTrimFill, 1.0);
-  engine.block.setTrimLength(loopingTrimFill, 3.0);
+    // Trim to a short 3-second segment
+    engine.block.setTrimOffset(loopingTrimFill, 1.0);
+    engine.block.setTrimLength(loopingTrimFill, 3.0);
 
-  // Enable looping so the 3-second segment repeats
-  engine.block.setLooping(loopingTrimFill, true);
+    // Enable looping so the 3-second segment repeats
+    engine.block.setLooping(loopingTrimFill, true);
 
-  // Verify looping is enabled
-  const isLooping = engine.block.isLooping(loopingTrimFill);
-  console.log('Looping enabled:', isLooping);
+    // Verify looping is enabled
+    const isLooping = engine.block.isLooping(loopingTrimFill);
+    console.log('Looping enabled:', isLooping);
 
-  // Set duration longer than trim length - the trim will loop to fill it
-  engine.block.setDuration(loopingTrimVideo, 9.0);
+    // Set duration longer than trim length - the trim will loop to fill it
+    engine.block.setDuration(loopingTrimVideo, 9.0);
 
-  console.log('Looping trim: 3s segment will loop 3 times to fill 9s duration');
+    console.log(
+      'Looping trim: 3s segment will loop 3 times to fill 9s duration'
+    );
+  }
 
   // Create a video block for frame-accurate trimming
   const frameAccurateTrimVideo = await engine.block.addVideo(
@@ -153,27 +162,29 @@ try {
   );
 
   const frameFill = engine.block.getFill(frameAccurateTrimVideo);
-  await engine.block.forceLoadAVResource(frameFill);
+  if (frameFill != null) {
+    await engine.block.forceLoadAVResource(frameFill);
 
-  // For frame-accurate trimming, assume a common frame rate (e.g., 30fps)
-  // In production, you may know the frame rate from your video metadata
-  const frameRate = 30;
+    // For frame-accurate trimming, assume a common frame rate (e.g., 30fps)
+    // In production, you may know the frame rate from your video metadata
+    const frameRate = 30;
 
-  // Calculate trim offset based on specific frame number
-  // Example: Start at frame 60 for a 30fps video = 2.0 seconds
-  const startFrame = 60;
-  const trimOffsetSeconds = startFrame / frameRate;
+    // Calculate trim offset based on specific frame number
+    // Example: Start at frame 60 for a 30fps video = 2.0 seconds
+    const startFrame = 60;
+    const trimOffsetSeconds = startFrame / frameRate;
 
-  // Trim for exactly 150 frames = 5.0 seconds at 30fps
-  const trimFrames = 150;
-  const trimLengthSeconds = trimFrames / frameRate;
+    // Trim for exactly 150 frames = 5.0 seconds at 30fps
+    const trimFrames = 150;
+    const trimLengthSeconds = trimFrames / frameRate;
 
-  engine.block.setTrimOffset(frameFill, trimOffsetSeconds);
-  engine.block.setTrimLength(frameFill, trimLengthSeconds);
+    engine.block.setTrimOffset(frameFill, trimOffsetSeconds);
+    engine.block.setTrimLength(frameFill, trimLengthSeconds);
 
-  console.log(
-    `Frame-accurate trim - Frame rate: ${frameRate}fps, Start: ${startFrame}, Duration: ${trimFrames} frames`
-  );
+    console.log(
+      `Frame-accurate trim - Frame rate: ${frameRate}fps, Start: ${startFrame}, Duration: ${trimFrames} frames`
+    );
+  }
 
   // Batch process multiple video clips with consistent trimming
   const batchVideoUris = [
@@ -193,6 +204,7 @@ try {
 
     // Get the fill for trim operations
     const batchFill = engine.block.getFill(batchVideo);
+    if (batchFill == null) continue;
 
     // Load resource before trimming
     await engine.block.forceLoadAVResource(batchFill);

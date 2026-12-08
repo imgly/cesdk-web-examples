@@ -78,6 +78,8 @@ class CESDKService extends Construct {
     cesdkHandler.addEventSource(
       new eventsource.DynamoEventSource(imagesTable, {
         startingPosition: lambda.StartingPosition.LATEST,
+        // The handler rethrows a failed render, so cap the retries; the default retries until the record expires
+        retryAttempts: 2,
       })
     );
 

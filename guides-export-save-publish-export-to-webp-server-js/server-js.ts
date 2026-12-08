@@ -70,6 +70,11 @@ stopLoading();
 console.log('✓ Engine initialized\n');
 
 try {
+  // The template's text uses fonts from IMG.LY's typeface library
+  await engine.asset.addLocalAssetSourceFromJSONURI(
+    `https://cdn.img.ly/packages/imgly/cesdk-engine/${CreativeEngine.version}/assets/ly.img.typeface/content.json`
+  );
+
   const stopSceneLoading = showLoading('Loading template...');
   await engine.scene.load(
     'https://cdn.img.ly/assets/demo/v3/ly.img.template/templates/cesdk_postcard_1.scene'

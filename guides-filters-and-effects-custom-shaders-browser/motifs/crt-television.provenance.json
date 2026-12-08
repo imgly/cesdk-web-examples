@@ -1,0 +1,9 @@
+{
+  "asset": "crt-television.png",
+  "sha256": "bdd91f0fb318019afdf89b6c232c2cef06aefea316dfee48cf09357d8805dc90",
+  "generator": "image_gen.imagegen",
+  "generatedAt": "2026-11-10",
+  "source": "Generated for this showcase; no third-party photograph or television brand.",
+  "prompt": "Photorealistic front-on vintage black CRT television, dark studio, blank black screen with faint window reflections, unbranded; 1536x1024. Screen opening measured after generation for live video compositing.",
+  "composition": "The photograph is the lower layer; a rotated video with CRT shader uses Screen blend mode over its black screen, retaining photographed reflections."
+}

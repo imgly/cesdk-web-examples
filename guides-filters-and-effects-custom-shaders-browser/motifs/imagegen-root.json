@@ -1,0 +1,47 @@
+{
+  "generator": "Built-in image_gen",
+  "date": "2026-11-09",
+  "purpose": "Original generated backgrounds for runtime shader showcase",
+  "assets": [
+    {
+      "id": "newspaper",
+      "prompt": "Use case: photorealistic-natural. Asset type: background image for an interactive magnifying-glass shader demo, landscape 8:5 composition. Primary request: a crisp overhead editorial photograph of a fictional broadsheet newspaper laid flat, filling the whole image edge to edge. Cream paper, charcoal ink, intricate small columns of typeset body text, thin rules, a black-and-white photograph of an old city tram, bold masthead exactly 'THE DAILY', main headline exactly 'A CLOSER LOOK'. Original fictional publication, no real newspaper names, no logos or watermarks. Even daylight, excellent sharp details and contrast across the whole sheet, no lens blur or glass effect already applied, no hands, no overlays, no surrounding desk. This image must show fine detail for a magnifying shader, not a mockup of an app.",
+      "source_original": {
+        "directory": "$CODEX_HOME/generated_images/01a1a157-5573-7fc2-8618-1dc1bb8bc3e7",
+        "basename": "exec-5e31b05c-592c-4634-a4af-cbb2b6d201b1.png",
+        "sha256": "c1fbf72bd30bf23cbe1dd54688c225e3dd15d9fc4229700a51df069defef92ba"
+      },
+      "source_png_metadata": {
+        "file": "newspaper.png",
+        "bytes": 3557649,
+        "sha256": "c1fbf72bd30bf23cbe1dd54688c225e3dd15d9fc4229700a51df069defef92ba",
+        "width": 1586,
+        "height": 992
+      },
+      "file": "newspaper.webp",
+      "bytes": 616702,
+      "sha256": "ebf63395a31b1a8945320993d7491f2dec5581ea1c2685708d3dd4395217ba9a"
+    },
+    {
+      "id": "rain-city",
+      "prompt": "Use case: photorealistic-natural. Asset type: background photograph for Rain on Glass real-time shader demonstration, landscape 8:5. Primary request: a cinematic nighttime urban street with illuminated shop windows, warm amber cafe lights, cool blue architecture, subtle wet street reflections, a distant tram and sharp building edges. View straight down a charming anonymous European street, balanced detail across center and edges. No rain, droplets, glass, streaks, haze or blur in the image: the shader will add those. Realistic sharp high-resolution photography, no readable signs, no logos, no watermarks, no UI.",
+      "source_original": {
+        "directory": "$CODEX_HOME/generated_images/01a1a157-5573-7fc2-8618-1dc1bb8bc3e7",
+        "basename": "exec-e3bb7b14-7de4-43cf-b558-fe59d81e8602.png",
+        "sha256": "8b2d47fd568153c9fe2d68d3436d7dcc9acd7e6461ae6e5971e329d2772267e8"
+      },
+      "source_png_metadata": {
+        "file": "rain-city.png",
+        "bytes": 3212848,
+        "sha256": "8b2d47fd568153c9fe2d68d3436d7dcc9acd7e6461ae6e5971e329d2772267e8",
+        "width": 1586,
+        "height": 992
+      },
+      "file": "rain-city.webp",
+      "bytes": 566126,
+      "sha256": "cb6d6b3b72e851aa3c5b335f12a238742d163992eba489f5c8ce4ff522be771e"
+    }
+  ],
+  "delivered_format": "WebP, cwebp 1.6.0 -q 90; image dimensions unchanged. Original generated PNGs preserved.",
+  "packaging_manifest": "webp-packaging.json"
+}

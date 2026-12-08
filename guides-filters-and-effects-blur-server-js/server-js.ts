@@ -58,9 +58,11 @@ try {
 
   // Access the applied blur and its properties
   const appliedBlur = engine.block.getBlur(sampleBlock);
-  const isEnabled = engine.block.isBlurEnabled(sampleBlock);
-  const blurType = engine.block.getType(appliedBlur);
-  console.log('Blur type:', blurType, 'Enabled:', isEnabled);
+  if (appliedBlur != null) {
+    const isEnabled = engine.block.isBlurEnabled(sampleBlock);
+    const blurType = engine.block.getType(appliedBlur);
+    console.log('Blur type:', blurType, 'Enabled:', isEnabled);
+  }
 
   // Disable blur temporarily
   engine.block.setBlurEnabled(sampleBlock, false);
@@ -88,6 +90,19 @@ try {
   engine.block.setStrokeColor(uniformBlock, { r: 1, g: 1, b: 1, a: 1 });
   engine.block.setEnum(uniformBlur, 'blur/uniform/mode', 'Block');
   console.log(engine.block.getEnum(uniformBlur, 'blur/uniform/mode')); // 'Block'
+
+  // A text accepts every blur type, which blurs its glyphs
+  const headline = engine.block.create('text');
+  engine.block.replaceText(headline, 'Out of focus');
+  engine.block.setTextFontSize(headline, 48);
+  engine.block.appendChild(page, headline);
+  if (engine.block.supportsBlurType(headline, 'uniform')) {
+    const headlineBlur = engine.block.createBlur('uniform');
+    engine.block.setFloat(headlineBlur, 'blur/uniform/intensity', 0.1);
+    engine.block.setBlur(headline, headlineBlur);
+    engine.block.setBlurEnabled(headline, true);
+  }
+  console.log(engine.block.supportsBlurType(headline, 'radial')); // true
 
   // Create a linear blur for gradient effect
   const linearBlock = await engine.block.addImage(imageUri, {

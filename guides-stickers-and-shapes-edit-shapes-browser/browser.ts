@@ -88,15 +88,22 @@ class Example implements EditorPlugin {
     engine.block.setShape(graphic, rectShape);
 
     const shape = engine.block.getShape(graphic);
-    const shapeType = engine.block.getType(shape);
+    if (shape != null) {
+      const shapeType = engine.block.getType(shape);
+      console.log(`Current shape type: ${shapeType}`);
+    }
 
     const starShape = engine.block.createShape('star');
-    engine.block.destroy(engine.block.getShape(graphic));
+    const oldShape = engine.block.getShape(graphic);
+    if (oldShape != null) {
+      engine.block.destroy(oldShape);
+    }
     engine.block.setShape(graphic, starShape);
     /* The following line would also destroy the currently attached starShape */
     // engine.block.destroy(graphic);
 
     const allShapeProperties = engine.block.findAllProperties(starShape);
+    console.log(`Found ${allShapeProperties.length} shape properties`);
     engine.block.setInt(starShape, 'shape/star/points', 5);
   }
 }

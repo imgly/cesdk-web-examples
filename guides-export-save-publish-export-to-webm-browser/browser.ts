@@ -110,7 +110,9 @@ class Example implements EditorPlugin {
             label: 'Export Video',
             icon: '@imgly/Save',
             onClick: async () => {
-              await cesdk.actions.run('exportDesign', { mimeType: 'video/webm' });
+              await cesdk.actions.run('exportDesign', {
+                mimeType: 'video/webm'
+              });
             }
           },
           {

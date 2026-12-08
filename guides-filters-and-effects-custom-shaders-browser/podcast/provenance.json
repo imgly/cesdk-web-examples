@@ -1,0 +1,65 @@
+{
+  "purpose": "Original assets for the Shader Talk podcast scene. The people and voices are fictional.",
+  "date": "2026-11-18",
+  "images": {
+    "generator": "Codex CLI built-in image_gen",
+    "packaging": "cwebp -q 82 -resize 768 768",
+    "assets": [
+      {
+        "asset": "host.webp",
+        "sourceSha256": "9686f21b81ae6c115dda0f3fe6e3535daaf1959b78aaa9b3721a612ec15b7611",
+        "prompt": "Square photorealistic cinematic studio photo of a fictional adult podcast host who is not a real person, head and shoulders, behind a black studio microphone on a boom arm, soft warm key light from the front, very dark charcoal background, shallow depth of field, no text, no logos. A woman in her early thirties with short dark curly hair and a dark green knit sweater. Her head and gaze are turned slightly towards the right edge of the image, a gentle three-quarter view, as if she listens to someone sitting to the right. Eyes at about 40 percent from the top."
+      },
+      {
+        "asset": "guest.webp",
+        "sourceSha256": "57e8700ba7fa0a595700449c911b65f36e24f73ab67ddb6573743abd0803cf93",
+        "prompt": "Square photorealistic cinematic studio photo of a fictional adult podcast host who is not a real person, head and shoulders, behind a black studio microphone on a boom arm, soft warm key light from the front, very dark charcoal background, shallow depth of field, no text, no logos. A man in his late thirties with a short trimmed beard and round glasses, wearing a navy shirt. His head and gaze are turned slightly towards the left edge of the image, a gentle three-quarter view, as if he talks to someone sitting to the left. Eyes at about 40 percent from the top."
+      }
+    ]
+  },
+  "voices": {
+    "generator": "OmniVoice (mlx-community/OmniVoice-bf16) through a local mlx-audio server, without a reference recording",
+    "packaging": "24 kHz mono, AAC 64 kbit/s in M4A",
+    "host": "female, young adult, moderate pitch, american accent",
+    "guest": "male, middle-aged, low pitch, american accent",
+    "dialogue": [
+      {
+        "speaker": "host",
+        "start": 0.3,
+        "end": 3.69,
+        "text": "Welcome back to the show. Today, we talk about shaders that listen."
+      },
+      {
+        "speaker": "guest",
+        "start": 3.97,
+        "end": 7.75,
+        "text": "Every frame, the shader gets the level, the spectrum and the waveform."
+      },
+      {
+        "speaker": "host",
+        "start": 8.03,
+        "end": 9.8,
+        "text": "So my glow can follow my voice?"
+      },
+      {
+        "speaker": "guest",
+        "start": 10.08,
+        "end": 13.52,
+        "text": "Bind your voice track to the effect, and it follows only you."
+      },
+      {
+        "speaker": "host",
+        "start": 13.8,
+        "end": 16.12,
+        "text": "And the export looks just like the preview?"
+      },
+      {
+        "speaker": "guest",
+        "start": 16.4,
+        "end": 19.6,
+        "text": "Frame for frame. The values come from the page time."
+      }
+    ],
+    "editing": "Each line is trimmed to its speech. host.m4a and guest.m4a are both 20.18 s long and silent while the other speaker talks."
+  }
+}

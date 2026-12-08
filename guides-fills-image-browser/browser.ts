@@ -112,8 +112,10 @@ class Example implements EditorPlugin {
 
     // Get the current fill from a block
     const currentFill = engine.block.getFill(coverImageBlock);
-    const fillType = engine.block.getType(currentFill);
-    console.log('Fill type:', fillType); // '//ly.img.ubq/fill/image'
+    if (currentFill != null) {
+      const fillType = engine.block.getType(currentFill);
+      console.log('Fill type:', fillType); // '//ly.img.ubq/fill/image'
+    }
 
     // ===== Section 3: Content Fill Modes =====
     // Cover mode: Fill entire block, may crop image

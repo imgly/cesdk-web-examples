@@ -10,7 +10,8 @@ export function createTemplate(engine: CreativeEngine) {
   });
   engine.block.setFloat(scene, 'scene/dpi', 72);
   engine.block.setName(scene, 'EPS artwork study');
-  const page = engine.block.findByType('page')[0];
+  const [page] = engine.block.findByType('page');
+  if (page == null) throw new Error('The new scene has no page.');
   engine.block.setName(page, 'Artwork layout');
   const ink = { r: 0.09, g: 0.09, b: 0.1, a: 1 };
   const cyan = { r: 0, g: 0.68, b: 0.93, a: 1 };

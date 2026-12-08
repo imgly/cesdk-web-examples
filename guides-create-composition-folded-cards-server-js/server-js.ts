@@ -21,7 +21,7 @@ async function main(): Promise<void> {
   try {
     engine.scene.create('VerticalStack');
     engine.scene.setDesignUnit('Millimeter');
-    const [stack] = engine.block.findByType('stack');
+    const stack = engine.scene.get()!;
 
     type Panel = { name: string; width: number; height: number };
     const createSheet = (panels: Panel[]): DesignBlockId => {

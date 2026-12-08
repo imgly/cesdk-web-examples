@@ -77,8 +77,8 @@ export function pdfxAssets(configURL: string): Plugin {
           path.endsWith('.wasm')
             ? 'application/wasm'
             : path.endsWith('.js')
-            ? 'text/javascript'
-            : 'text/plain; charset=utf-8'
+              ? 'text/javascript'
+              : 'text/plain; charset=utf-8'
         );
         const stream = createReadStream(path);
         stream.on('error', next);

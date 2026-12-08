@@ -122,13 +122,7 @@ class Example implements EditorPlugin {
             builder.Button('adopter', {
               label: 'Adopter',
               isActive: role === 'Adopter',
-              onClick: () => {
-                // Close the placeholder panel since Adopters can't configure scopes
-                cesdk.ui.closePanel(
-                  '//ly.img.panel/inspector/placeholderSettings'
-                );
-                engine.editor.setRole('Adopter');
-              }
+              onClick: () => engine.editor.setRole('Adopter')
             });
           }
         });
@@ -144,11 +138,8 @@ class Example implements EditorPlugin {
 
     await engine.scene.zoomToBlock(page, { padding: 40 });
 
-    // Select the headline and open the placeholder panel so users see the scope settings
+    // Select the headline so users can open its placeholder settings from the inspector bar
     engine.block.select(headlineBlock);
-    setTimeout(() => {
-      cesdk.ui.openPanel('//ly.img.panel/inspector/placeholderSettings');
-    }, 300);
   }
 }
 

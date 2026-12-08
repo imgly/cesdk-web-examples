@@ -34,7 +34,10 @@ class Example implements EditorPlugin {
 
     engine.scene.create('VerticalStack');
     engine.scene.setDesignUnit('Millimeter');
-    const [stack] = engine.block.findByType('stack');
+    const stack = engine.scene.get()!;
+    // Without a spacing, the page label sits on the top edge of the bleed.
+    engine.block.setFloat(stack, 'scene/pageSpacing', 48);
+    engine.block.setBool(stack, 'scene/pageSpacingInScreenspace', true);
 
     const page = engine.block.create('page');
     engine.block.appendChild(stack, page);

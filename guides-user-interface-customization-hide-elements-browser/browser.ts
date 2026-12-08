@@ -50,15 +50,16 @@ class Example implements EditorPlugin {
     cesdk.ui.setComponentOrder({ in: 'ly.img.canvas.menu' }, []);
 
     // Close all panels using wildcard pattern
-    cesdk.ui.closePanel('//ly.img.panel/*');
+    cesdk.panels.close('ly.img.panel.*');
 
     // Check if panels are open
-    const inspectorPanelId = '//ly.img.panel/inspector';
-    const isInspectorOpen = cesdk.ui.isPanelOpen(inspectorPanelId);
+    const inspectorPanelId = 'ly.img.panel.inspector';
+    const isInspectorOpen =
+      cesdk.panels.getState(inspectorPanelId).status !== 'closed';
     console.log('Inspector panel open:', isInspectorOpen);
 
     // Find all panels
-    const allPanels = cesdk.ui.findAllPanels();
+    const allPanels = cesdk.panels.list();
     console.log('All panels:', allPanels);
 
     // List every feature with its options and settings

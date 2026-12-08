@@ -2,7 +2,7 @@ import type CreativeEditorSDK from '@cesdk/cesdk-js';
 
 export function configureEditor(cesdk: CreativeEditorSDK) {
   cesdk.ui.setTheme('light');
-  cesdk.ui.closePanel('*');
+  cesdk.panels.close('*');
   cesdk.features.configure({
     'ly.img.blendMode': { enabled: true },
     'ly.img.canvas.menu': { enabled: true },
@@ -53,12 +53,12 @@ export function configureEditor(cesdk: CreativeEditorSDK) {
       icon: '@imgly/LayerBringForwardArrow',
       label: 'Layers',
       entries: [],
-      isSelected: () => cesdk.ui.isPanelOpen('eps-layers'),
+      isSelected: () => cesdk.panels.getState('eps-layers').status !== 'closed',
       onClick: () => {
-        if (cesdk.ui.isPanelOpen('eps-layers')) {
-          cesdk.ui.closePanel('eps-layers');
+        if (cesdk.panels.getState('eps-layers').status !== 'closed') {
+          cesdk.panels.close('eps-layers');
         } else {
-          cesdk.ui.openPanel('eps-layers');
+          cesdk.panels.open('eps-layers');
         }
       }
     }
@@ -122,8 +122,8 @@ function registerLayersPanel(cesdk: CreativeEditorSDK) {
     const page = scene.getCurrentPage();
     if (page == null) return;
     const selected = block.findAllSelected();
-    if (selected.length === 1 && selected[0] !== page) {
-      const id = selected[0];
+    const [id] = selected;
+    if (selected.length === 1 && id != null && id !== page) {
       builder.Section('selected-layer', {
         title: 'Selected object',
         children: () => {

@@ -121,7 +121,7 @@ async function main() {
     engine.block.appendChild(page, block);
 
     // Apply Brand Blue from our palette
-    const fill = engine.block.getFill(block);
+    const fill = engine.block.getFill(block)!;
     engine.block.setColor(fill, 'fill/color/value', {
       r: 0.2,
       g: 0.4,

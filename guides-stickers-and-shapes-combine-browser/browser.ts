@@ -60,7 +60,7 @@ class Example implements EditorPlugin {
     await cesdk.addPlugin(new VectorShapeAssetSource());
 
     await cesdk.actions.run('scene.create', {
-      page: { width: 800, height: 600, unit: 'Pixel' }
+      page: { width: 900, height: 600, unit: 'Pixel' }
     });
 
     const engine = cesdk.engine;
@@ -71,7 +71,7 @@ class Example implements EditorPlugin {
     const pageWidth = engine.block.getWidth(page);
     const pageHeight = engine.block.getHeight(page);
     const layout = calculateGridLayout(pageWidth, pageHeight, {
-      cols: 2,
+      cols: 3,
       rows: 2,
       spacing: 20,
       margin: 20
@@ -153,7 +153,7 @@ class Example implements EditorPlugin {
     // Create text block for punch-out
     const textBlock = engine.block.create('text');
     engine.block.replaceText(textBlock, 'CUTOUT');
-    engine.block.setFloat(textBlock, 'text/fontSize', 120);
+    engine.block.setFloat(textBlock, 'text/fontSize', 52);
     engine.block.setWidth(textBlock, blockWidth * 0.9);
     engine.block.appendChild(page, textBlock);
 
@@ -230,8 +230,82 @@ class Example implements EditorPlugin {
     engine.block.setHeight(xorCircle2, 140);
     engine.block.appendChild(page, xorCircle2);
 
+    // ===== Demonstration 5: Merge Operation =====
+    // A large and a small circle with the same center
+    const outerCircle = engine.block.create('graphic');
+    engine.block.setShape(
+      outerCircle,
+      engine.block.createShape('//ly.img.ubq/shape/ellipse')
+    );
+    engine.block.setFill(outerCircle, engine.block.createFill('color'));
+    engine.block.setWidth(outerCircle, 200);
+    engine.block.setHeight(outerCircle, 200);
+    engine.block.appendChild(page, outerCircle);
+
+    // Merge takes the fill of the top-most block
+    const innerCircle = engine.block.create('graphic');
+    engine.block.setShape(
+      innerCircle,
+      engine.block.createShape('//ly.img.ubq/shape/ellipse')
+    );
+    const mergeFill = engine.block.createFill('color');
+    engine.block.setColor(mergeFill, 'fill/color/value', {
+      r: 0.2,
+      g: 0.7,
+      b: 0.5,
+      a: 1.0
+    });
+    engine.block.setFill(innerCircle, mergeFill);
+    engine.block.setWidth(innerCircle, 100);
+    engine.block.setHeight(innerCircle, 100);
+    engine.block.appendChild(page, innerCircle);
+
+    // ===== Demonstration 6: Editable Combination =====
+    const square = engine.block.create('graphic');
+    engine.block.setShape(
+      square,
+      engine.block.createShape('//ly.img.ubq/shape/rect')
+    );
+    const squareFill = engine.block.createFill('color');
+    engine.block.setColor(squareFill, 'fill/color/value', {
+      r: 0.2,
+      g: 0.4,
+      b: 0.9,
+      a: 1.0
+    });
+    engine.block.setFill(square, squareFill);
+    engine.block.setWidth(square, 110);
+    engine.block.setHeight(square, 110);
+    engine.block.appendChild(page, square);
+
+    const circle = engine.block.create('graphic');
+    engine.block.setShape(
+      circle,
+      engine.block.createShape('//ly.img.ubq/shape/ellipse')
+    );
+    const circleFill = engine.block.createFill('color');
+    engine.block.setColor(circleFill, 'fill/color/value', {
+      r: 1.0,
+      g: 0.6,
+      b: 0.2,
+      a: 1.0
+    });
+    engine.block.setFill(circle, circleFill);
+    engine.block.setWidth(circle, 110);
+    engine.block.setHeight(circle, 110);
+    engine.block.appendChild(page, circle);
+
+    const star = engine.block.create('graphic');
+    engine.block.setShape(
+      star,
+      engine.block.createShape('//ly.img.ubq/shape/star')
+    );
+    engine.block.setWidth(star, 90);
+    engine.block.setHeight(star, 90);
+    engine.block.appendChild(page, star);
+
     // Position all blocks in grid layout before combining
-    // Position union circles at vertices of equilateral triangle in top-left quadrant
+    // Position union circles at vertices of equilateral triangle in the first cell
     const unionPos = getPosition(0);
     const unionCenterX = unionPos.x + blockWidth / 2;
     const unionCenterY = unionPos.y + blockHeight / 2;
@@ -262,7 +336,7 @@ class Example implements EditorPlugin {
       unionCenterY + triangleRadius * 0.5 - halfCircle
     );
 
-    // Center image in top-right quadrant, then center text on image
+    // Center image in the second cell, then center text on image
     const diffPos = getPosition(1);
     const imageX =
       diffPos.x + (blockWidth - engine.block.getWidth(imageBlock)) / 2;
@@ -271,7 +345,7 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(imageBlock, imageX);
     engine.block.setPositionY(imageBlock, imageY);
 
-    // Center text on the image block (not the quadrant)
+    // Center text on the image block (not the cell)
     const textX =
       imageX +
       (engine.block.getWidth(imageBlock) - engine.block.getWidth(textBlock)) /
@@ -283,7 +357,7 @@ class Example implements EditorPlugin {
     engine.block.setPositionX(textBlock, textX);
     engine.block.setPositionY(textBlock, textY);
 
-    // Center intersection circles in bottom-left quadrant with vertical overlap
+    // Center intersection circles in the third cell with vertical overlap
     const intersectPos = getPosition(2);
     const intersectCenterX = intersectPos.x + blockWidth / 2;
     const intersectCenterY = intersectPos.y + blockHeight / 2;
@@ -306,7 +380,7 @@ class Example implements EditorPlugin {
       intersectCenterY - halfIntersectCircle + 36
     );
 
-    // Center XOR circles in bottom-right quadrant
+    // Center XOR circles in the fourth cell
     const xorPos = getPosition(3);
     const xorCenterX = xorPos.x + blockWidth / 2;
     const xorCenterY = xorPos.y + blockHeight / 2;
@@ -314,6 +388,26 @@ class Example implements EditorPlugin {
     engine.block.setPositionY(xorCircle1, xorCenterY - 70);
     engine.block.setPositionX(xorCircle2, xorCenterX - 14);
     engine.block.setPositionY(xorCircle2, xorCenterY - 42);
+
+    // Center the Merge circles in the fifth cell
+    const mergePos = getPosition(4);
+    const mergeCenterX = mergePos.x + blockWidth / 2;
+    const mergeCenterY = mergePos.y + blockHeight / 2;
+    engine.block.setPositionX(outerCircle, mergeCenterX - 100);
+    engine.block.setPositionY(outerCircle, mergeCenterY - 100);
+    engine.block.setPositionX(innerCircle, mergeCenterX - 50);
+    engine.block.setPositionY(innerCircle, mergeCenterY - 50);
+
+    // Place the square, the circle and the star in the sixth cell
+    const editablePos = getPosition(5);
+    const editableCenterX = editablePos.x + blockWidth / 2;
+    const editableCenterY = editablePos.y + blockHeight / 2;
+    engine.block.setPositionX(square, editableCenterX - 100);
+    engine.block.setPositionY(square, editableCenterY - 40);
+    engine.block.setPositionX(circle, editableCenterX - 40);
+    engine.block.setPositionY(circle, editableCenterY - 90);
+    engine.block.setPositionX(star, editableCenterX + 10);
+    engine.block.setPositionY(star, editableCenterY + 20);
 
     // Perform boolean operations
     // Check if blocks can be combined before attempting operations
@@ -330,14 +424,35 @@ class Example implements EditorPlugin {
     const canCombineXor = engine.block.isCombinable([xorCircle1, xorCircle2]);
 
     // Combine three circles using Union operation
+    let unionResult: number | undefined;
     if (canCombineUnion) {
-      engine.block.combine([unionCircle1, unionCircle2, unionCircle3], 'Union');
+      unionResult = engine.block.combine(
+        [unionCircle1, unionCircle2, unionCircle3],
+        'Union'
+      );
+    }
+
+    // Outline the Union result, then turn the outline into a shape of its own
+    if (unionResult != null) {
+      engine.block.setStrokeEnabled(unionResult, true);
+      engine.block.setStrokeWidth(unionResult, 6);
+      engine.block.setStrokeColor(unionResult, {
+        r: 0.1,
+        g: 0.1,
+        b: 0.1,
+        a: 1
+      });
+      if (engine.block.isConvertibleToShape(unionResult)) {
+        engine.block.convertToShape(unionResult);
+      }
     }
 
     // Create punch-out effect using Difference operation
     // Ensure image is at the bottom (will be the base block)
     if (canCombineDiff) {
       engine.block.sendToBack(imageBlock);
+      // combine throws for a text block whose fonts still load, so load them first.
+      await engine.block.forceLoadResources([textBlock]);
       engine.block.combine([imageBlock, textBlock], 'Difference');
     }
 
@@ -353,6 +468,39 @@ class Example implements EditorPlugin {
     if (canCombineXor) {
       engine.block.combine([xorCircle1, xorCircle2], 'XOR');
     }
+
+    // Keep both outlines as contours, then cut out the area where they overlap
+    const merged = engine.block.combine([outerCircle, innerCircle], 'Merge');
+    engine.block.setEnum(
+      engine.block.getShape(merged)!,
+      'shape/vector_path/fillRule',
+      'EvenOdd'
+    );
+
+    // Keep each block as a part of the combination's compound shape
+    const combination = engine.block.combine([square, circle], 'Union', {
+      editable: true
+    });
+    console.log(engine.block.isCombination(combination)); // true
+    const compound = engine.block.getShape(combination)!;
+    console.log(engine.block.getEnum(compound, 'shape/compound/mode')); // 'Add'
+
+    // The star becomes the topmost part, and the star block is destroyed
+    const [starPart] = engine.block.addToCombination(combination, [star]);
+
+    // The frame fits the outline on both axes after each change
+    console.log(engine.block.getWidthMode(combination)); // 'Auto'
+    console.log(engine.block.getHeightMode(combination)); // 'Auto'
+
+    // The star part becomes a graphic block with the look of the combination
+    const [releasedStar] = engine.block.releaseCombination(combination, [
+      starPart
+    ]);
+    console.log(engine.block.getType(releasedStar)); // '//ly.img.ubq/graphic'
+
+    // Replace the parts with one vector path. The block keeps its look and frame.
+    engine.block.flattenCombination(combination);
+    console.log(engine.block.isCombination(combination)); // false
 
     // Zoom to fit all demonstrations
     await engine.scene.zoomToBlock(page, { padding: 40 });

@@ -47,12 +47,14 @@ try {
 
   // Set page background to light gray for visibility
   const pageFill = engine.block.getFill(page);
-  engine.block.setColor(pageFill, 'fill/color/value', {
-    r: 0.95,
-    g: 0.95,
-    b: 0.95,
-    a: 1.0
-  });
+  if (pageFill != null) {
+    engine.block.setColor(pageFill, 'fill/color/value', {
+      r: 0.95,
+      g: 0.95,
+      b: 0.95,
+      a: 1.0
+    });
+  }
 
   // Helper function to create a graphic block with a color fill
   const createColorBlock = (

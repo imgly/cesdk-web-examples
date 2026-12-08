@@ -108,7 +108,7 @@ class Example implements EditorPlugin {
       const fill = engine.block.createFill('color');
       engine.block.setFill(page, fill);
     }
-    engine.block.setColor(engine.block.getFill(page), 'fill/color/value', {
+    engine.block.setColor(engine.block.getFill(page)!, 'fill/color/value', {
       r: 1.0,
       g: 1.0,
       b: 1.0,
@@ -240,7 +240,7 @@ class Example implements EditorPlugin {
     );
 
     // Replace in animation (destroy old one first to avoid memory leaks)
-    if (engine.block.isValid(currentIn)) {
+    if (currentIn != null && engine.block.isValid(currentIn)) {
       engine.block.destroy(currentIn);
     }
     const newInAnimation = engine.block.createAnimation('wipe');

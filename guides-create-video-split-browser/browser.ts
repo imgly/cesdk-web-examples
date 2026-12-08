@@ -29,6 +29,7 @@ import { calculateGridLayout } from './utils';
  * - Configuring split options (attachToParent, selectNewBlock, createParentTrackIfNeeded)
  * - Splitting at playhead position
  * - Understanding split results (trim properties)
+ * - Splitting a group of clips
  * - Splitting multiple tracks at timeline position
  * - Split and delete workflow
  */
@@ -129,7 +130,9 @@ class Example implements EditorPlugin {
 
     // Get the video fill and load resource to access duration
     const basicFill = engine.block.getFill(basicSplitVideo);
-    await engine.block.forceLoadAVResource(basicFill);
+    if (basicFill != null) {
+      await engine.block.forceLoadAVResource(basicFill);
+    }
 
     // Set block duration for the timeline
     engine.block.setDuration(basicSplitVideo, 10.0);
@@ -151,7 +154,9 @@ class Example implements EditorPlugin {
     );
 
     const optionsFill = engine.block.getFill(optionsSplitVideo);
-    await engine.block.forceLoadAVResource(optionsFill);
+    if (optionsFill != null) {
+      await engine.block.forceLoadAVResource(optionsFill);
+    }
     engine.block.setDuration(optionsSplitVideo, 10.0);
 
     // Split with custom options
@@ -174,11 +179,13 @@ class Example implements EditorPlugin {
     );
 
     const playheadFill = engine.block.getFill(playheadSplitVideo);
-    await engine.block.forceLoadAVResource(playheadFill);
+    if (playheadFill != null) {
+      await engine.block.forceLoadAVResource(playheadFill);
+    }
     engine.block.setDuration(playheadSplitVideo, 10.0);
 
-    // Get the clip's start time on the timeline
-    const clipStartTime = engine.block.getTimeOffset(playheadSplitVideo);
+    // Get the page time at which the clip starts to play
+    const clipStartTime = engine.block.getPlayedTimeOffset(playheadSplitVideo);
 
     // Simulate a playhead position (in a real app, use engine.block.getPlaybackTime(page))
     const simulatedPlayheadTime = clipStartTime + 3.0;
@@ -205,37 +212,80 @@ class Example implements EditorPlugin {
     );
 
     const resultsFill = engine.block.getFill(resultsSplitVideo);
-    await engine.block.forceLoadAVResource(resultsFill);
-    engine.block.setDuration(resultsSplitVideo, 10.0);
+    if (resultsFill != null) {
+      await engine.block.forceLoadAVResource(resultsFill);
+      engine.block.setDuration(resultsSplitVideo, 10.0);
 
-    // Get trim values before split
-    const originalTrimOffset = engine.block.getTrimOffset(resultsFill);
-    const originalTrimLength = engine.block.getTrimLength(resultsFill);
+      // Get trim values before split
+      const originalTrimOffset = engine.block.getTrimOffset(resultsFill);
+      const originalTrimLength = engine.block.getTrimLength(resultsFill);
 
-    // Split at 6 seconds
-    const resultsNewBlock = engine.block.split(resultsSplitVideo, 6.0);
-    const newBlockFill = engine.block.getFill(resultsNewBlock);
+      // Split at 6 seconds
+      const resultsNewBlock = engine.block.split(resultsSplitVideo, 6.0);
+      const newBlockFill = engine.block.getFill(resultsNewBlock);
 
-    // Examine trim properties after split
-    const originalAfterSplitOffset = engine.block.getTrimOffset(resultsFill);
-    const originalAfterSplitLength = engine.block.getTrimLength(resultsFill);
-    const newBlockTrimOffset = engine.block.getTrimOffset(newBlockFill);
-    const newBlockTrimLength = engine.block.getTrimLength(newBlockFill);
+      if (newBlockFill != null) {
+        // Examine trim properties after split
+        const originalAfterSplitOffset =
+          engine.block.getTrimOffset(resultsFill);
+        const originalAfterSplitLength =
+          engine.block.getTrimLength(resultsFill);
+        const newBlockTrimOffset = engine.block.getTrimOffset(newBlockFill);
+        const newBlockTrimLength = engine.block.getTrimLength(newBlockFill);
 
-    // eslint-disable-next-line no-console
-    console.log('Split results:');
-    // eslint-disable-next-line no-console
-    console.log(
-      `  Original before: offset=${originalTrimOffset}, length=${originalTrimLength}`
+        // eslint-disable-next-line no-console
+        console.log('Split results:');
+        // eslint-disable-next-line no-console
+        console.log(
+          `  Original before: offset=${originalTrimOffset}, length=${originalTrimLength}`
+        );
+        // eslint-disable-next-line no-console
+        console.log(
+          `  Original after: offset=${originalAfterSplitOffset}, length=${originalAfterSplitLength}`
+        );
+        // eslint-disable-next-line no-console
+        console.log(
+          `  New block: offset=${newBlockTrimOffset}, length=${newBlockTrimLength}`
+        );
+      }
+    }
+
+    // Create two clips: the first plays from 0 s to 2 s, the second from 2 s to 6 s
+    const firstClip = await engine.block.addVideo(
+      videoUri,
+      blockWidth,
+      blockHeight
+    );
+    engine.block.setDuration(firstClip, 2.0);
+    const secondClip = await engine.block.addVideo(
+      videoUri,
+      blockWidth,
+      blockHeight
+    );
+    engine.block.setTimeOffset(secondClip, 2.0);
+    engine.block.setDuration(secondClip, 4.0);
+
+    // Group the clips and split the group at 3 s, inside the second clip
+    const group = engine.block.group([firstClip, secondClip]);
+    const secondHalf = engine.block.split(group, 3.0);
+
+    // The second half plays its children from 3 s of their time
+    const contentStart = engine.block.getDouble(
+      secondHalf,
+      'playback/contentStart'
     );
     // eslint-disable-next-line no-console
-    console.log(
-      `  Original after: offset=${originalAfterSplitOffset}, length=${originalAfterSplitLength}`
-    );
-    // eslint-disable-next-line no-console
-    console.log(
-      `  New block: offset=${newBlockTrimOffset}, length=${newBlockTrimLength}`
-    );
+    console.log(`Split group - Content start of second half: ${contentStart}s`);
+
+    // Read where each child of the second half plays on the page
+    engine.block.getChildren(secondHalf).forEach((child, index) => {
+      const playedStart = engine.block.getPlayedTimeOffset(child);
+      const playedDuration = engine.block.getPlayedDuration(child);
+      // eslint-disable-next-line no-console
+      console.log(
+        `  Child ${index + 1}: starts at ${playedStart}s, plays for ${playedDuration}s`
+      );
+    });
 
     // Create a video block to demonstrate split-and-delete workflow
     const deleteWorkflowVideo = await engine.block.addVideo(
@@ -245,7 +295,9 @@ class Example implements EditorPlugin {
     );
 
     const deleteFill = engine.block.getFill(deleteWorkflowVideo);
-    await engine.block.forceLoadAVResource(deleteFill);
+    if (deleteFill != null) {
+      await engine.block.forceLoadAVResource(deleteFill);
+    }
     engine.block.setDuration(deleteWorkflowVideo, 10.0);
 
     // Remove middle section: split at start of section to remove (2s)
@@ -270,7 +322,9 @@ class Example implements EditorPlugin {
     );
 
     const validateFill = engine.block.getFill(validateVideo);
-    await engine.block.forceLoadAVResource(validateFill);
+    if (validateFill != null) {
+      await engine.block.forceLoadAVResource(validateFill);
+    }
     engine.block.setDuration(validateVideo, 8.0);
 
     // Get block duration to validate split time

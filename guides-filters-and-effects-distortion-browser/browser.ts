@@ -376,7 +376,7 @@ class Example implements EditorPlugin {
 
     // Select the liquid effect block (second block) and open the effects panel
     engine.block.select(liquidBlock);
-    cesdk.ui.openPanel('//ly.img.panel/inspector/effects');
+    cesdk.panels.open('ly.img.panel.effects');
 
     console.log('Distortion effects guide initialized.');
   }

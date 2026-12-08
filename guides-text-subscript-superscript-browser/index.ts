@@ -1,11 +1,11 @@
-import CreativeEditorSDK from "@cesdk/cesdk-js";
-import Example from "./browser";
+import CreativeEditorSDK from '@cesdk/cesdk-js';
+import Example from './browser';
 
 const config = {
-  userId: "guides-user",
+  userId: 'guides-user'
 };
 
-CreativeEditorSDK.create("#cesdk_container", config)
+CreativeEditorSDK.create('#cesdk_container', config)
   .then(async (cesdk) => {
 
     // Expose cesdk for debugging
@@ -16,5 +16,5 @@ CreativeEditorSDK.create("#cesdk_container", config)
   })
   .catch((error) => {
     // eslint-disable-next-line no-console
-    console.error("Failed to initialize CE.SDK:", error);
+    console.error('Failed to initialize CE.SDK:', error);
   });

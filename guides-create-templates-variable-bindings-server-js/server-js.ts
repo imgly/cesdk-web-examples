@@ -66,8 +66,8 @@ async function main() {
     engine.block.setPositionX(card, 40);
     engine.block.setPositionY(card, 40);
     engine.block.appendChild(page, card);
-    const cardFill = engine.block.getFill(card);
-    const cardShape = engine.block.getShape(card);
+    const cardFill = engine.block.getFill(card)!;
+    const cardShape = engine.block.getShape(card)!;
 
     // An image with an image fill
     const image = engine.block.create('graphic');

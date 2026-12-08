@@ -1,17 +1,17 @@
 /**
  * Panel Configuration - Inspector Panel and Asset Library Panel
  *
- * Configure panel positioning (left/right) and floating state.
+ * Configure panel positioning (start/end) and floating state.
  * Panels can be docked to push the canvas or float over it.
  *
  * ## Panel IDs
  *
- * - `'//ly.img.panel/inspector'` - Inspector panel (block properties)
- * - `'//ly.img.panel/assetLibrary'` - Asset library panel
+ * - `'ly.img.panel.inspector'` - Inspector panel (block properties)
+ * - `'ly.img.panel.assetLibrary'` - Asset library panel
  *
  * ## Panel Options
  *
- * - **Position**: `'left'` | `'right'`
+ * - **Slot**: `'ly.img.panels.start'` | `'ly.img.panels.end'` | `'ly.img.panels.bottom'`
  * - **Floating**: `true` (float over canvas) | `false` (push canvas)
  *
  * @see https://img.ly/docs/cesdk/js/user-interface/ui-extensions/create-custom-panel-d87b83/
@@ -31,11 +31,14 @@ export function setupPanels(cesdk: CreativeEditorSDK): void {
   // ============================================================================
 
   // #region Inspector Panel
-  // Position: 'left' | 'right'
-  cesdk.ui.setPanelPosition('//ly.img.panel/inspector', 'left');
-
-  // Floating: true (float over canvas) | false (push canvas)
-  cesdk.ui.setPanelFloating('//ly.img.panel/inspector', false);
+  cesdk.panels.configure('ly.img.panel.inspector', {
+    // 'ly.img.panels.start' | 'ly.img.panels.end' | 'ly.img.panels.bottom'
+    // A function picks the slot per layout; 'compact' is a phone-sized editor
+    slot: ({ layout }) =>
+      layout === 'compact' ? 'ly.img.panels.bottom' : 'ly.img.panels.start',
+    // true floats over the canvas, false pushes it aside
+    floating: false
+  });
   // #endregion
 
   // ============================================================================
@@ -44,10 +47,16 @@ export function setupPanels(cesdk: CreativeEditorSDK): void {
   // ============================================================================
 
   // #region Assets Panel
-  // Position: 'left' | 'right'
-  cesdk.ui.setPanelPosition('//ly.img.panel/assetLibrary', 'left');
-
-  // Floating: true (float over canvas) | false (push canvas)
-  cesdk.ui.setPanelFloating('//ly.img.panel/assetLibrary', false);
+  cesdk.panels.configure('ly.img.panel.assetLibrary', {
+    // 'ly.img.panels.start' | 'ly.img.panels.end' | 'ly.img.panels.bottom'
+    // A function picks the slot per layout; 'compact' is a phone-sized editor
+    slot: ({ layout }) =>
+      layout === 'compact' ? 'ly.img.panels.bottom' : 'ly.img.panels.start',
+    // true floats over the canvas, false pushes it aside
+    floating: false,
+    // Pinned: editing panels open over the library and close when it is opened
+    // again; only closing the library itself closes it.
+    pinned: true
+  });
   // #endregion
 }

@@ -90,6 +90,12 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
           'available'
         );
       }
+      if (block.isCombination(selected)) {
+        return (
+          cesdk.features.evaluate('ly.img.combine').options.editable.status ===
+          'available'
+        );
+      }
       const parent = block.getParent(selected);
       return (
         type === '//ly.img.ubq/page' &&
@@ -114,12 +120,24 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
   },
   {
     keys: 'Escape',
+    description: 'Leave the split tool',
+    category: 'Editing',
+    run: 'timeline.splitTool.exit',
+    scope: ['ly.img.scope.videoTimeline.splitTool'],
+    when: ({ cesdk }) =>
+      cesdk.engine.editor.getEditMode() === 'Transform' ||
+      cesdk.engine.editor.getEditMode() === 'Playback'
+  },
+  {
+    keys: 'Escape',
     description: 'Select parent group or frame, or deselect',
     category: 'Selection',
     run: ({ cesdk }) => {
       const [block] = cesdk.engine.block.findAllSelected();
+      if (block == null) return;
       const parent = cesdk.engine.block.getParent(block);
       return parent != null &&
+        cesdk.engine.block.getActiveSubshape(block) == null &&
         cesdk.engine.block.getType(parent) === '//ly.img.ubq/group' &&
         cesdk.features.evaluate('ly.img.group').options.select.status !==
           'available'
@@ -239,6 +257,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     run: 'selection.resizeToFit',
     scope: ['ly.img.scope.canvas'],
     when: ({ cesdk }) =>
+      canTransform(cesdk, 'size') &&
       cesdk.engine.editor.getEditMode() === 'Transform' &&
       cesdk.engine.block.findAllSelected().length > 0 &&
       canTransform(cesdk, 'size')
@@ -388,6 +407,30 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
       cesdk.features.evaluate('ly.img.video.timeline').options.clip.options
         .split.status === 'available'
   },
+  {
+    keys: 'c',
+    description: 'Switch to the split tool',
+    category: 'Editing',
+    run: 'timeline.splitTool.enter',
+    scope: ['ly.img.scope.canvas', 'ly.img.scope.videoTimeline'],
+    when: ({ cesdk }) =>
+      (cesdk.engine.editor.getEditMode() === 'Transform' ||
+        cesdk.engine.editor.getEditMode() === 'Playback') &&
+      cesdk.features.evaluate('ly.img.video.timeline').options.clip.options
+        .split.options.tool.status === 'available'
+  },
+  {
+    keys: 'v',
+    description: 'Leave the split tool',
+    category: 'Editing',
+    run: 'timeline.splitTool.exit',
+    scope: ['ly.img.scope.canvas', 'ly.img.scope.videoTimeline'],
+    when: ({ cesdk }) =>
+      (cesdk.engine.editor.getEditMode() === 'Transform' ||
+        cesdk.engine.editor.getEditMode() === 'Playback') &&
+      cesdk.features.evaluate('ly.img.video.timeline').options.clip.options
+        .split.options.tool.status === 'available'
+  },
   // #endregion
 
   // ========================================================================
@@ -413,8 +456,8 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     scope: [
       'ly.img.scope.canvas',
       'ly.img.scope.videoTimeline',
-      '//ly.img.panel/layers',
-      '//ly.img.panel/inspector'
+      'ly.img.panel.layerList',
+      'ly.img.panel.inspector'
     ],
     when: ({ cesdk }) => {
       if (cesdk.engine.editor.getEditMode() !== 'Transform') return false;
@@ -440,8 +483,8 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     scope: [
       'ly.img.scope.canvas',
       'ly.img.scope.videoTimeline',
-      '//ly.img.panel/layers',
-      '//ly.img.panel/inspector'
+      'ly.img.panel.layerList',
+      'ly.img.panel.inspector'
     ],
     when: ({ cesdk }) => {
       if (cesdk.engine.editor.getEditMode() !== 'Transform') return false;
@@ -693,7 +736,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop up',
     category: 'Movement',
     run: 'crop.nudgeDown',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -703,7 +746,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop down',
     category: 'Movement',
     run: 'crop.nudgeUp',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -713,7 +756,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop left',
     category: 'Movement',
     run: 'crop.nudgeRight',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -723,7 +766,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop right',
     category: 'Movement',
     run: 'crop.nudgeLeft',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -733,7 +776,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop up (extended step)',
     category: 'Movement',
     run: 'crop.nudgeDownExtended',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -743,7 +786,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop down (extended step)',
     category: 'Movement',
     run: 'crop.nudgeUpExtended',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -753,7 +796,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop left (extended step)',
     category: 'Movement',
     run: 'crop.nudgeRightExtended',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1
@@ -763,7 +806,7 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     description: 'Move crop right (extended step)',
     category: 'Movement',
     run: 'crop.nudgeLeftExtended',
-    scope: ['ly.img.scope.canvas', '//ly.img.panel/inspector/crop'],
+    scope: ['ly.img.scope.canvas', 'ly.img.panel.crop'],
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Crop' &&
       cesdk.engine.block.findAllSelected().length === 1

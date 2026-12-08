@@ -67,6 +67,12 @@ class Example implements EditorPlugin {
     const page = engine.scene.getCurrentPage();
     if (!page) throw new Error('No page found');
 
+    // A second page of the same size, which a cross-fade blends in.
+    engine.block.duplicate(page);
+    const crossFade = engine.block.createTransition('cross-fade');
+    engine.block.setDuration(crossFade, 0.5);
+    engine.block.setTransition(page, crossFade);
+
     await cesdk.actions.run('zoom.toPage', { autoFit: true });
 
     // Setup export functionality
@@ -91,7 +97,9 @@ class Example implements EditorPlugin {
             label: 'Export Video',
             icon: '@imgly/Save',
             onClick: async () => {
-              await cesdk.actions.run('exportDesign', { mimeType: 'video/mp4' });
+              await cesdk.actions.run('exportDesign', {
+                mimeType: 'video/mp4'
+              });
             }
           },
           {
@@ -184,6 +192,36 @@ class Example implements EditorPlugin {
           },
           {
             id: 'ly.img.action.navigationBar',
+            key: 'export-all-pages',
+            label: 'Export All Pages',
+            icon: '@imgly/Save',
+            onClick: async () => {
+              const dialog = cesdk.utils.showLoadingDialog({
+                title: 'Exporting All Pages',
+                message: 'Encoding MP4...',
+                progress: 0
+              });
+
+              try {
+                const scene = engine.scene.get();
+                if (scene == null) throw new Error('No scene found');
+                const blob = await engine.block.exportVideo(scene, {
+                  mimeType: 'video/mp4',
+                  onProgress: (_, encoded, total) => {
+                    dialog.updateProgress({ value: encoded, max: total });
+                  }
+                });
+
+                dialog.close();
+                await cesdk.utils.downloadFile(blob, 'video/mp4');
+              } catch (error) {
+                dialog.showError({ message: 'Export failed' });
+                throw error;
+              }
+            }
+          },
+          {
+            id: 'ly.img.action.navigationBar',
             key: 'export-video-quality',
             label: 'Export HQ',
             icon: '@imgly/Save',
@@ -209,6 +247,27 @@ class Example implements EditorPlugin {
                 dialog.showError({ message: 'Export failed' });
                 throw error;
               }
+            }
+          },
+          {
+            id: 'ly.img.action.navigationBar',
+            key: 'export-video-stream',
+            label: 'Export (stream)',
+            icon: '@imgly/Save',
+            onClick: async () => {
+              const directory = await navigator.storage.getDirectory();
+              const fileHandle = await directory.getFileHandle('export.mp4', {
+                create: true
+              });
+              await engine.block.exportVideoToStream(
+                page,
+                await fileHandle.createWritable(),
+                { mimeType: 'video/mp4' }
+              );
+              await cesdk.utils.downloadFile(
+                await fileHandle.getFile(),
+                'video/mp4'
+              );
             }
           }
         ]

@@ -143,7 +143,7 @@ class Example implements EditorPlugin {
     console.log('My entry:', myEntry);
 
     // Open the panel to show the custom assets immediately
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: { entries: ['my-images-entry'] }
     });
   }

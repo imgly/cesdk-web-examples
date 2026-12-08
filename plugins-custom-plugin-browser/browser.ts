@@ -65,17 +65,17 @@ class CustomFeaturePlugin implements EditorPlugin {
 
     // Replace the built-in export behavior. The plugin now owns the
     // complete export flow triggered by the navigation bar button.
-    cesdk.actions.register('exportDesign', async (exportOptions) => {
-      const { blobs, options } = await cesdk.utils.export({
-        mimeType: 'image/png',
-        ...exportOptions
-      });
-      await cesdk.utils.downloadFile(blobs[0], options.mimeType);
-      cesdk.ui.showNotification({
-        message: 'Export handled by CustomFeaturePlugin',
-        type: 'info'
-      });
-    });
+    cesdk.actions.register(
+      'exportDesign',
+      async (exportOptions = { mimeType: 'image/png' }) => {
+        const { blobs, options } = await cesdk.utils.export(exportOptions);
+        await cesdk.utils.downloadFile(blobs[0], options.mimeType);
+        cesdk.ui.showNotification({
+          message: 'Export handled by CustomFeaturePlugin',
+          type: 'info'
+        });
+      }
+    );
 
     // Register the custom dock buttons
     if (this.options.showDockButton) {

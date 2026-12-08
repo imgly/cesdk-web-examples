@@ -8,12 +8,12 @@
     "check:syntax": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@cesdk/node": "^1.87.0",
+    "@cesdk/node": "^1.88.0",
     "dotenv": "^16.4.5"
   },
   "devDependencies": {
     "@types/node": "^22.10.1",
     "tsx": "^4.0.0",
-    "typescript": "~5.6.2"
+    "typescript": "^6.0.0"
   }
 }

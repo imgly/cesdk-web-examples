@@ -202,7 +202,7 @@ export default class QuickActionsExample implements EditorPlugin {
     engine.block.select(imageBlock);
 
     // Open the cutout library panel
-    cesdk.ui.openPanel('//ly.img.panel/assetLibrary', {
+    cesdk.panels.open('ly.img.panel.assetLibrary', {
       payload: {
         entries: ['ly.img.cutout.entry'],
         title: 'Cutout'

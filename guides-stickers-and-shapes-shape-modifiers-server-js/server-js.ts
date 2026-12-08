@@ -57,7 +57,7 @@ async function main() {
     const outline = addGraphic('star', 120, 360, 360, 360, orange);
 
     // Modifiers belong to the shape block, not to the graphic block
-    const outlineShape = engine.block.getShape(outline);
+    const outlineShape = engine.block.getShape(outline)!;
     console.log(engine.block.supportsModifiers(outlineShape)); // true
     console.log(engine.block.supportsModifiers(outline)); // false
 
@@ -107,7 +107,7 @@ async function main() {
     engine.block.setFloat(repeater, 'modifier/repeater/endOpacity', 0.1);
     // 'Above' draws each copy on top of the copy before it
     engine.block.setEnum(repeater, 'modifier/repeater/composite', 'Above');
-    engine.block.appendModifier(engine.block.getShape(bar), repeater);
+    engine.block.appendModifier(engine.block.getShape(bar)!, repeater);
 
     // Grow the ring from 1 to 12 bars
     engine.block.setKeyframes(repeater, 'modifier/repeater/copies', [
@@ -121,7 +121,7 @@ async function main() {
       b: 0.9,
       a: 1
     });
-    const badgeShape = engine.block.getShape(badge);
+    const badgeShape = engine.block.getShape(badge)!;
 
     // Smooth peaks and valleys, 6 per side, 12 units from the path
     const zigzag = engine.block.createModifier('zigzag');
@@ -141,7 +141,7 @@ async function main() {
       b: 0.6,
       a: 1
     });
-    const flowerShape = engine.block.getShape(flower);
+    const flowerShape = engine.block.getShape(flower)!;
 
     // A negative amount bloats: it pushes the vertices away from the center
     const puckerBloat = engine.block.createModifier('pucker_bloat');
