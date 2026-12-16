@@ -120,6 +120,32 @@ class Example implements EditorPlugin {
     engine.block.setStrokeStyle(outlineText, 'Solid');
     engine.block.setStrokePosition(outlineText, 'Center');
 
+    // Outline only part of the text: "Bold" is UTF-16 range [0, 4)
+    const rangeText = engine.block.create('//ly.img.ubq/text');
+    engine.block.replaceText(rangeText, 'Bold Outline');
+    engine.block.setTextFontSize(rangeText, 90);
+    engine.block.setWidthMode(rangeText, 'Auto');
+    engine.block.setHeightMode(rangeText, 'Auto');
+    engine.block.setPositionX(rangeText, 50);
+    engine.block.setPositionY(rangeText, 310);
+    engine.block.appendChild(page, rangeText);
+
+    engine.block.setTextStrokeEnabled(rangeText, true, 0, 4);
+    engine.block.setTextStrokeColor(
+      rangeText,
+      { r: 0.9, g: 0.2, b: 0.2, a: 1.0 },
+      0,
+      4
+    );
+    engine.block.setTextStrokeWidth(rangeText, 4, 0, 4);
+
+    // The getters return the distinct values in a range
+    const strokeStates = engine.block.getTextStrokeEnabled(rangeText);
+    const strokeColors = engine.block.getTextStrokeColors(rangeText, 0, 4);
+    const strokeWidths = engine.block.getTextStrokeWidths(rangeText, 0, 4);
+    console.log('Stroke states:', strokeStates); // [true, false]
+    console.log('Stroke colors:', strokeColors, 'widths:', strokeWidths);
+
     // Select the first text block
     engine.block.select(shadowText);
   }

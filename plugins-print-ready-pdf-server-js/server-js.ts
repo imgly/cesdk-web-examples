@@ -40,6 +40,7 @@ try {
   engine.block.appendChild(page, text);
   engine.block.replaceText(text, 'Made for print\nPDF/X-4 with 3 mm bleed');
   engine.block.setTextFontSize(text, 9);
+  engine.block.setTextColor(text, { c: 0, m: 0, y: 0, k: 1, tint: 1 });
   engine.block.setWidth(text, 124);
   engine.block.setHeightMode(text, 'Auto');
   engine.block.setPositionX(text, 12);
@@ -71,8 +72,10 @@ try {
     new Uint8Array(await printReadyPDF.arrayBuffer())
   );
 
+  // Without CMYK output, the scene's CMYK colors get new ink values.
   const existingPDF = await engine.block.export(page, {
-    mimeType: 'application/pdf'
+    mimeType: 'application/pdf',
+    outputColorSpace: 'CMYK'
   });
   const convertedPDF = await convertToPDFX(existingPDF, {
     outputStandard: 'PDF/X-4',

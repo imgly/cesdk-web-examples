@@ -22,6 +22,7 @@
  * - `'ly.img.text.alignHorizontal.inspectorBar'` - Text alignment
  * - `'ly.img.text.advanced.inspectorBar'` - Advanced text options
  * - `'ly.img.text.path.inspectorBar'` - Text on a path / circle
+ * - `'ly.img.text.highlight.inspectorBar'` - Text highlight color
  * - `'ly.img.text.background.inspectorBar'` - Text background color
  *
  * **Media:**
@@ -30,6 +31,7 @@
  * - `'ly.img.crop.inspectorBar'` - Crop button
  * - `'ly.img.video.caption.inspectorBar'` - Video captions
  * - `'ly.img.audio.replace.inspectorBar'` - Replace audio
+ * - `'ly.img.voiceover.inspectorBar'` - Add another voiceover recording
  * - `'ly.img.animations.inspectorBar'` - Animation controls
  * - `'ly.img.transitions.inspectorBar'` - Transition controls
  *
@@ -122,6 +124,7 @@ export function setupInspectorBar(cesdk: CreativeEditorSDK): void {
       'ly.img.group.create.inspectorBar',
       'ly.img.group.ungroup.inspectorBar',
       'ly.img.audio.replace.inspectorBar',
+      'ly.img.voiceover.inspectorBar',
       'ly.img.separator',
 
       // ============================
@@ -146,6 +149,8 @@ export function setupInspectorBar(cesdk: CreativeEditorSDK): void {
       'ly.img.crop.inspectorBar',
       'ly.img.separator',
       'ly.img.stroke.inspectorBar',
+      'ly.img.separator',
+      'ly.img.text.highlight.inspectorBar',
       'ly.img.separator',
       'ly.img.text.background.inspectorBar',
       'ly.img.separator',
@@ -230,6 +235,7 @@ export function setupInspectorBar(cesdk: CreativeEditorSDK): void {
       'ly.img.separator',
       'ly.img.vectorEdit.bendMode.inspectorBar',
       'ly.img.vectorEdit.mirrorMode.inspectorBar',
+      'ly.img.vectorEdit.reverseDirection.inspectorBar',
       'ly.img.separator',
       'ly.img.vectorEdit.done.inspectorBar'
     ]

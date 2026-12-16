@@ -25,6 +25,7 @@ import packageJson from './package.json';
  * - Understanding default URI resolution behavior
  * - Setting custom URI resolvers
  * - Adding authentication tokens
+ * - Resolving URIs asynchronously
  * - Removing custom resolvers
  */
 class Example implements EditorPlugin {
@@ -147,6 +148,32 @@ class Example implements EditorPlugin {
     // Test authentication with a protected URI
     const protectedURI = 'https://your-server/image-stable-links/abc123';
     await engine.editor.getAbsoluteURI(protectedURI);
+
+    // ========================================
+    // Resolving URIs Asynchronously
+    // ========================================
+
+    // The scene stores the stable link. The resolver signs it at each load.
+    // Export workers receive the resolver as source text, so it uses nothing
+    // from outside its own body.
+    engine.editor.setURIResolverAsync(async (uri, defaultURIResolver) => {
+      if (uri.includes('your-server/image-stable-links/')) {
+        // In production, request the signed URL from your backend:
+        // const response = await fetch(
+        //   `https://your-server/sign?uri=${encodeURIComponent(uri)}`
+        // );
+        // return (await response.json()).signedURL;
+        return `${uri}?signature=demo-signature`;
+      }
+      // Use default resolver for all other URIs
+      return defaultURIResolver(uri);
+    });
+
+    const signedURI = await engine.editor.getAbsoluteURI(
+      'https://your-server/image-stable-links/abc123'
+    );
+    // eslint-disable-next-line no-console
+    console.log(`\nAsync resolver: ${signedURI}`);
 
     // ========================================
     // Section 3: Removing a Custom Resolver

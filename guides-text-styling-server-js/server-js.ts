@@ -63,9 +63,6 @@ try {
     2,
   );
 
-  // A fully transparent color removes the background again:
-  // engine.block.setTextBackgroundColor(text, { r: 0, g: 0, b: 0, a: 0 }, 0, 2);
-
   // Query the unique background colors in the text
   const backgroundColors = engine.block.getTextBackgroundColors(text);
   console.log("Text background colors:", backgroundColors);
@@ -76,6 +73,14 @@ try {
   engine.block.setFloat(text, "text/backgroundPadding/top", 2);
   engine.block.setFloat(text, "text/backgroundPadding/bottom", 2);
   engine.block.setFloat(text, "text/backgroundCornerRadius", 4);
+
+  // The range keeps its yellow color while its background is off.
+  engine.block.setTextBackgroundColorEnabled(text, false, 0, 2);
+  console.log(engine.block.getTextBackgroundColorEnabled(text, 0, 2)); // [false]
+
+  // Turning the background on again restores the yellow color.
+  engine.block.setTextBackgroundColorEnabled(text, true, 0, 2);
+  console.log(engine.block.getTextBackgroundColorEnabled(text, 0, 2)); // [true]
 
   // Enable and configure text background
   engine.block.setBool(text, "backgroundColor/enabled", true);

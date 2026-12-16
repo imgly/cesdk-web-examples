@@ -1,6 +1,6 @@
 import CreativeEngine, {
   type CustomShaderProgramDefinition
-} from '@cesdk/node-native';
+} from '@cesdk/node';
 import { config } from 'dotenv';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -9,6 +9,7 @@ import { resolve } from 'node:path';
 config();
 const engine = await CreativeEngine.init({
   // license: process.env.CESDK_LICENSE, // Optional (trial mode available)
+  engine: 'native',
   device: 'gpu'
 });
 
@@ -184,4 +185,51 @@ try {
   );
 } finally {
   engine.dispose();
+}
+
+export function attachTint(engine: CreativeEngine, effect: number): void {
+  engine.block.registerCustomShaderProgram('example/tint', {
+    passes: [
+      {
+        name: 'Image',
+        source: `void mainImage(out vec4 color, in vec2 fragCoord) {
+  vec4 image = texture(iChannel0, fragCoord / iResolution.xy);
+  vec3 tinted = mode == 0 ? image.rgb * tint.rgb : mix(image.rgb, tint.rgb, 0.5);
+  color = vec4(mix(image.rgb, tinted, strength), image.a);
+}`,
+        channels: [{ source: 'effect-input' }]
+      }
+    ],
+    parameters: [
+      {
+        name: 'strength',
+        type: 'float',
+        defaultValue: 0.5,
+        minimum: 0,
+        maximum: 1
+      },
+      {
+        name: 'mode',
+        type: 'enum',
+        options: [{ value: 'multiply' }, { value: 'mix' }],
+        defaultValue: 'multiply'
+      },
+      {
+        name: 'tint',
+        type: 'color',
+        defaultValue: { r: 1, g: 0.6, b: 0.2, a: 1 }
+      }
+    ]
+  });
+  engine.block.setCustomShaderProgram(effect, 'example/tint');
+  engine.block.setFloat(
+    effect,
+    'effect/custom_shader/parameter/float/strength',
+    0.8
+  );
+  engine.block.setEnum(
+    effect,
+    'effect/custom_shader/parameter/enum/mode',
+    'mix'
+  );
 }

@@ -162,7 +162,6 @@ export function setupActions(cesdk: CreativeEditorSDK): void {
       URL.revokeObjectURL(blobURL);
     }
 
-    // Zoom to fit the imported scene
     await cesdk.actions.run('zoom.toPage', { page: 'first' });
   });
   // #endregion

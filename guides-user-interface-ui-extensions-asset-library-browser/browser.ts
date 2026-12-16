@@ -73,10 +73,15 @@ async function fetchUnsplashPhotos(
   // Unsplash uses 1-indexed pages, CE.SDK uses 0-indexed
   const page = queryData.page + 1;
 
-  if (queryData.query) {
+  // Unsplash has no group filter, so the selected group joins the search terms
+  const query = [queryData.query, ...(queryData.groups ?? [])]
+    .filter(Boolean)
+    .join(' ');
+
+  if (query) {
     // Search endpoint for query-based searches
     const response = await unsplashApi.search.getPhotos({
-      query: queryData.query,
+      query,
       page,
       perPage: queryData.perPage
     });
@@ -212,16 +217,14 @@ class Example implements EditorPlugin {
     cesdk.ui.addAssetLibraryEntry({
       id: 'unsplash-panel',
       sourceIds: ['unsplash-images'],
-      title: 'Unsplash Images',
+      // Name the entry and each of its groups
+      title: ({ group }) => group ?? 'Unsplash Images',
       icon: 'ly.img.image',
       gridColumns: 3,
       gridItemHeight: 'square',
       cardLabel: (asset: AssetResult) => asset.label || '',
-      cardStyle: (asset: AssetResult) => ({
-        backgroundImage: `url(${asset.meta?.thumbUri})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      })
+      gridBackgroundType: 'cover',
+      previewBackgroundType: 'cover'
     });
 
     // Add an asset library panel for user uploads
@@ -234,11 +237,8 @@ class Example implements EditorPlugin {
       gridItemHeight: 'square',
       canAdd: true,
       cardLabel: (asset: AssetResult) => asset.label || '',
-      cardStyle: (asset: AssetResult) => ({
-        backgroundImage: `url(${asset.meta?.thumbUri})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      })
+      gridBackgroundType: 'cover',
+      previewBackgroundType: 'cover'
     });
 
     // Set dock to show both Unsplash and Uploads panels

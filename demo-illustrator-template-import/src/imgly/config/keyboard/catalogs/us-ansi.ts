@@ -41,6 +41,36 @@ function isTransformHeld(cesdk: CreativeEditorSDK, block: number): boolean {
   return false;
 }
 
+/**
+ * Whether the selection can be aligned or distributed, by the rules of the
+ * buttons in the inspector: the option of `ly.img.position`, the engine check,
+ * the move scope, and at least one block whose transform is not held.
+ */
+function canAlign(
+  cesdk: CreativeEditorSDK,
+  option: 'align' | 'distribute'
+): boolean {
+  if (cesdk.engine.editor.getEditMode() !== 'Transform') return false;
+  const selected = cesdk.engine.block.findAllSelected();
+  if (selected.length === 0) return false;
+  if (
+    cesdk.features.evaluate('ly.img.position').options[option].status !==
+    'available'
+  )
+    return false;
+  const engineAllows =
+    option === 'align'
+      ? cesdk.engine.block.isAlignable(selected)
+      : cesdk.engine.block.isDistributable(selected);
+  return (
+    engineAllows &&
+    selected.every((id) =>
+      cesdk.engine.block.isAllowedByScope(id, 'layer/move')
+    ) &&
+    selected.some((id) => !isTransformHeld(cesdk, id))
+  );
+}
+
 /** Whether `option` of the transform feature is available for every selected block. */
 function canTransform(
   cesdk: CreativeEditorSDK,
@@ -545,6 +575,75 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
           cesdk.engine.block.isAllowedByScope(id, 'layer/move')
       );
     }
+  },
+  // #endregion
+
+  // #region Align
+  // The letters of Figma and Penpot. Alt+letter matches on the physical key, so
+  // the character that macOS Option types does not stop it.
+  {
+    keys: 'Alt+a',
+    description: 'Align the selection left',
+    category: 'Align',
+    run: 'selection.alignLeft',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+h',
+    description: 'Align the selection to the horizontal center',
+    category: 'Align',
+    run: 'selection.alignHorizontalCenter',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+d',
+    description: 'Align the selection right',
+    category: 'Align',
+    run: 'selection.alignRight',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+w',
+    description: 'Align the selection to the top',
+    category: 'Align',
+    run: 'selection.alignTop',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+v',
+    description: 'Align the selection to the vertical center',
+    category: 'Align',
+    run: 'selection.alignVerticalCenter',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+s',
+    description: 'Align the selection to the bottom',
+    category: 'Align',
+    run: 'selection.alignBottom',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+Shift+h',
+    description: 'Distribute the selection horizontally',
+    category: 'Align',
+    run: 'selection.distributeHorizontally',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'distribute')
+  },
+  {
+    keys: 'Alt+Shift+v',
+    description: 'Distribute the selection vertically',
+    category: 'Align',
+    run: 'selection.distributeVertically',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'distribute')
   },
   // #endregion
 

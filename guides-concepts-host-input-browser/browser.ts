@@ -24,8 +24,9 @@ import packageJson from './package.json';
  *
  * Demonstrates driving canvas interactions from your own input handling:
  * - Picking blocks at a screen point and showing hover
- * - Moving, resizing and cropping through interactions
- * - Marquee selection in a screen rectangle
+ * - Moving, resizing, scaling and cropping through interactions
+ * - Touch input: pointer type, press targets, taps and two-finger gestures
+ * - Marquee selection in a screen rectangle and as a drag
  * - Placing the text cursor, selecting text and inserting text
  */
 class Example implements EditorPlugin {
@@ -132,6 +133,22 @@ class Example implements EditorPlugin {
     engine.editor.updateInteraction(cornerX - 50, cornerY - 30);
     engine.editor.commitInteraction();
 
+    // The factor is the pointer's distance from the block center, divided by that distance at the press.
+    const [scaleX, scaleY, scaleWidth, scaleHeight] =
+      engine.block.getScreenSpaceBoundingBoxXYWH([imageBlock]);
+    const scaleCenterX = scaleX + scaleWidth / 2;
+    const scaleCenterY = scaleY + scaleHeight / 2;
+    engine.editor.beginInteraction(
+      'Scale',
+      0,
+      0,
+      scaleCenterX + 20,
+      scaleCenterY
+    );
+    // Twice the distance doubles the size of the block.
+    engine.editor.updateInteraction(scaleCenterX + 40, scaleCenterY);
+    engine.editor.commitInteraction();
+
     engine.editor.beginInteraction('Rotate', 0, 0, cornerX, boxY);
     engine.editor.updateInteraction(cornerX + 30, boxY + 60);
     if (engine.editor.isInteractionActive()) {
@@ -161,6 +178,56 @@ class Example implements EditorPlugin {
     engine.editor.commitInteraction();
     engine.editor.setEditMode('Transform');
 
+    // Touch input gets larger hit areas, touch thresholds and no hover.
+    engine.editor.setPointerType('Touch');
+    console.log('Pointer type:', engine.editor.getPointerType());
+
+    // Asks what a press at the point starts, then starts exactly that.
+    const [pressX, pressY, pressWidth, pressHeight] =
+      engine.block.getScreenSpaceBoundingBoxXYWH([imageBlock]);
+    const pressCenterX = pressX + pressWidth / 2;
+    const pressCenterY = pressY + pressHeight / 2;
+    const target = engine.editor.findInteractionAtScreenPoint(
+      pressCenterX,
+      pressCenterY
+    );
+    console.log('A press starts:', target.kind);
+    engine.editor.beginInteraction(
+      target.kind,
+      target.handleX,
+      target.handleY,
+      pressCenterX,
+      pressCenterY
+    );
+    engine.editor.updateInteraction(pressCenterX + 40, pressCenterY);
+    engine.editor.commitInteraction();
+
+    // The engine decides what the press does, as for a finger on the canvas.
+    engine.editor.beginInteraction('Gesture', 0, 0, pressCenterX, pressCenterY);
+    // The second finger: the centroid, the scale and the turn in radians
+    // since this two-finger part began.
+    engine.editor.updateGestureInteraction(
+      pressCenterX,
+      pressCenterY,
+      1.2,
+      Math.PI / 12
+    );
+    engine.editor.updateGestureInteraction(
+      pressCenterX + 10,
+      pressCenterY,
+      1.4,
+      Math.PI / 6
+    );
+    engine.editor.commitInteraction();
+
+    // Selects as a tap does and returns the selection afterwards.
+    const selectedByTap = engine.editor.tapAtScreenPoint(
+      pressCenterX,
+      pressCenterY
+    );
+    console.log('Selected by the tap:', selectedByTap);
+    engine.editor.setPointerType('Mouse');
+
     const [pageX, pageY, pageWidth, pageHeight] =
       engine.block.getScreenSpaceBoundingBoxXYWH([page]);
     const selected = engine.block.selectBlocksInScreenRect(
@@ -170,6 +237,27 @@ class Example implements EditorPlugin {
       pageHeight - 20
     );
     console.log('Selected by the rectangle:', selected);
+
+    // A Mouse press on the page background or the empty canvas starts a marquee drag.
+    // A block under the press starts another kind, so the drag starts only where the engine reports a marquee.
+    if (
+      engine.editor.findInteractionAtScreenPoint(pageX + 10, pageY + 10)
+        .kind === 'SelectRect'
+    ) {
+      engine.editor.beginInteraction(
+        'SelectRect',
+        0,
+        0,
+        pageX + 10,
+        pageY + 10
+      );
+      engine.editor.updateInteraction(
+        pageX + pageWidth - 10,
+        pageY + pageHeight - 10
+      );
+      engine.editor.commitInteraction();
+      console.log('Selected by the drag:', engine.block.findAllSelected());
+    }
 
     engine.block.select(textBlock);
     engine.editor.setEditMode('Text');
@@ -183,7 +271,12 @@ class Example implements EditorPlugin {
     engine.block.selectTextWordAtScreenPoint(textX + 10, textCenterY);
     engine.block.selectTextLineAtScreenPoint(textX + 10, textCenterY);
 
-    // Replaces the selected line, as typing does.
+    // A drag over the edited text selects from the press to the pointer.
+    engine.editor.beginInteraction('TextSelect', 0, 0, textX + 2, textCenterY);
+    engine.editor.updateInteraction(textX + textWidth - 2, textCenterY);
+    engine.editor.commitInteraction();
+
+    // Replaces the selected text, as typing does.
     engine.block.insertTextAtCursor('Hello CE.SDK');
     engine.editor.setEditMode('Transform');
     console.log('Text:', engine.block.getString(textBlock, 'text/text'));
@@ -196,6 +289,30 @@ class Example implements EditorPlugin {
     }
 
     engine.block.select(imageBlock);
+    const [errorX, errorY, errorWidth, errorHeight] =
+      engine.block.getScreenSpaceBoundingBoxXYWH([imageBlock]);
+    engine.editor.beginInteraction(
+      'Move',
+      0,
+      0,
+      errorX + errorWidth / 2,
+      errorY + errorHeight / 2
+    );
+    try {
+      // Only a Gesture takes two fingers, so this fails with
+      // EDITOR.INTERACTION_KIND_MISMATCH.
+      engine.editor.updateGestureInteraction(
+        errorX + errorWidth / 2,
+        errorY + errorHeight / 2,
+        1.5,
+        0
+      );
+    } catch (error) {
+      console.log('Expected error:', error);
+    }
+    if (engine.editor.isInteractionActive()) {
+      engine.editor.cancelInteraction();
+    }
   }
 }
 

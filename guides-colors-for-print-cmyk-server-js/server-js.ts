@@ -1,5 +1,5 @@
 import CreativeEngine from '@cesdk/node';
-import type { CMYKColor, RGBAColor } from '@cesdk/node';
+import type { CMYKColor, GrayColor, RGBAColor } from '@cesdk/node';
 
 // Type guard to check if a color is CMYK
 // Color can be RGBAColor, CMYKColor, or SpotColor
@@ -221,10 +221,23 @@ try {
     { color: { c: 0.0, m: 0.0, y: 1.0, k: 0.0, tint: 1.0 }, stop: 1 }
   ]);
 
+  // Use a Gray color. It has a gray value and a tint, and no alpha.
+  const gray: GrayColor = { gray: 0.4, tint: 1.0 };
+  const { fill: grayFill } = createColorBlock(730, 390, 50, 150);
+  engine.block.setColor(grayFill, 'fill/color/value', gray);
+
+  // Convert an sRGB color to Gray, and a Gray color to sRGB
+  const convertedGray = engine.editor.convertColorToColorSpace(rgbBlue, 'Gray');
+  console.log('RGB to Gray conversion:', convertedGray);
+  const grayAsRgb = engine.editor.convertColorToColorSpace(gray, 'sRGB');
+  console.log('Gray to RGB conversion:', grayAsRgb);
+
   engine.editor.setSoftProofColorSpace('CMYK');
   engine.editor.setSoftProofEnabled(true);
 
   engine.editor.setSoftProofColorSpace('RGB');
+
+  engine.editor.setSoftProofColorSpace('Gray');
 
   // Export the design
   const outputDir = './output';

@@ -125,6 +125,17 @@ async function main(): Promise<void> {
       console.log(`  - ${uri}`);
     }
 
+    const oldBase = 'https://staging.example.com/';
+    const newBase = 'https://cdn.example.com/';
+    for (const uri of engine.editor.findAllResourceURIs()) {
+      if (uri.startsWith(oldBase)) {
+        engine.editor.relocateResource(
+          uri,
+          newBase + uri.slice(oldBase.length)
+        );
+      }
+    }
+
     // Detect the MIME type of a resource
     // This downloads the resource if not already cached
     const imageUri = 'https://img.ly/static/ubq_samples/sample_4.jpg';

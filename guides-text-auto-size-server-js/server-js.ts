@@ -13,6 +13,7 @@ config();
  * - Fixed dimensions with automatic font sizing
  * - Font size constraints (min/max)
  * - Detecting clipped text
+ * - Ending overflowing text with an ellipsis
  */
 
 // Initialize CE.SDK engine in headless mode
@@ -119,6 +120,23 @@ try {
     'text/hasClippedLines'
   );
   console.log('Scaled text has clipped lines:', hasClippedLines);
+
+  // End the last visible line with an ellipsis when lines overflow the frame
+  const ellipsizedText = engine.block.create('text');
+  engine.block.appendChild(page, ellipsizedText);
+  engine.block.setWidthMode(ellipsizedText, 'Absolute');
+  engine.block.setHeightMode(ellipsizedText, 'Absolute');
+  engine.block.setWidth(ellipsizedText, 300);
+  engine.block.setHeight(ellipsizedText, 80);
+  engine.block.replaceText(
+    ellipsizedText,
+    'This long text does not fit into its frame, so its last visible line ends in an ellipsis'
+  );
+  engine.block.setFloat(ellipsizedText, 'text/fontSize', 32);
+  engine.block.setBool(ellipsizedText, 'text/clipLinesOutsideOfFrame', true);
+  engine.block.setBool(ellipsizedText, 'text/ellipsizeOverflow', true);
+  engine.block.setPositionX(ellipsizedText, 430);
+  engine.block.setPositionY(ellipsizedText, 350);
 
   // Export the scene to PNG
   const blob = await engine.block.export(page, { mimeType: 'image/png' });

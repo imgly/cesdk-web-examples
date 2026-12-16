@@ -22,6 +22,7 @@
  * - `'ly.img.text.alignHorizontal.inspectorBar'` - Text alignment
  * - `'ly.img.text.advanced.inspectorBar'` - Advanced text options
  * - `'ly.img.text.path.inspectorBar'` - Text on a path / circle
+ * - `'ly.img.text.highlight.inspectorBar'` - Text highlight color
  * - `'ly.img.text.background.inspectorBar'` - Text background color
  *
  * **Media:**
@@ -138,6 +139,8 @@ export function setupInspectorBar(cesdk: CreativeEditorSDK): void {
       'ly.img.separator',
       'ly.img.stroke.inspectorBar',
       'ly.img.separator',
+      'ly.img.text.highlight.inspectorBar',
+      'ly.img.separator',
       'ly.img.text.background.inspectorBar',
       'ly.img.separator',
       'ly.img.text.path.inspectorBar',
@@ -218,6 +221,7 @@ export function setupInspectorBar(cesdk: CreativeEditorSDK): void {
       'ly.img.separator',
       'ly.img.vectorEdit.bendMode.inspectorBar',
       'ly.img.vectorEdit.mirrorMode.inspectorBar',
+      'ly.img.vectorEdit.reverseDirection.inspectorBar',
       'ly.img.separator',
       'ly.img.vectorEdit.done.inspectorBar'
     ]

@@ -164,6 +164,13 @@ try {
 
   console.log(`Scene saved: ${outputPath}`);
 
+  // Write the captions as subtitle files next to the scene
+  const srt = engine.block.exportCaptions(captionTrack, 'text/srt');
+  await writeFile(join(outputDir, 'captions.srt'), srt);
+  const vtt = engine.block.exportCaptions(captionTrack, 'text/vtt');
+  await writeFile(join(outputDir, 'captions.vtt'), vtt);
+  console.log('Subtitle files saved: captions.srt, captions.vtt');
+
   console.log('');
   console.log('Add Captions guide complete.');
   console.log('Scene created with:');

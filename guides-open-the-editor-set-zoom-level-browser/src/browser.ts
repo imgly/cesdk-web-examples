@@ -176,6 +176,26 @@ class Example implements EditorPlugin {
     );
     console.log('Scene point:', scenePoint, 'Viewport point:', viewportPoint);
 
+    // Centre the camera on the page at zoom level 1.5, with an animation
+    const result = await engine.scene.setCameraView(
+      scene,
+      { centerOn: page, zoomLevel: 1.5 },
+      { animate: { duration: 0.4 } }
+    );
+    console.log('Camera move:', result);
+
+    // Read the camera, and follow every pan, zoom and resize
+    const camera = engine.scene.getCameraState(scene);
+    console.log('Scale:', camera.scale, 'Translation:', camera.translation);
+    const unsubscribeCamera = engine.scene.onCameraChanged((state) => {
+      console.log('Visible rect:', state.visibleRect);
+    });
+
+    // Read the area that the visible rect can move in, for a scrollbar
+    const scrollableRect = engine.scene.getScrollableRect(scene);
+    console.log('Scrollable rect:', scrollableRect);
+    unsubscribeCamera();
+
     // Remove both clamps
     engine.scene.setCameraZoomClamp(scene, null);
     engine.scene.setCameraPositionClamp(scene, null);

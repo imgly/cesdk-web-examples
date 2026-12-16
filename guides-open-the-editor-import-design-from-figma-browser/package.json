@@ -10,7 +10,7 @@
     "check:syntax": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@cesdk/cesdk-js": "^1.88.0",
+    "@cesdk/cesdk-js": "^1.89.0-rc.1",
     "@imgly/figma-importer": "^0.2.1"
   },
   "devDependencies": {

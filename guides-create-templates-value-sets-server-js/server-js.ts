@@ -61,6 +61,10 @@ async function main() {
     console.log(engine.variable.getString('first_name', { target: 'Default' })); // 'Ada'
     // A variable that the set has no value for shows its default.
     console.log(engine.variable.getColor('accent')); // the purple default
+    // A set tells which variables it holds its own value for.
+    const inLongNames = { target: { valueSet: longNames } };
+    console.log(engine.variable.has('first_name', inLongNames)); // true
+    console.log(engine.variable.has('accent', inLongNames)); // false
 
     // A setter without a target writes the layer that the getter reads: the active set
     // when it holds the key, else the default value.

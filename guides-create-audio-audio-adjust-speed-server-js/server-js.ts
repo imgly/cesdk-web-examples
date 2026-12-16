@@ -10,7 +10,7 @@ config();
  * Demonstrates audio playback speed adjustment in CE.SDK:
  * - Loading audio files
  * - Adjusting playback speed with setPlaybackSpeed
- * - Three speed presets: slow-motion (0.5x), normal (1.0x), and maximum (3.0x)
+ * - Three speed presets: slow-motion (0.5x), normal (1.0x), and maximum (10.0x)
  * - Understanding how speed affects duration
  */
 
@@ -52,11 +52,11 @@ try {
   const currentSpeed = engine.block.getPlaybackSpeed(normalAudioBlock);
   console.log(`Normal speed block set to: ${currentSpeed}x`);
 
-  // Maximum Speed Audio (3.0x - triple speed, reduces duration to 1/3)
+  // Maximum Speed Audio (10.0x, reduces duration to 1/10)
   const maxSpeedAudioBlock = engine.block.duplicate(audioBlock);
   engine.block.appendChild(page, maxSpeedAudioBlock);
   engine.block.setTimeOffset(maxSpeedAudioBlock, 10);
-  engine.block.setPlaybackSpeed(maxSpeedAudioBlock, 3.0);
+  engine.block.setPlaybackSpeed(maxSpeedAudioBlock, 10.0);
 
   // Log duration changes to demonstrate speed-duration relationship
   const slowDuration = engine.block.getDuration(slowAudioBlock);
@@ -65,7 +65,18 @@ try {
 
   console.log(`Slow motion (0.5x) duration: ${slowDuration.toFixed(2)}s`);
   console.log(`Normal speed (1.0x) duration: ${normalDuration.toFixed(2)}s`);
-  console.log(`Maximum speed (3.0x) duration: ${maxDuration.toFixed(2)}s`);
+  console.log(`Maximum speed (10.0x) duration: ${maxDuration.toFixed(2)}s`);
+
+  // Play an 8-second clip at normal speed, then twice as fast from 4 s on.
+  // Keyframe times are normalized over the block duration: 4 / 8 = 0.5.
+  const rampAudioBlock = engine.block.duplicate(audioBlock);
+  engine.block.appendChild(page, rampAudioBlock);
+  engine.block.setTimeOffset(rampAudioBlock, 15);
+  engine.block.setDuration(rampAudioBlock, 8);
+  engine.block.setKeyframes(rampAudioBlock, 'playback/speed', [
+    { time: 0, value: { type: 'Float', value: 1 }, easing: { type: 'Hold' } },
+    { time: 0.5, value: { type: 'Float', value: 2 }, easing: { type: 'Hold' } }
+  ]);
 
   // Remove the original audio block (we only need the duplicates)
   engine.block.destroy(audioBlock);

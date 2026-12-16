@@ -10,10 +10,10 @@
     "check:syntax": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@cesdk/cesdk-js": "^1.88.0",
-    "@cesdk/engine": "^1.88.0",
-    "@imgly/idml-importer": "^3.2.0",
-    "@imgly/pdf-importer": "^0.6.1"
+    "@cesdk/cesdk-js": "^1.89.0-rc.1",
+    "@cesdk/engine": "^1.89.0-rc.1",
+    "@imgly/idml-importer": "^3.2.1",
+    "@imgly/pdf-importer": "^0.7.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

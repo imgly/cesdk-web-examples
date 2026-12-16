@@ -139,6 +139,14 @@ async function main(): Promise<void> {
     // Turn the mode off to show every page again
     engine.editor.setSetting('features/singlePageModeEnabled', false);
 
+    // Subscribe to page changes. The callback has no payload, so read the page.
+    // The call returns a function that unsubscribes.
+    const unsubscribePageChanged = engine.scene.onCurrentPageChanged(() => {
+      const page =
+        engine.scene.getCurrentPages()[0] ?? engine.scene.getCurrentPage();
+      console.log('Current page changed:', page);
+    });
+
     // Export each page to demonstrate the result
     const outputDir = './output';
     if (!existsSync(outputDir)) {
@@ -153,6 +161,9 @@ async function main(): Promise<void> {
       writeFileSync(outputPath, buffer);
       console.log(`Exported: ${outputPath}`);
     }
+
+    // Stop listening when you no longer need the events
+    unsubscribePageChanged();
 
     console.log('Pages guide completed with a 2-page design.');
   } finally {

@@ -14,6 +14,7 @@ CreativeEditorSDK.create('#cesdk_container', config)
 
     // Load the example plugin
     await cesdk.addPlugin(new Example());
+    (window as any).guideReady = true;
   })
   .catch((error) => {
     // eslint-disable-next-line no-console
