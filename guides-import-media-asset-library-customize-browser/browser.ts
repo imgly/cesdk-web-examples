@@ -62,7 +62,7 @@ class Example implements EditorPlugin {
     // ===== Section 1: Localizing Entry Labels =====
     // Provide translations for custom entries before creating them
     // Labels appear at different navigation levels:
-    // - Entry label: shown in dock and as panel header (sources overview)
+    // - Entry label: titles the entry in a list of entries (the dock label below reuses this key)
     // - Source label: shown as section header and when navigating into a source
     // - Group label: shown when a source contains grouped assets
     cesdk.i18n.setTranslations({
@@ -175,8 +175,7 @@ class Example implements EditorPlugin {
       {
         id: 'ly.img.assetLibrary.dock',
         key: 'my-custom-assets',
-        // Dock icons use a static URL string
-        icon: 'https://img.ly/static/cesdk/guides/icon-normal-light.svg',
+        // Without its own icon, the button shows the entry's themed icon
         label: 'libraries.my-custom-assets.label',
         entries: ['my-custom-assets']
       },

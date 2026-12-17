@@ -41,6 +41,36 @@ function isTransformHeld(cesdk: CreativeEditorSDK, block: number): boolean {
   return false;
 }
 
+/**
+ * Whether the selection can be aligned or distributed, by the rules of the
+ * buttons in the inspector: the option of `ly.img.position`, the engine check,
+ * the move scope, and at least one block whose transform is not held.
+ */
+function canAlign(
+  cesdk: CreativeEditorSDK,
+  option: 'align' | 'distribute'
+): boolean {
+  if (cesdk.engine.editor.getEditMode() !== 'Transform') return false;
+  const selected = cesdk.engine.block.findAllSelected();
+  if (selected.length === 0) return false;
+  if (
+    cesdk.features.evaluate('ly.img.position').options[option].status !==
+    'available'
+  )
+    return false;
+  const engineAllows =
+    option === 'align'
+      ? cesdk.engine.block.isAlignable(selected)
+      : cesdk.engine.block.isDistributable(selected);
+  return (
+    engineAllows &&
+    selected.every((id) =>
+      cesdk.engine.block.isAllowedByScope(id, 'layer/move')
+    ) &&
+    selected.some((id) => !isTransformHeld(cesdk, id))
+  );
+}
+
 /** Whether `option` of the transform feature is available for every selected block. */
 function canTransform(
   cesdk: CreativeEditorSDK,
@@ -54,6 +84,19 @@ function canTransform(
           option
         ].status === 'available'
     );
+}
+
+function canChangeTextChain(cesdk: CreativeEditorSDK): boolean {
+  const { editor, block } = cesdk.engine;
+  if (editor.getEditMode() !== 'Transform') return false;
+  const [only, ...others] = block.findAllSelected();
+  return (
+    only !== undefined &&
+    others.length === 0 &&
+    block.getType(only) === '//ly.img.ubq/text' &&
+    !block.getString(only, 'text/designPreset') &&
+    block.isAllowedByScope(only, 'text/link')
+  );
 }
 
 /**
@@ -144,25 +187,33 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
   {
     keys: 'Escape',
     description:
-      'Finish the drawn path or leave vector editing, select the parent group or frame, or deselect',
+      'Finish the drawn path or leave vector editing, end the placement of a linked text frame, select the parent group or frame, or deselect',
     category: 'Selection',
     run: ({ cesdk }) => {
+      if (cesdk.engine.editor.getEditMode() === 'Handles') {
+        return cesdk.actions.run('gradientHandles.exit');
+      }
       if (cesdk.engine.editor.getEditMode() === 'Vector') {
         return cesdk.actions.run('vectorPath.finishPathOrExit');
       }
       const [block] = cesdk.engine.block.findAllSelected();
       if (block == null) return;
       const parent = cesdk.engine.block.getParent(block);
-      return parent != null &&
+      const deselect =
+        parent != null &&
         cesdk.engine.block.getActiveSubshape(block) == null &&
         cesdk.engine.block.getType(parent) === '//ly.img.ubq/group' &&
         cesdk.features.evaluate('ly.img.group').options.select.status !==
           'available'
-        ? cesdk.actions.run('selection.deselect')
-        : cesdk.actions.run('selection.parentOrDeselect');
+          ? 'selection.deselect'
+          : 'selection.parentOrDeselect';
+      return cesdk.actions
+        .run('text.cancelLinkPlacement')
+        .then((ended) => (ended ? undefined : cesdk.actions.run(deselect)));
     },
     scope: ['ly.img.scope.canvas'],
     when: ({ cesdk }) =>
+      cesdk.engine.editor.getEditMode() === 'Handles' ||
       cesdk.engine.editor.getEditMode() === 'Vector' ||
       (cesdk.engine.editor.getEditMode() === 'Transform' &&
         cesdk.engine.block.findAllSelected().length > 0)
@@ -174,22 +225,27 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
   // ========================================================================
 
   // #region Editing
-  // Delete / Backspace: the last drawn anchor point, or the selected anchor point, handle or segment in Vector mode,
+  // Delete / Backspace: the selected gradient stop in Handles mode, the last drawn anchor point, or the selected anchor point, handle or segment in Vector mode,
   // else the selection.
   {
     keys: 'Delete',
-    description: 'Remove the last drawn anchor point, or delete the selected anchor point, handle, segment, or elements',
+    description:
+      'Remove the last drawn anchor point, or delete the selected anchor point, handle, segment, or elements',
     category: 'Editing',
     scope: ['ly.img.scope.canvas', 'ly.img.scope.videoTimeline'],
     run: ({ cesdk }) =>
-      cesdk.engine.editor.getEditMode() === 'Vector' &&
-      (cesdk.engine.editor.hasVectorDrawPathInProgress() ||
-        cesdk.engine.editor.hasSelectedVectorNode() ||
-        cesdk.engine.editor.hasSelectedVectorControlPoint() ||
-        cesdk.engine.editor.hasSelectedVectorSegment())
-        ? cesdk.actions.run('vectorPath.deleteNodeOrPoint')
-        : cesdk.actions.run('selection.delete'),
+      cesdk.engine.editor.getEditMode() === 'Handles'
+        ? cesdk.actions.run('gradientHandles.removeSelectedStop')
+        : cesdk.engine.editor.getEditMode() === 'Vector' &&
+            (cesdk.engine.editor.hasVectorDrawPathInProgress() ||
+              cesdk.engine.editor.hasSelectedVectorNode() ||
+              cesdk.engine.editor.hasSelectedVectorControlPoint() ||
+              cesdk.engine.editor.hasSelectedVectorSegment())
+          ? cesdk.actions.run('vectorPath.deleteNodeOrPoint')
+          : cesdk.actions.run('selection.delete'),
     when: ({ cesdk }) =>
+      (cesdk.engine.editor.getEditMode() === 'Handles' &&
+        cesdk.engine.editor.getSelectedGradientStop() !== -1) ||
       (cesdk.engine.editor.getEditMode() === 'Vector' &&
         (cesdk.engine.editor.hasVectorDrawPathInProgress() ||
           cesdk.engine.editor.hasSelectedVectorNode() ||
@@ -207,18 +263,23 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
   },
   {
     keys: 'Backspace',
-    description: 'Remove the last drawn anchor point, or delete the selected anchor point, handle, segment, or elements',
+    description:
+      'Remove the last drawn anchor point, or delete the selected anchor point, handle, segment, or elements',
     category: 'Editing',
     scope: ['ly.img.scope.canvas', 'ly.img.scope.videoTimeline'],
     run: ({ cesdk }) =>
-      cesdk.engine.editor.getEditMode() === 'Vector' &&
-      (cesdk.engine.editor.hasVectorDrawPathInProgress() ||
-        cesdk.engine.editor.hasSelectedVectorNode() ||
-        cesdk.engine.editor.hasSelectedVectorControlPoint() ||
-        cesdk.engine.editor.hasSelectedVectorSegment())
-        ? cesdk.actions.run('vectorPath.deleteNodeOrPoint')
-        : cesdk.actions.run('selection.delete'),
+      cesdk.engine.editor.getEditMode() === 'Handles'
+        ? cesdk.actions.run('gradientHandles.removeSelectedStop')
+        : cesdk.engine.editor.getEditMode() === 'Vector' &&
+            (cesdk.engine.editor.hasVectorDrawPathInProgress() ||
+              cesdk.engine.editor.hasSelectedVectorNode() ||
+              cesdk.engine.editor.hasSelectedVectorControlPoint() ||
+              cesdk.engine.editor.hasSelectedVectorSegment())
+          ? cesdk.actions.run('vectorPath.deleteNodeOrPoint')
+          : cesdk.actions.run('selection.delete'),
     when: ({ cesdk }) =>
+      (cesdk.engine.editor.getEditMode() === 'Handles' &&
+        cesdk.engine.editor.getSelectedGradientStop() !== -1) ||
       (cesdk.engine.editor.getEditMode() === 'Vector' &&
         (cesdk.engine.editor.hasVectorDrawPathInProgress() ||
           cesdk.engine.editor.hasSelectedVectorNode() ||
@@ -266,6 +327,22 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
     when: ({ cesdk }) =>
       cesdk.engine.editor.getEditMode() === 'Transform' &&
       cesdk.engine.block.findAllSelected().length > 0
+  },
+  {
+    keys: 'Mod+Alt+Enter',
+    description: 'Add a linked text block',
+    category: 'Editing',
+    run: 'text.addLinkedBlock',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canChangeTextChain(cesdk)
+  },
+  {
+    keys: 'Mod+Alt+Backspace',
+    description: 'Remove the link after this text block',
+    category: 'Editing',
+    run: 'text.unlinkAfter',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canChangeTextChain(cesdk)
   },
   {
     keys: 'Mod+Shift+a',
@@ -569,6 +646,75 @@ export const usAnsiCatalog: KeyboardShortcut[] = [
           cesdk.engine.block.isAllowedByScope(id, 'layer/move')
       );
     }
+  },
+  // #endregion
+
+  // #region Align
+  // The letters of Figma and Penpot. Alt+letter matches on the physical key, so
+  // the character that macOS Option types does not stop it.
+  {
+    keys: 'Alt+a',
+    description: 'Align the selection left',
+    category: 'Align',
+    run: 'selection.alignLeft',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+h',
+    description: 'Align the selection to the horizontal center',
+    category: 'Align',
+    run: 'selection.alignHorizontalCenter',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+d',
+    description: 'Align the selection right',
+    category: 'Align',
+    run: 'selection.alignRight',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+w',
+    description: 'Align the selection to the top',
+    category: 'Align',
+    run: 'selection.alignTop',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+v',
+    description: 'Align the selection to the vertical center',
+    category: 'Align',
+    run: 'selection.alignVerticalCenter',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+s',
+    description: 'Align the selection to the bottom',
+    category: 'Align',
+    run: 'selection.alignBottom',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'align')
+  },
+  {
+    keys: 'Alt+Shift+h',
+    description: 'Distribute the selection horizontally',
+    category: 'Align',
+    run: 'selection.distributeHorizontally',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'distribute')
+  },
+  {
+    keys: 'Alt+Shift+v',
+    description: 'Distribute the selection vertically',
+    category: 'Align',
+    run: 'selection.distributeVertically',
+    scope: ['ly.img.scope.canvas'],
+    when: ({ cesdk }) => canAlign(cesdk, 'distribute')
   },
   // #endregion
 

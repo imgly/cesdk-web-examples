@@ -673,6 +673,12 @@ class Example implements EditorPlugin {
         bottom: 40
       }
     });
+
+    // The handles edit the gradient fill of the one selected block.
+    engine.block.select(linearVerticalBlock);
+    engine.editor.setEditHandleTarget(linearVertical);
+    engine.editor.setSelectedGradientStop(0);
+    console.log(engine.editor.getEditHandleTarget() === linearVertical); // true
   }
 }
 

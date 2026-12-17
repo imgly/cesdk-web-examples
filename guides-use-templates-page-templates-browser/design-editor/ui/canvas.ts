@@ -92,10 +92,8 @@ export function setupCanvas(cesdk: CreativeEditorSDK): void {
   );
   // #endregion
 
-  // ============================================================================
-  // CANVAS MENU - TEXT MODE
-  // Context menu when editing text content
-  // ============================================================================
+  // CANVAS MENU - VECTOR MODE
+  // Context menu when editing vector paths
 
   // #region Canvas Menu - Vector Mode
   cesdk.ui.setComponentOrder(
@@ -124,6 +122,8 @@ export function setupCanvas(cesdk: CreativeEditorSDK): void {
       'ly.img.text.list.ordered.canvasMenu',
       'ly.img.separator',
       'ly.img.text.variables.canvasMenu',
+      'ly.img.separator',
+      'ly.img.text.highlight.canvasMenu',
       'ly.img.separator',
       'ly.img.text.paste.canvasMenu'
     ]

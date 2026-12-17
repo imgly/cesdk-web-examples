@@ -96,6 +96,13 @@ class Example implements EditorPlugin {
     );
     console.log("Letter spacing:", letterSpacing);
 
+    // Widen all glyphs by 20%, then compress the first 8 characters
+    engine.block.setTextHorizontalScale(textLetterSpacing, 1.2);
+    engine.block.setTextHorizontalScale(textLetterSpacing, 0.8, 0, 8);
+    const horizontalScales =
+      engine.block.getTextHorizontalScales(textLetterSpacing);
+    console.log("Horizontal scales:", horizontalScales); // [0.8, 1.2]
+
     // Text block 2: Line Height Demo
     const textLineHeight = engine.block.create("text");
     engine.block.appendChild(page, textLineHeight);

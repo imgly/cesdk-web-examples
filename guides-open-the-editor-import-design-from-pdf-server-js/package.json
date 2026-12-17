@@ -9,8 +9,8 @@
     "check:syntax": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@cesdk/node": "^1.88.0",
-    "@imgly/pdf-importer": "^0.6.1",
+    "@cesdk/node": "^1.89.0-rc.2",
+    "@imgly/pdf-importer": "^0.7.0",
     "dotenv": "^16.0.0"
   },
   "devDependencies": {

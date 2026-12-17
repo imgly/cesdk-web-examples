@@ -28,7 +28,7 @@ const PPTX_MIME_TYPE =
 
 // Sample presentations from the PowerPoint Template Import starter kit.
 const SAMPLE_BASE_URL =
-  'https://staticimgly.com/imgly/cesdk-web-examples-data/1.88.0/starterkit-pptx-template-import/cases/pptx-template-import';
+  'https://staticimgly.com/imgly/cesdk-web-examples-data/1.89.0-rc.2/starterkit-pptx-template-import/cases/pptx-template-import';
 
 const SAMPLE_PRESENTATIONS: AssetResult[] = [
   {

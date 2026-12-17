@@ -157,6 +157,21 @@ class Example implements EditorPlugin {
           },
           {
             id: 'ly.img.action.navigationBar',
+            key: 'export-tagged',
+            label: 'Tagged',
+            icon: '@imgly/Download',
+            onClick: async () => {
+              const scene = engine.scene.get()!;
+              // Write a structure tree that gives screen readers the reading order
+              const pdfBlob = await engine.block.export(scene, {
+                mimeType: 'application/pdf',
+                exportPdfWithTags: true
+              });
+              await cesdk.utils.downloadFile(pdfBlob, 'application/pdf');
+            }
+          },
+          {
+            id: 'ly.img.action.navigationBar',
             key: 'export-a4',
             label: 'A4 @ 300 DPI',
             icon: '@imgly/Download',

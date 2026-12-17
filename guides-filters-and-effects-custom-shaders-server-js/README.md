@@ -1,6 +1,6 @@
 # Custom GLSL shaders in native Node.js
 
-Draft example for a runtime-shader-enabled `@cesdk/node-native` build and a supported GPU. The WebAssembly `@cesdk/node` package runs custom shaders in its CPU renderer, which has no integer shift or integer modulo. Node.js 22 or newer is required.
+Draft example for the native engine of `@cesdk/node` on a supported GPU. It passes `engine: 'native'`, so initialization fails instead of starting the WASM engine. The WASM engine runs custom shaders in its CPU renderer, which has no integer shift or integer modulo. Node.js 22 or newer is required.
 
 ```sh
 npm install

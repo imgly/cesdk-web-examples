@@ -11,9 +11,9 @@
     "check:syntax": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@cesdk/cesdk-js": "^1.88.0",
-    "@cesdk/engine": "^1.88.0",
-    "@imgly/plugin-cutout-library-web": "^1.88.0"
+    "@cesdk/cesdk-js": "^1.89.0-rc.2",
+    "@cesdk/engine": "^1.89.0-rc.2",
+    "@imgly/plugin-cutout-library-web": "^1.89.0-rc.2"
   },
   "devDependencies": {
     "typescript": "^6.0.0",
