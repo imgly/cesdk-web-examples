@@ -150,6 +150,11 @@ class Example implements EditorPlugin {
     // engine.editor.deleteVectorNode();
     engine.editor.setVectorEditAddMode(false);
 
+    // Reverse the direction of the selected paths, or of every path when
+    // nothing is selected. The points of the star stay, and its closed
+    // path keeps its start point. A dashed stroke would now run the other way.
+    engine.editor.reverseVectorPathDirection();
+
     // Draw mode is the pen tool. A click places an anchor point, a
     // click-drag places a smooth one, and a click on the anchor point at
     // the other end closes the path. Here the star is edited, so a new

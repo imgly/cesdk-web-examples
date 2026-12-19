@@ -212,6 +212,18 @@ class Example implements EditorPlugin {
       console.log('Added fade-in animation to first caption');
     }
 
+    // Name the language of the track and write it as a subtitle file
+    if (captionBlocks.length > 0) {
+      engine.block.setString(captionBlocks[0], 'caption/languageTag', 'en');
+    }
+    const srt = engine.block.exportCaptions(captionTrack, 'text/srt');
+    const vtt = engine.block.exportCaptions(captionTrack, 'text/vtt');
+    // eslint-disable-next-line no-console
+    console.log('SRT file:', srt, 'WebVTT file:', vtt);
+
+    // Uncomment to keep the captions out of the video, so viewers can turn them off
+    // engine.block.setIncludedInExport(captionTrack, false);
+
     // Select the first caption to show it in the inspector
     if (captionBlocks.length > 0) {
       engine.block.select(captionBlocks[0]);

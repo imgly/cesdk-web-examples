@@ -144,6 +144,12 @@ async function main(): Promise<void> {
     engine.block.resizeContentAware([outside, inside], 215.9, 139.7);
     const titleOwner = engine.block.getOwningPageSlice(title);
     console.log('The title stays on the front:', titleOwner === front);
+    // Pass the size of one panel: the height of US Letter. Each panel keeps its width, so the flap stays narrower.
+    engine.block.resizePageSlicesContentAware([leafletOutside, leafletInside], {
+      height: 215.9
+    });
+    const [flap] = engine.block.getPageSlices(leafletOutside);
+    console.log('The flap keeps its width:', engine.block.getWidth(flap));
 
     const outputDir = './output';
     if (!existsSync(outputDir)) {

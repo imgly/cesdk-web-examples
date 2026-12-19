@@ -6,12 +6,11 @@
   "scripts": {
     "dev": "tsx server-js.ts",
     "build": "tsc --noEmit",
-    "check:syntax": "tsc --project tsconfig.json --noEmit",
-    "postinstall": "node -e \"const fs=require('node:fs');const p='../shared/scripts/generate-local-tsconfig.mjs';if(fs.existsSync(p)){const r=require('node:child_process').spawnSync(process.execPath,[p],{stdio:'inherit'});process.exit(r.status??1)}else{fs.writeFileSync('tsconfig.local.json','{}\\n')}\""
+    "check:syntax": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
-    "dotenv": "^16.0.0",
-    "@cesdk/node-native": "^1.88.0"
+    "@cesdk/node": "^1.89.0-rc.3",
+    "dotenv": "^16.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

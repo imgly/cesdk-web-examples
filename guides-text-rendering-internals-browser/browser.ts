@@ -89,6 +89,7 @@ export function getDesignUnitsPerPoint(designUnit: DesignUnit): number {
  * lineHeight = fontSize × (ascender + |descender| + lineGap) / unitsPerEm × designUnitsPerPoint
  * The font's line gap is distributed as half-leading above and below the line,
  * matching the engine's default behavior ('features/fontLineGapEnabled' = true).
+ * A scene with 'scene/lineHeightRelativeToFontSize' = true uses fontSize × lineHeight instead.
  */
 export function calculateLineMetrics(
   fontMetrics: FontMetrics,

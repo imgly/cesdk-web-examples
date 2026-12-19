@@ -108,7 +108,9 @@ export function configureEditor(cesdk: CreativeEditorSDK) {
     [
       'ly.img.text.color.canvasMenu',
       'ly.img.text.underline.canvasMenu',
-      'ly.img.text.strikethrough.canvasMenu'
+      'ly.img.text.strikethrough.canvasMenu',
+      'ly.img.separator',
+      'ly.img.text.highlight.canvasMenu'
     ]
   );
 }

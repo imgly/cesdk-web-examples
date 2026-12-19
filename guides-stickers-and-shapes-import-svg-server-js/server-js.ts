@@ -25,6 +25,25 @@ const badgeSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="24
     stroke-dasharray="12 6" stroke-linecap="round"/>
 </svg>`;
 
+// A cross that spins with CSS, a dot that pulses with SMIL,
+// and a button whose animation starts on a click. The import plays it from the start.
+const spinnerSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <style>
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    #cross { transform-origin: 60px 60px; animation: spin 2s linear infinite; }
+  </style>
+  <g id="cross">
+    <rect x="54" y="10" width="12" height="100" rx="6" fill="#118ab2"/>
+    <rect x="10" y="54" width="100" height="12" rx="6" fill="#118ab2"/>
+  </g>
+  <circle id="dot" cx="60" cy="60" r="14" fill="#ef476f">
+    <animate attributeName="opacity" values="1;0.2;1" dur="1s" repeatCount="indefinite"/>
+  </circle>
+  <rect id="button" x="100" y="100" width="16" height="16" fill="#06d6a0">
+    <animate attributeName="opacity" to="0" dur="1s" begin="click"/>
+  </rect>
+</svg>`;
+
 try {
   engine.scene.create('VerticalStack', {
     page: { size: { width: 800, height: 600 } }
@@ -88,6 +107,12 @@ try {
       throw error;
     }
   }
+
+  const spinner = engine.block.createFromSVG(spinnerSVG);
+  engine.block.appendChild(page, spinner);
+
+  // The import sets no looping. Loop the page to repeat the spin and the pulse.
+  engine.block.setLooping(page, true);
 
   const outputDir = './output';
   if (!existsSync(outputDir)) {

@@ -78,6 +78,12 @@ class Example implements EditorPlugin {
     console.log(engine.editor.getSetting('features/fontLineGapEnabled')); // true
     engine.editor.setSetting('features/fontLineGapEnabled', false);
 
+    // A line height of 1.0 makes each line one font size tall in new scenes, as in CSS and Figma.
+    console.log(
+      engine.editor.getSetting('features/lineHeightRelativeToFontSize')
+    ); // false
+    engine.editor.setSetting('features/lineHeightRelativeToFontSize', true);
+
     // Clicks, taps, hover and marquee selection pass over a block with a locked transform.
     engine.editor.setSetting(
       'features/transformLockedClickThroughEnabled',

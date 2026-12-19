@@ -27,6 +27,62 @@ export async function bindVideoInput(
   return fill;
 }
 
+export function attachTint(engine: CreativeEngine, effect: number): void {
+  engine.block.registerCustomShaderProgram('example/tint', {
+    passes: [
+      {
+        name: 'Image',
+        source: `void mainImage(out vec4 color, in vec2 fragCoord) {
+  vec4 image = texture(iChannel0, fragCoord / iResolution.xy);
+  vec3 tinted = mode == 0 ? image.rgb * tint.rgb : mix(image.rgb, tint.rgb, 0.5);
+  color = vec4(mix(image.rgb, tinted, strength), image.a);
+}`,
+        channels: [{ source: 'effect-input' }]
+      }
+    ],
+    parameters: [
+      {
+        name: 'strength',
+        type: 'float',
+        label: { en: 'Strength', de: 'Stärke' },
+        defaultValue: 0.5,
+        minimum: 0,
+        maximum: 1
+      },
+      {
+        name: 'mode',
+        type: 'enum',
+        label: { en: 'Mode', de: 'Modus' },
+        options: [
+          {
+            value: 'multiply',
+            label: { en: 'Multiply', de: 'Multiplizieren' }
+          },
+          { value: 'mix', label: { en: 'Mix', de: 'Mischen' } }
+        ],
+        defaultValue: 'multiply'
+      },
+      {
+        name: 'tint',
+        type: 'color',
+        label: { en: 'Tint', de: 'Farbton' },
+        defaultValue: { r: 1, g: 0.6, b: 0.2, a: 1 }
+      }
+    ]
+  });
+  engine.block.setCustomShaderProgram(effect, 'example/tint');
+  engine.block.setFloat(
+    effect,
+    'effect/custom_shader/parameter/float/strength',
+    0.8
+  );
+  engine.block.setEnum(
+    effect,
+    'effect/custom_shader/parameter/enum/mode',
+    'mix'
+  );
+}
+
 export async function renderAt(
   engine: CreativeEngine,
   page: number,

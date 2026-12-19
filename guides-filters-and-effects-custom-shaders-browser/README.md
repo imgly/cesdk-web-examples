@@ -105,7 +105,7 @@ channels: [
 ];
 ```
 
-The engine renders both clips into one region and supplies them through these channels. `iProgress` holds the eased progress from 0 to 1, and `iTime` and `iLocalTime` count the seconds since the transition started. A transition runs each frame without state: it accepts only empty, `currentPass` and transition channels. An effect cannot read the transition channels. `shaders/scratch-transition.glsl` tears three claw scratches with dark, ragged edges into the outgoing clip and widens them until the incoming clip fills the frame.
+The engine renders both clips into one region and supplies them through these channels. `iProgress` holds the eased progress from 0 to 1, and `iTime` and `iLocalTime` count the seconds since the transition started. A transition runs each frame without state: it accepts empty, `currentPass`, `input` and transition channels. An `input` channel reads an image fill that `setCustomShaderInputs` binds to the transition, such as the matte of a luma wipe. An effect cannot read the transition channels. `shaders/scratch-transition.glsl` tears three claw scratches with dark, ragged edges into the outgoing clip and widens them until the incoming clip fills the frame.
 
 ## Canonical sources and licenses
 

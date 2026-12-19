@@ -10,7 +10,7 @@
     "check:syntax": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@cesdk/node": "^1.88.0",
+    "@cesdk/node": "^1.89.0-rc.3",
     "dotenv": "^16.0.0"
   },
   "devDependencies": {

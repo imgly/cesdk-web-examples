@@ -29,7 +29,7 @@ const PDF_SOURCE_ID = 'pdf-files';
 
 // Sample documents from the PDF Template Import starter kit.
 const SAMPLE_BASE_URL =
-  'https://staticimgly.com/imgly/cesdk-web-examples-data/1.88.0/starterkit-pdf-template-import/cases/pdf-template-import';
+  'https://staticimgly.com/imgly/cesdk-web-examples-data/1.89.0-rc.3/starterkit-pdf-template-import/cases/pdf-template-import';
 
 const SAMPLE_DOCUMENTS: AssetResult[] = [
   {

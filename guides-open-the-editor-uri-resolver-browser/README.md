@@ -8,6 +8,7 @@ This example demonstrates how to customize URI resolution in CE.SDK for the brow
 - Testing resolution with `getAbsoluteURI()`
 - Implementing custom URI resolvers
 - Adding authentication tokens to asset URIs
+- Resolving URIs asynchronously with `setURIResolverAsync()`
 - Path transformation for different environments
 - Security policy enforcement
 - Removing custom resolvers

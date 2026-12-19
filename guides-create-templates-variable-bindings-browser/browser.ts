@@ -32,6 +32,7 @@ import packageJson from './package.json';
  * - Binding block properties to variables
  * - Changing a variable to update every bound property
  * - Reading and removing bindings
+ * - Binding the opacity of a color apart from the color
  * - Renaming variables and the name rules
  * - The Variables panel in the editor
  */
@@ -217,6 +218,41 @@ class Example implements EditorPlugin {
     console.log(engine.block.getFloat(cardShape, 'shape/rect/cornerRadiusBL')); // 24
     console.log(engine.block.getFloat(cardShape, 'shape/rect/cornerRadiusTL')); // 60
 
+    // The alpha of each color is a number property of its own
+    console.log(
+      engine.block.getBindableVariableType(cardFill, 'fill/color/value/alpha')
+    ); // 'Number'
+    // While 'accent' sets the whole color, the alpha reads 'accent' too
+    console.log(
+      engine.block.getVariableBinding(cardFill, 'fill/color/value/alpha')
+    ); // 'accent'
+
+    // The color follows 'accent', and the opacity follows 'cardOpacity'
+    engine.variable.setNumber('cardOpacity', 0.8);
+    engine.block.setVariableBinding(
+      cardFill,
+      'fill/color/value/alpha',
+      'cardOpacity'
+    );
+    console.log(engine.block.getColor(cardFill, 'fill/color/value'));
+    // { r: 0.05, g: 0.55, b: 0.55, a: 0.8 }
+    console.log(engine.block.findAllVariableBindings(cardFill));
+    // ['fill/color/value', 'fill/color/value/alpha']
+
+    // The color stays bound, and the fill keeps 0.8 as its own opacity
+    engine.block.removeVariableBinding(cardFill, 'fill/color/value/alpha');
+    engine.block.setFloat(cardFill, 'fill/color/value/alpha', 0.6);
+    console.log(engine.block.getVariableBinding(cardFill, 'fill/color/value')); // 'accent'
+    console.log(engine.block.getFloat(cardFill, 'fill/color/value/alpha')); // 0.6
+
+    // With the alpha bound to 'accent', 'accent' sets the whole color again
+    engine.block.setVariableBinding(
+      cardFill,
+      'fill/color/value/alpha',
+      'accent'
+    );
+    console.log(engine.block.getFloat(cardFill, 'fill/color/value/alpha')); // 1
+
     // Bindings and {{tokens}} in text follow the new name
     engine.variable.rename('accent', 'brand/accent');
     engine.variable.rename('title', 'campaign/title');
@@ -234,6 +270,28 @@ class Example implements EditorPlugin {
         }
       }
     }
+
+    // Each binding and each {{token}} of a variable, with the blocks that show it
+    for (const use of engine.variable.findAllUses({
+      variable: 'brand/accent'
+    })) {
+      console.log(use.kind, use.property, use.designBlocks);
+      // 'Binding' 'fill/color/value' [card]
+    }
+
+    // The uses that take a color move to the new variable
+    engine.variable.setColor('brand/primary', {
+      r: 0.93,
+      g: 0.35,
+      b: 0.2,
+      a: 1
+    });
+    engine.variable.moveUses('brand/accent', 'brand/primary');
+    console.log(engine.block.getVariableBinding(cardFill, 'fill/color/value')); // 'brand/primary'
+
+    // The card keeps the color it shows and no longer follows the variable
+    engine.variable.detachUses('brand/primary');
+    console.log(engine.block.getVariableBinding(cardFill, 'fill/color/value')); // null
 
     try {
       // A color variable has no number value

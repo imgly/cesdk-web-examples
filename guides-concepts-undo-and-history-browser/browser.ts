@@ -188,6 +188,26 @@ class Example implements EditorPlugin {
     // Reset block position to its original location
     engine.block.setPositionX(block, 140);
 
+    // Group several edits into one undo step
+    engine.editor.beginUndoTransaction();
+    try {
+      engine.block.setPositionX(block, 190);
+      engine.block.setWidth(block, 300);
+      engine.editor.addUndoStep();
+    } finally {
+      // Always close the transaction, also when an edit throws
+      engine.editor.endUndoTransaction();
+    }
+
+    // One undo reverts both edits
+    engine.editor.undo();
+    console.log(
+      'After undoing the transaction - x:',
+      engine.block.getPositionX(block),
+      'width:',
+      engine.block.getWidth(block)
+    );
+
     // Add instruction text at the end (after all demo operations)
     const instructionText = engine.block.create('text');
     engine.block.setPositionX(instructionText, 50);
