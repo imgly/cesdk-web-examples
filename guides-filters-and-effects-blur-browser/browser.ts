@@ -119,6 +119,11 @@ class BlurPlugin implements EditorPlugin {
     console.log('Blur now enabled:', nowEnabled);
     engine.block.setBlurEnabled(imageBlock, true);
 
+    // The handles edit the blur of the one selected block.
+    engine.block.select(imageBlock);
+    engine.editor.setEditHandleTarget(blur);
+    console.log(engine.editor.getEditMode()); // 'Handles'
+
     // A uniform blur in Block mode blurs the whole block, its stroke included,
     // and spreads past its frame
     const badge = engine.block.create('graphic');

@@ -13,6 +13,7 @@ import {
   StickerAssetSource,
   TextAssetSource,
   TextComponentAssetSource,
+  TransitionsAssetSource,
   TypefaceAssetSource,
   UploadAssetSources,
   VectorShapeAssetSource
@@ -45,6 +46,8 @@ class Example implements EditorPlugin {
     // Add asset source plugins
     await cesdk.addPlugin(new BlurAssetSource());
     await cesdk.addPlugin(new CaptionPresetsAssetSource());
+    // The engine lists no transition presets until this plugin loads them.
+    await cesdk.addPlugin(new TransitionsAssetSource());
     await cesdk.addPlugin(new ImageColorsAssetSource());
     await cesdk.addPlugin(new ColorPaletteAssetSource());
     await cesdk.addPlugin(new CropPresetsAssetSource());
@@ -182,6 +185,91 @@ class Example implements EditorPlugin {
       b: 1,
       a: 1
     });
+
+    // A preset names its transition type in meta.type. The values in
+    // payload.properties are written to the transition on each apply.
+    engine.asset.addAssetToSource('ly.img.transitions', {
+      id: 'example.push-up',
+      label: { en: 'Push Up' },
+      meta: { type: 'push' },
+      payload: {
+        properties: [
+          {
+            property: 'transition/push/direction',
+            type: 'Enum',
+            value: 'Up',
+            defaultValue: 'Up',
+            options: ['Left', 'Right', 'Up', 'Down']
+          }
+        ]
+      }
+    });
+
+    // A custom-shader preset carries its program as JSON in
+    // meta.shaderProgram. The preset ID is the program ID.
+    const diagonalWipe = {
+      passes: [
+        {
+          name: 'Image',
+          source: `void mainImage(out vec4 color, in vec2 fragCoord) {
+  vec2 uv = fragCoord / iResolution.xy;
+  float edge = (uv.x + uv.y) * 0.5;
+  float front = iProgress * (1.0 + 2.0 * softness) - softness;
+  float amount = smoothstep(edge - softness, edge + softness, front);
+  color = mix(texture(iChannel0, uv), texture(iChannel1, uv), amount);
+}`,
+          channels: [
+            { source: 'transition-outgoing' },
+            { source: 'transition-incoming' }
+          ]
+        }
+      ],
+      parameters: [
+        {
+          name: 'softness',
+          type: 'float',
+          label: { en: 'Softness' },
+          defaultValue: 0.1,
+          minimum: 0.01,
+          maximum: 0.5
+        }
+      ]
+    };
+    engine.asset.addAssetToSource('ly.img.transitions', {
+      id: 'example.diagonal-wipe',
+      label: { en: 'Diagonal Wipe' },
+      meta: {
+        type: 'custom-shader',
+        shaderProgram: JSON.stringify(diagonalWipe)
+      },
+      payload: {
+        properties: [
+          {
+            property: 'transition/custom-shader/parameter/float/softness',
+            type: 'Float',
+            value: 0.25,
+            defaultValue: 0.25,
+            min: 0.01,
+            max: 0.5,
+            step: 0.01
+          }
+        ]
+      }
+    });
+
+    // Applying a preset to a clip replaces its transition. The first apply
+    // of a custom-shader preset registers its program in the scene.
+    const preset = await engine.asset.fetchAsset(
+      'ly.img.transitions',
+      'example.diagonal-wipe'
+    );
+    if (preset != null) {
+      await engine.asset.applyToBlock('ly.img.transitions', preset, clipB);
+    }
+
+    // Removing a preset hides it from the library. Transitions that were
+    // created from it stay on their clips.
+    engine.asset.removeAssetFromSource('ly.img.transitions', 'example.push-up');
 
     // Fit the page duration to the reflowed sequence
     const lastClip = clips[clips.length - 1];

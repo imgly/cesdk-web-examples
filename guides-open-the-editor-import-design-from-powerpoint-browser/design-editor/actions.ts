@@ -105,7 +105,6 @@ export function setupActions(cesdk: CreativeEditorSDK): void {
       URL.revokeObjectURL(blobURL);
     }
 
-    // Reset zoom to show the first page after import
     await cesdk.actions.run('zoom.toPage', { page: 'first' });
   });
   // #endregion

@@ -139,6 +139,11 @@ class LocalizationExample implements EditorPlugin {
     const availableLocales = cesdk.i18n.listLocales();
     console.log('Building language selector with locales:', availableLocales);
 
+    // Follow each switch, for example to update text the app shows itself
+    const stopFollowingTheLocale = cesdk.i18n.onLocaleChange((locale) => {
+      console.log(`The editor is in ${locale} now`);
+    });
+
     // Simulate dynamic language switching
     const switchLanguage = (locale: string) => {
       cesdk.i18n.setLocale(locale);
@@ -149,6 +154,7 @@ class LocalizationExample implements EditorPlugin {
     switchLanguage('en');
     switchLanguage('de');
     switchLanguage('fr');
+    stopFollowingTheLocale();
 
     // Simulate loading translations from external source
     const loadExternalTranslations = async () => {

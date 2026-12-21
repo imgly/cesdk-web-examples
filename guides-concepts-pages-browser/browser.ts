@@ -148,6 +148,14 @@ class Example implements EditorPlugin {
     // Turn the mode off to show every page again
     engine.editor.setSetting('features/singlePageModeEnabled', false);
 
+    // Subscribe to page changes. The callback has no payload, so read the page.
+    // The call returns a function that unsubscribes. This example keeps listening.
+    engine.scene.onCurrentPageChanged(() => {
+      const page =
+        engine.scene.getCurrentPages()[0] ?? engine.scene.getCurrentPage();
+      console.log('Current page changed:', page);
+    });
+
     // Select the first page and zoom to fit
     engine.block.select(firstPage);
     engine.scene.enableZoomAutoFit(firstPage, 'Both');

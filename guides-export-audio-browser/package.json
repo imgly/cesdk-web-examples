@@ -13,8 +13,8 @@
     "test": "exit 0"
   },
   "dependencies": {
-    "@cesdk/cesdk-js": "^1.88.0",
-    "@cesdk/engine": "^1.88.0"
+    "@cesdk/cesdk-js": "^1.89.0",
+    "@cesdk/engine": "^1.89.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

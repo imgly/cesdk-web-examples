@@ -74,6 +74,9 @@ export function setupSettings(engine: CreativeEngine): void {
 
   // Press and hold an image, then drag it onto another image to exchange the two.
   engine.editor.setSetting('dragToSwapFills/enabled', true);
+
+  // Show the controls of linked text blocks on the canvas.
+  engine.editor.setSetting('linkedText/showControls', true);
   // #endregion
 
   // ============================================================================

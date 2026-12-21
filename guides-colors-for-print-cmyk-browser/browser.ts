@@ -2,6 +2,7 @@ import type {
   CMYKColor,
   EditorPlugin,
   EditorPluginContext,
+  GrayColor,
   RGBAColor
 } from '@cesdk/cesdk-js';
 import {
@@ -294,10 +295,28 @@ class Example implements EditorPlugin {
       { color: { c: 0.0, m: 0.0, y: 1.0, k: 0.0, tint: 1.0 }, stop: 1 }
     ]);
 
+    // Example 12: Use a Gray color. It has a gray value and a tint, and no alpha.
+    const gray: GrayColor = { gray: 0.4, tint: 1.0 };
+    const { fill: grayFill } = createColorBlock(730, 390, 50, 150);
+    engine.block.setColor(grayFill, 'fill/color/value', gray);
+
+    // Convert an sRGB color to Gray, and a Gray color to sRGB
+    const convertedGray = engine.editor.convertColorToColorSpace(
+      rgbBlue,
+      'Gray'
+    );
+    // eslint-disable-next-line no-console
+    console.log('RGB to Gray conversion:', convertedGray);
+    const grayAsRgb = engine.editor.convertColorToColorSpace(gray, 'sRGB');
+    // eslint-disable-next-line no-console
+    console.log('Gray to RGB conversion:', grayAsRgb);
+
     engine.editor.setSoftProofColorSpace('CMYK');
     engine.editor.setSoftProofEnabled(true);
 
     engine.editor.setSoftProofColorSpace('RGB');
+
+    engine.editor.setSoftProofColorSpace('Gray');
 
     engine.editor.setSoftProofEnabled(false);
 

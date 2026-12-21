@@ -268,9 +268,9 @@ class Example implements EditorPlugin {
     console.log('Graphic included in export:', inExport);
 
     // Control clipping behavior
-    engine.block.setClipped(graphic, false);
-    const isClipped = engine.block.isClipped(graphic);
-    console.log('Graphic is clipped:', isClipped);
+    engine.block.setClipped(page, true);
+    const isClipped = engine.block.isClipped(page);
+    console.log('Page is clipped:', isClipped);
 
     // Query block state - indicates loading status
     const graphicState = engine.block.getState(graphic);

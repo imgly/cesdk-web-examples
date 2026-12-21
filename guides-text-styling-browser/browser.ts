@@ -112,9 +112,6 @@ class Example implements EditorPlugin {
       2,
     );
 
-    // A fully transparent color removes the background again:
-    // engine.block.setTextBackgroundColor(text, { r: 0, g: 0, b: 0, a: 0 }, 0, 2);
-
     // Query the unique background colors in the text
     const backgroundColors = engine.block.getTextBackgroundColors(text);
     console.log("Text background colors:", backgroundColors);
@@ -125,6 +122,14 @@ class Example implements EditorPlugin {
     engine.block.setFloat(text, "text/backgroundPadding/top", 2);
     engine.block.setFloat(text, "text/backgroundPadding/bottom", 2);
     engine.block.setFloat(text, "text/backgroundCornerRadius", 4);
+
+    // The range keeps its yellow color while its background is off.
+    engine.block.setTextBackgroundColorEnabled(text, false, 0, 2);
+    console.log(engine.block.getTextBackgroundColorEnabled(text, 0, 2)); // [false]
+
+    // Turning the background on again restores the yellow color.
+    engine.block.setTextBackgroundColorEnabled(text, true, 0, 2);
+    console.log(engine.block.getTextBackgroundColorEnabled(text, 0, 2)); // [true]
 
     // Enable and configure text background
     engine.block.setBool(text, "backgroundColor/enabled", true);
@@ -200,6 +205,30 @@ class Example implements EditorPlugin {
     const length = engine.block.getString(text, "text/text").length;
     engine.block.setTextBaselineShift(text, 100, length - 1, length);
     console.log(engine.block.getTextBaselineShifts(text)); // [0, 100]
+
+    // Give a second text block a linear gradient fill
+    const gradientText = engine.block.create("text");
+    engine.block.appendChild(page, gradientText);
+    engine.block.setPositionX(gradientText, 100);
+    engine.block.setPositionY(gradientText, 350);
+    engine.block.replaceText(gradientText, "Gradient");
+    engine.block.setTextFontSize(gradientText, 96);
+    const gradient = engine.block.createFill("gradient/linear");
+    engine.block.setGradientColorStops(gradient, "fill/gradient/colors", [
+      { color: { r: 1.0, g: 0.4, b: 0.0, a: 1.0 }, stop: 0 },
+      { color: { r: 0.6, g: 0.0, b: 1.0, a: 1.0 }, stop: 1 },
+    ]);
+    // setFill() replaces the run colors; a later ranged setTextColor() wins on its range
+    engine.block.setFill(gradientText, gradient);
+
+    // An image fill covers the text frame by default
+    const image = engine.block.createFill("image");
+    engine.block.setString(
+      image,
+      "fill/image/imageFileURI",
+      "https://img.ly/static/ubq_samples/sample_1.jpg",
+    );
+    // engine.block.setFill(gradientText, image);
 
     // Zoom to show the text block
     engine.scene.zoomToBlock(text, { padding: 40 });

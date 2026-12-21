@@ -53,11 +53,11 @@ async function main() {
     engine.actions.register('selection.delete', () => {
       const selected = engine.block.findAllSelected();
       selected.forEach((id) => engine.block.setVisible(id, false));
-      return selected.length;
+      return selected.length > 0;
     });
 
     const hidden = await engine.actions.run('selection.delete');
-    console.log('Hidden blocks:', hidden); // 1
+    console.log('Hidden:', hidden); // true
 
     // Register the engine's delete again to restore it
     engine.actions.register('selection.delete', deleteSelection);

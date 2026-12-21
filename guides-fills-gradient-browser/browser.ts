@@ -395,6 +395,16 @@ class Example implements EditorPlugin {
       0.5
     );
 
+    // A quarter turn: the first color stop starts at the bottom (6 o'clock)
+    const conicalQuarterTurn = engine.block.createFill('gradient/conical');
+    engine.block.setFloat(
+      conicalQuarterTurn,
+      'fill/gradient/conical/angle',
+      Math.PI / 2
+    );
+    // No block uses this fill, so the canvas does not change.
+    engine.block.destroy(conicalQuarterTurn);
+
     // =============================================================================
     // Example 9: Conical Gradient (Loading Spinner)
     // =============================================================================
@@ -673,6 +683,12 @@ class Example implements EditorPlugin {
         bottom: 40
       }
     });
+
+    // The handles edit the gradient fill of the one selected block.
+    engine.block.select(linearVerticalBlock);
+    engine.editor.setEditHandleTarget(linearVertical);
+    engine.editor.setSelectedGradientStop(0);
+    console.log(engine.editor.getEditHandleTarget() === linearVertical); // true
   }
 }
 

@@ -19,6 +19,56 @@ function logPermissions(engine, name, blockId) {
   console.log(`  - Delete: ${canDelete}`);
 }
 
+function demonstrateSpreadPermissions(engine) {
+  const previousRole = engine.editor.getRole();
+  const previousSelectionMode = engine.editor.getSettingEnum(
+    'doubleClickSelectionMode'
+  );
+  const previousScopes = engine.editor.findAllScopes().map((scope) => ({
+    scope,
+    state: engine.editor.getGlobalScope(scope)
+  }));
+  let jacket;
+  try {
+    engine.editor.setRole('Creator');
+    jacket = engine.block.create('page');
+    for (let i = 0; i < 2; i++) {
+      const slice = engine.block.create('pageSlice');
+      engine.block.setWidth(slice, 200);
+      engine.block.setHeight(slice, 300);
+      engine.block.setScopeEnabled(slice, 'editor/add', true);
+      engine.block.appendChild(jacket, slice);
+    }
+    engine.block.setScopeEnabled(jacket, 'spread/pageCount', false);
+    engine.block.setScopeEnabled(jacket, 'layer/move', false);
+
+    engine.editor.setRole('Adopter');
+    const firstSlice = engine.block.getChildren(jacket)[0];
+    console.log(
+      'Locked jacket: can delete a page?',
+      engine.block.isAllowedByScope(firstSlice, 'lifecycle/destroy')
+    );
+    engine.block.setScopeEnabled(jacket, 'spread/pageCount', true);
+    console.log(
+      'Unlocked page count: can delete a page?',
+      engine.block.isAllowedByScope(firstSlice, 'lifecycle/destroy')
+    );
+  } finally {
+    engine.editor.setRole('Creator');
+    if (jacket !== undefined) {
+      engine.block.destroy(jacket);
+    }
+    engine.editor.setRole(previousRole);
+    engine.editor.setSettingEnum(
+      'doubleClickSelectionMode',
+      previousSelectionMode
+    );
+    for (const { scope, state } of previousScopes) {
+      engine.editor.setGlobalScope(scope, state);
+    }
+  }
+}
+
 /**
  * Main demonstration function
  */
@@ -141,6 +191,8 @@ async function main() {
     engine.block.appendChild(page, label4);
 
     console.log('Created sample content\n');
+
+    demonstrateSpreadPermissions(engine);
 
     // Get all available scopes
     const allScopes = engine.editor.findAllScopes();

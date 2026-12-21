@@ -206,6 +206,17 @@ class Example implements EditorPlugin {
       console.log(`  - ${uri}`);
     }
 
+    const oldBase = 'https://staging.example.com/';
+    const newBase = 'https://cdn.example.com/';
+    for (const uri of engine.editor.findAllResourceURIs()) {
+      if (uri.startsWith(oldBase)) {
+        engine.editor.relocateResource(
+          uri,
+          newBase + uri.slice(oldBase.length)
+        );
+      }
+    }
+
     // List blocks that are not attached to any scene.
     // Useful for cleanup and for skipping resource relocation on unreachable blocks.
     const unusedBlocks = engine.block.findAllUnused();
@@ -257,6 +268,22 @@ class Example implements EditorPlugin {
       'Demonstrated: on-demand loading, preloading, transient resources, and relocation.'
     );
   }
+}
+
+// Wait until the canvas draws a page with all of its content loaded,
+// for example before you read drawn state or export thumbnails.
+export async function waitForPageDrawn(
+  engine: EditorPluginContext['engine'],
+  page: number
+): Promise<boolean> {
+  // Only a frame that the canvas draws ends the wait, so give it a limit. The
+  // promise rejects with the error "AbortSignal received" when the limit passes.
+  const drawn = await engine.block.awaitDrawn(page, {
+    abortSignal: AbortSignal.timeout(10_000)
+  });
+  // `false` means the frame did not draw the page, for example because the
+  // viewport culls it.
+  return drawn;
 }
 
 export default Example;

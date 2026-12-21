@@ -38,7 +38,7 @@ export function setupFeatures(cesdk: CreativeEditorSDK): void {
     // 'ly.img.exclusionArea': { enabled: true },
     'ly.img.fill': {
       enabled: true,
-      // Color mode of each color picker: 'RGB' for video editing, 'CMYK', or 'Any' for both
+      // Color mode of each color picker: 'RGB' for video editing, 'CMYK', 'Gray', or 'Any' for each of them
       options: { color: { options: { picker: { colorMode: 'RGB' } } } }
     },
     'ly.img.filter': { enabled: true },
@@ -100,7 +100,8 @@ export function setupFeatures(cesdk: CreativeEditorSDK): void {
       enabled: true,
       options: {
         color: { options: { picker: { colorMode: 'RGB' } } },
-        background: { options: { picker: { colorMode: 'RGB' } } }
+        background: { options: { picker: { colorMode: 'RGB' } } },
+        highlight: { options: { picker: { colorMode: 'RGB' } } }
       }
     },
     'ly.img.timing': { enabled: true },
@@ -151,6 +152,7 @@ export function setupFeatures(cesdk: CreativeEditorSDK): void {
         }
       }
     },
+    'ly.img.video.voiceover': { enabled: true },
     'ly.img.volume': { enabled: true }
   });
 }

@@ -125,6 +125,8 @@ export function setupCanvas(cesdk: CreativeEditorSDK): void {
       'ly.img.separator',
       'ly.img.text.variables.canvasMenu',
       'ly.img.separator',
+      'ly.img.text.highlight.canvasMenu',
+      'ly.img.separator',
       'ly.img.text.paste.canvasMenu'
     ]
   );

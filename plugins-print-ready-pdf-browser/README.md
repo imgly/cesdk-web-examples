@@ -16,7 +16,8 @@ npm run dev
 
 Edit the postcard and choose **Export PDF/X-4**, **Export PDF/X-3** or
 **Export PDF/X-1a**. PDF/X-4 preserves live transparency; X-1a and X-3 flatten
-transparency. Failed exports and conformance findings appear in the editor.
+each page that contains transparency. Failed exports and conformance findings
+appear in the editor.
 
 The editor runs with a watermark. Set the commented `license` option in
 `src/index.ts` to remove it with a [CE.SDK license](https://img.ly/forms/contact-sales/).

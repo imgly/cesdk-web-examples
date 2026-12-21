@@ -170,6 +170,8 @@ class Example implements EditorPlugin {
     engine.block.setEnum(label4, 'text/horizontalAlignment', 'Center');
     engine.block.appendChild(page, label4);
 
+    this.demonstrateSpreadPermissions(engine);
+
     // Get all available scopes
     const allScopes = engine.editor.findAllScopes();
     // eslint-disable-next-line no-console
@@ -238,6 +240,58 @@ class Example implements EditorPlugin {
     await engine.scene.zoomToBlock(page, {
       padding: { left: 40, top: 40, right: 40, bottom: 40 }
     });
+  }
+
+  private demonstrateSpreadPermissions(engine: CreativeEngine): void {
+    const previousRole = engine.editor.getRole();
+    const previousSelectionMode = engine.editor.getSettingEnum(
+      'doubleClickSelectionMode'
+    );
+    const previousScopes = engine.editor.findAllScopes().map((scope) => ({
+      scope,
+      state: engine.editor.getGlobalScope(scope)
+    }));
+    let jacket: number | undefined;
+    try {
+      engine.editor.setRole('Creator');
+      jacket = engine.block.create('page');
+      for (let i = 0; i < 2; i++) {
+        const slice = engine.block.create('pageSlice');
+        engine.block.setWidth(slice, 200);
+        engine.block.setHeight(slice, 300);
+        engine.block.setScopeEnabled(slice, 'editor/add', true);
+        engine.block.appendChild(jacket, slice);
+      }
+      engine.block.setScopeEnabled(jacket, 'spread/pageCount', false);
+      engine.block.setScopeEnabled(jacket, 'layer/move', false);
+
+      engine.editor.setRole('Adopter');
+      const firstSlice = engine.block.getChildren(jacket)[0];
+      // eslint-disable-next-line no-console -- Show the effective permission in this guide.
+      console.log(
+        'Locked jacket: can delete a page?',
+        engine.block.isAllowedByScope(firstSlice, 'lifecycle/destroy')
+      );
+      engine.block.setScopeEnabled(jacket, 'spread/pageCount', true);
+      // eslint-disable-next-line no-console -- Show the effect of unlocking the spread's page count.
+      console.log(
+        'Unlocked page count: can delete a page?',
+        engine.block.isAllowedByScope(firstSlice, 'lifecycle/destroy')
+      );
+    } finally {
+      engine.editor.setRole('Creator');
+      if (jacket !== undefined) {
+        engine.block.destroy(jacket);
+      }
+      engine.editor.setRole(previousRole);
+      engine.editor.setSettingEnum(
+        'doubleClickSelectionMode',
+        previousSelectionMode
+      );
+      for (const { scope, state } of previousScopes) {
+        engine.editor.setGlobalScope(scope, state);
+      }
+    }
   }
 
   private logPermissions(
