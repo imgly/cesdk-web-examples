@@ -11,7 +11,7 @@
     "postinstall": "node -e \"const fs=require('node:fs');const p='../shared/scripts/generate-local-tsconfig.mjs';if(fs.existsSync(p)){const r=require('node:child_process').spawnSync(process.execPath,[p],{stdio:'inherit'});process.exit(r.status??1)}else{fs.writeFileSync('tsconfig.local.json','{}\\n')}\""
   },
   "dependencies": {
-    "@cesdk/cesdk-js": "^1.89.0"
+    "@cesdk/cesdk-js": "^1.89.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

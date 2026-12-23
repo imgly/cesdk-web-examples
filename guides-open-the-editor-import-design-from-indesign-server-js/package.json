@@ -9,14 +9,14 @@
     "check:syntax": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@cesdk/node": "^1.89.0",
+    "@cesdk/node": "^1.89.1",
     "@imgly/idml-importer": "^3.2.1",
     "@imgly/pdf-importer": "^0.7.0",
     "dotenv": "^16.0.0",
     "jsdom": "^24.0.0"
   },
   "devDependencies": {
-    "@cesdk/engine": "^1.89.0",
+    "@cesdk/engine": "^1.89.1",
     "@types/jsdom": "^21.0.0",
     "@types/node": "^22.0.0",
     "tsx": "^4.0.0",
