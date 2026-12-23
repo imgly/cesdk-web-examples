@@ -13,7 +13,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@cesdk/cesdk-js": "^1.89.0"
+    "@cesdk/cesdk-js": "^1.89.1-rc.0"
   },
   "devDependencies": {
     "typescript": "^6.0.0",
